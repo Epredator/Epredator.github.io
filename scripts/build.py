@@ -87,11 +87,11 @@ def fmt_date(iso):
 
 
 CSS = """
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background-color:#062f1d;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(rgba(57,211,83,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(57,211,83,.16) 1px,transparent 1px);background-size:14px 14px,14px 14px,70px 70px,70px 70px;color:#222}
+*{box-sizing:border-box}body{margin:0;font-family:Lato,Arial,Helvetica,sans-serif;background-color:#062f1d;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(rgba(57,211,83,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(57,211,83,.16) 1px,transparent 1px);background-size:14px 14px,14px 14px,70px 70px,70px 70px;color:#222}
 .wrap{max-width:780px;margin:0 auto;padding:0 16px}
-header{padding:52px 0 30px;color:#fff}header h1{margin:0;font-family:'Arial Narrow',Arial,sans-serif;font-size:46px;letter-spacing:.5px}header p{margin:8px 0 0;color:#cdeeda;font-size:17px}
+header{padding:52px 0 30px;color:#fff}header h1{margin:0;font-family:Geo,Arial,sans-serif;font-weight:400;font-size:46px;letter-spacing:.5px}header p{margin:8px 0 0;color:#cdeeda;font-size:17px}
 article{background:#fff;border-radius:8px;padding:26px 30px;margin:0 0 26px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
-article h2{margin:0 0 6px;font-family:'Arial Narrow',Arial,sans-serif;font-size:28px;line-height:1.2}article h2 a{color:#0b6b3a;text-decoration:none}article h2 a:hover{text-decoration:underline}
+article h2{margin:0 0 6px;font-family:Lato,Arial,Helvetica,sans-serif;font-size:28px;line-height:1.2}article h2 a{color:#0b6b3a;text-decoration:none}article h2 a:hover{text-decoration:underline}
 .date{color:#777;font-size:13px;margin:0 0 16px}.content{font-size:15.5px;line-height:1.65;overflow-wrap:break-word}.content img{max-width:100%;height:auto}.content a{color:#0b6b3a}.content pre{overflow-x:auto;background:#f4f4f4;padding:12px;border-radius:6px;font-size:13.5px}.content code{font-family:Consolas,monospace}.content table{border-collapse:collapse;max-width:100%}.content td,.content th{border:1px solid #ccc;padding:6px 10px}
 .more{margin:18px 0 0}.more a{color:#0b6b3a;font-weight:bold;text-decoration:none}.more a:hover{text-decoration:underline}
 footer{padding:6px 0 42px;color:#fff;font-size:14px}
@@ -127,12 +127,15 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mój blog</title>
+<title>Etroya.pl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geo&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </head>
 <body>
 <div class="wrap">
-<header><h1>Mój blog</h1><p>Wpisy z bloga.</p></header>
+<header><h1>Etroya.pl</h1><p>web notatnik technologiczny</p></header>
 <main>
 {chr(10).join(cards)}
 </main>
