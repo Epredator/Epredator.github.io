@@ -97,7 +97,7 @@ article h2{margin:0 0 6px;font-family:Lato,Arial,Helvetica,sans-serif;font-size:
 footer{padding:6px 0 42px;color:#fff;font-size:14px}
 """
 
-ABOUT = """<article style="padding:0;overflow:hidden;color:#222"><div style="height:180px;background:url(assets/tlo.jpg) center/cover no-repeat"></div><div style="padding:0 30px 26px"><img src="assets/avatar.jpg" alt="Avatar" style="width:112px;height:112px;border-radius:50%;border:4px solid #fff;object-fit:cover;margin-top:-56px;display:block"><h2 style="margin-top:12px">O mnie</h2><div class="content"><p>Autor bloga technicznego o programowaniu i narzędziach. Wpisy na tej stronie synchronizują się z Blogspotem.</p><p><a href="https://www.linkedin.com/feed/">LinkedIn</a></p></div></div></article>"""
+ABOUT = """<article style="padding:0;overflow:hidden;color:#222"><div style="height:180px;background:url(assets/tlo.jpg) center/cover no-repeat"></div><div style="padding:0 30px 26px"><img src="assets/avatar.jpg" alt="Avatar" style="width:112px;height:112px;border-radius:50%;border:4px solid #fff;object-fit:cover;margin-top:-56px;display:block"><h2 style="margin-top:12px">O mnie</h2><div class="content"><p>Senior Software Developer i architekt IT z ponad 15-letnim doświadczeniem (Java/Spring, Angular, mikroserwisy, chmura). Obecnie skupiam się na agentach AI i systemach opartych o LLM: buduję agentów, integracje z modelami, RAG, LangChain/LangGraph, MCP i prompt engineering — łącząc solidne podstawy inżynierii oprogramowania z podejściem „AI-first”. Ten blog to mój webowy notatnik z programowania, narzędzi i AI.</p><p><a href="https://www.linkedin.com/feed/">LinkedIn</a></p></div></div></article>"""
 
 
 def main():
