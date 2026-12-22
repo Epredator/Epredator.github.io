@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etroya.pl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geo&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Lato,Arial,Helvetica,sans-serif;background-color:#062f1d;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(rgba(57,211,83,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(57,211,83,.16) 1px,transparent 1px);background-size:14px 14px,14px 14px,70px 70px,70px 70px;color:#222}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:52px 0 30px;color:#fff}header h1{margin:0;font-family:Geo,Arial,sans-serif;font-weight:400;font-size:46px;letter-spacing:.5px}header p{margin:8px 0 0;color:#cdeeda;font-size:17px}
+article{background:#fff;border-radius:8px;padding:26px 30px;margin:0 0 26px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+article h2{margin:0 0 6px;font-family:Lato,Arial,Helvetica,sans-serif;font-size:28px;line-height:1.2}article h2 a{color:#0b6b3a;text-decoration:none}article h2 a:hover{text-decoration:underline}
+.date{color:#777;font-size:13px;margin:0 0 16px}.content{font-size:15.5px;line-height:1.65;overflow-wrap:break-word}.content img{max-width:100%;height:auto}.content a{color:#0b6b3a}.content pre{overflow-x:auto;background:#f4f4f4;padding:12px;border-radius:6px;font-size:13.5px}.content code{font-family:Consolas,monospace}.content table{border-collapse:collapse;max-width:100%}.content td,.content th{border:1px solid #ccc;padding:6px 10px}
+.more{margin:18px 0 0}.more a{color:#0b6b3a;font-weight:bold;text-decoration:none}.more a:hover{text-decoration:underline}
+footer{padding:6px 0 42px;color:#fff;font-size:14px}
+.pagination{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0} .pagination a,.pagination span{background:#fff;color:#0d5c2e;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700} .pagination span.current{background:#0d5c2e;color:#fff} </style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Etroya.pl</h1><p>web notatnik technologiczny</p></header>
+<main>
+
+<article><h2><a href="https://adamtrojnar.blogspot.com/2020/08/git-przydatne-komendy-do-codziennej.html">Git — przydatne komendy do codziennej pracy</a></h2><p class="date">19 sierpnia 2020</p><div class="content"><p>Git to system kontroli wersji, w którym na co dzień większość osób używa tylko kilku komend: <code>add</code>, <code>commit</code>, <code>push</code>, <code>pull</code>. Problem zaczyna się, gdy trzeba odłożyć niedokończoną pracę, połączyć commity, cofnąć błąd albo znaleźć, który commit zepsuł aplikację. Poniżej komendy, które naprawdę przydają się w codziennej pracy — pogrupowane według sytuacji, a nie alfabetycznie.</p>
+<h3>Codzienna podstawa</h3>
+<pre><code>git status                 # co się zmieniło, co jest w stagingu
+git diff                   # zmiany jeszcze nie dodane do stagingu
+git diff --staged          # zmiany dodane, gotowe do commita
+git add -p                 # dodawaj zmiany kawałkami (hunkami), nie całymi plikami
+git commit -m "opis"       # commit z komunikatem
+git log --oneline -10      # ostatnie 10 commitów w skrócie
+git switch -c feature/x    # nowa gałąź (nowocześniejszy odpowiednik checkout -b)
+git switch main            # przełączenie gałęzi</code></pre>
+<p><code>git add -p</code> to jedna z najbardziej niedocenianych komend: pozwala rozdzielić zmiany z jednego pliku na kilka logicznych commitów.</p>
+<h3>Zapisywanie pracy, której jeszcze nie skończyliśmy (stash)</h3>
+<p>Stash odkłada niedokończone zmiany na bok, żebyś mógł przełączyć się na pilne zadanie na czystym repozytorium:</p>
+<pre><code>git stash push -m "wip: formularz"   # odłóż zmiany z opisem
+git stash list                       # lista odłożonych zmian
+git stash pop                        # przywróć ostatnie i usuń ze stosu
+git stash apply stash@{1}            # przywróć konkretną pozycję, zostaw na stosie
+git stash drop stash@{1}             # usuń pozycję</code></pre>
+<p>Uwaga: domyślnie stash nie obejmuje plików nieśledzonych (untracked) — dodaj <code>-u</code>, jeśli mają też zostać odłożone. Stash to miejsce tymczasowe; jeśli praca ma żyć dłużej niż dzień, zrób commit na osobnej gałęzi.</p>
+<h3>Łączenie commitów (squash) i rebase</h3>
+<p>Przed wysłaniem gałęzi warto połączyć drobne commity („fix”, „poprawka”, „jeszcze raz”) w jeden czytelny. Interaktywny rebase:</p>
+<pre><code>git rebase -i HEAD~4    # edytuj ostatnie 4 commity</code></pre>
+<p>W edytorze zamień <code>pick</code> na <code>squash</code> (połącz, zachowaj komunikaty) albo <code>fixup</code> (połącz, odrzuć komunikat) przy commitach, które mają wejść w skład poprzedniego.</p>
+<p>Rebase zamiast merge trzyma historię liniową i czytelną: zamiast commita scalającego przepisujesz swoją gałąź na czubek gałęzi docelowej.</p>
+<pre><code>git switch feature/x
+git rebase main</code></pre>
+<p>Jeśli gałąź była już wysłana na serwer, po rebase historia się zmienia, więc push wymaga wymuszenia — używaj bezpieczniejszej wersji, która odmówi, jeśli ktoś w międzyczasie dopisał commity:</p>
+<pre><code>git push --force-with-lease</code></pre>
+<h3>Cofanie błędów</h3>
+<pre><code>git restore plik.txt              # wycofaj zmiany w pliku (przed stagingiem)
+git restore --staged plik.txt     # wyjmij plik ze stagingu
+git commit --amend                # popraw ostatni commit (komunikat lub zawartość)
+git revert &lt;hash&gt;                 # bezpieczne cofnięcie commita nowym commitem
+git reset --soft HEAD~1           # cofnij commit, zachowaj zmiany w stagingu
+git reflog                        # historia ruchów HEAD — ratunek po reset/rebase</code></pre>
+<p>Zasada: <code>revert</code> dla commitów już opublikowanych, <code>reset</code>/<code>amend</code> tylko dla lokalnych. A gdy coś pójdzie bardzo źle, <code>git reflog</code> pokazuje, gdzie był HEAD, i pozwala wrócić niemal do każdego stanu.</p>
+<h3>Szukanie przyczyny błędu (bisect i blame)</h3>
+<pre><code>git blame plik.java               # kto i kiedy zmienił każdą linię
+git bisect start                  # wyszukiwanie binarne commita z błędem
+git bisect bad                    # obecny commit jest zepsuty
+git bisect good v1.2.0            # ten tag jeszcze działał
+git bisect reset                  # koniec bisecta</code></pre>
+<h3>Inne przydatne</h3>
+<pre><code>git cherry-pick &lt;hash&gt;            # przenieś pojedynczy commit na inną gałąź
+git fetch --prune                 # pobierz zmiany i usuń martwe gałęzie zdalne
+git tag v1.2.0                    # oznacz wersję
+git clean -fd                     # usuń nieśledzone pliki i katalogi (ostrożnie!)</code></pre>
+<h3>Na co uważać</h3>
+<ul><li>Nigdy nie rób rebase ani <code>push --force</code> na gałęziach współdzielonych (main, develop) — przepisujesz historię innym.</li><li><code>git clean -fd</code> i <code>git reset --hard</code> kasują pracę bezpowrotnie; najpierw <code>git status</code> i ewentualnie stash.</li><li>Commituj małe, logiczne zmiany z opisowymi komunikatami — przyszły Ty (i <code>git bisect</code>) będzie wdzięczny.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Codzienny Git to nie tylko add/commit/push. Stash odkłada niedokończoną pracę, rebase i squash porządkują historię, revert/reset/reflog cofają błędy, a bisect znajduje commit, który coś zepsuł. Te kilka komend pokrywa większość sytuacji w pracy zespołowej.</p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/08/git-przydatne-komendy-do-codziennej.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2020/02/tworzenie-od-zera-nowego-projektu.html">Tworzenie projektu Angular z użyciem CLI — od zera do ng serve</a></h2><p class="date">30 lipca 2020</p><div class="content"><p>Jednym ze sposobów utworzenia projektu Angular jest użycie Angular CLI — narzędzia, które tworzy szkielet projektu według zalecanego standardu i potem towarzyszy mu przez całe życie: generuje komponenty, buduje, testuje i aktualizuje framework. Ręczne składanie konfiguracji TypeScripta, bundlera i testów to praca, którą CLI robi za Ciebie w minutę.</p>
+<p>Aktualnie (grudzień 2026) bieżąca wersja to <strong>Angular 22</strong> (CLI 22.3.x). Wymaga Node.js <code>^22.22.3</code>, <code>^24.15.0</code> albo <code>&gt;=26.0.0</code> — starszy Node to najczęstszy powód, dla którego instalacja CLI się wysypuje. Wersję Node sprawdzisz komendą <code>node --version</code>; przy kilku projektach o różnych wymaganiach trzymaj wersje Node w menedżerze nvm i przypinaj je plikiem <code>.nvmrc</code> w repozytorium.</p>
+<h3>Instalacja CLI i utworzenie projektu</h3>
+<p>Bardzo wygodne jest korzystanie z Angular CLI, aby w szybki sposób utworzyć strukturę aplikacji:</p>
+<pre><code>npm install -g @angular/cli
+ng new nowy-projekt-angular
+cd nowy-projekt-angular</code></pre>
+<p><code>ng new</code> zapyta m.in. o routing i format stylów (CSS/SCSS). Dla skryptów i CI są flagi, np. <code>ng new nowy-projekt-angular --routing --style=scss</code>. Nowe projekty w Angularze 22 są domyślnie „zoneless” (bez zone.js), a testy jednostkowe uruchamia Vitest zamiast Karmy.</p>
+<h3>Uruchamianie projektu</h3>
+<p>W celu uruchomienia projektu Angular przechodzimy do katalogu projektu i uruchamiamy serwer deweloperski:</p>
+<pre><code>ng serve</code></pre>
+<p>Jeżeli aplikacja poprawnie się uruchomi, przechodzimy na adres http://localhost:4200/ i zobaczymy informację, że aplikacja działa. Serwer sam przebudowuje aplikację po każdej zmianie w kodzie. Przydatne warianty: <code>ng serve --port 4300</code> (inny port), <code>ng serve --open</code> (otwiera przeglądarkę), <code>ng serve --host 0.0.0.0</code> (dostęp z innego urządzenia w sieci lokalnej, np. telefonu).</p>
+<h3>Codzienne komendy CLI</h3>
+<pre><code>ng generate component lista-krajow   # nowy komponent (skrót: ng g c)
+ng generate service api              # nowy serwis
+ng build                             # build produkcyjny do dist/
+ng test                              # testy jednostkowe
+ng update @angular/core @angular/cli # aktualizacja frameworka
+ng version                           # wersje Angulara, Node i CLI</code></pre>
+<p>Aktualizuj Angulara o jedną wersję główną naraz (<code>ng update</code> sam wprowadza większość zmian w kodzie przez migracje) — skok o kilka wersji to proszenie się o ręczne poprawki.</p>
+<h3>Wariant rozszerzony: Nx</h3>
+<p>Do utworzenia struktury większej aplikacji lub monorepo można wykorzystać Nx toolkit. Dawne pakiety <code>@nrwl/schematics</code> zastąpił dziś pakiet <code>nx</code>:</p>
+<pre><code>npx create-nx-workspace@latest</code></pre>
+<p>Nx opłaca się przy wielu aplikacjach i współdzielonych bibliotekach w jednym repozytorium; do pojedynczej aplikacji samo Angular CLI w zupełności wystarcza.</p>
+<h3>Na co uważać</h3>
+<ul><li>Wersja CLI globalnie zainstalowanej i wersja w projekcie (<code>package.json</code>) mogą się różnić. W katalogu projektu <code>ng</code> uruchamia wersję projektową — i dobrze, bo to ona pasuje do kodu.</li><li>Nie instaluj TypeScripta ręcznie „na zapas”: każda wersja Angulara akceptuje tylko wąski zakres wersji TypeScripta (Angular 22 wymaga 6.0.x), a CLI dobiera go sam.</li><li><code>ng serve</code> to serwer deweloperski, nie produkcyjny. Na produkcję idzie wynik <code>ng build</code> serwowany przez zwykły serwer WWW lub CDN.</li><li>Commituj <code>package-lock.json</code> — bez niego każdy <code>npm install</code> może przynieść inne wersje zależności.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Angular CLI tworzy projekt zgodny ze standardem (<code>ng new</code>), uruchamia go pod http://localhost:4200/ (<code>ng serve</code>), generuje kod (<code>ng generate</code>), buduje (<code>ng build</code>) i aktualizuje framework (<code>ng update</code>). Warunek wstępny to odpowiednio nowy Node.js; Nx dokładamy dopiero, gdy projekt rośnie w monorepo.</p>
+<p>Źródła: <a href="https://angular.dev/tools/cli">https://angular.dev/tools/cli</a>, <a href="https://angular.dev/installation">https://angular.dev/installation</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/02/tworzenie-od-zera-nowego-projektu.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2020/06/wyjatki-informacje-warte-zapamietania.html">Wyjątki w Javie — informacje warte zapamiętania</a></h2><p class="date">30 lipca 2020</p><div class="content"><p>W tym poście zebrałem informacje, które warto zapamiętać na temat wyjątków w Javie. Wyjątek sygnalizuje, że w programie wydarzyło się coś nieoczekiwanego, z czym bieżący fragment kodu nie umie sobie poradzić. Mechanizm wyjątków pozwala zaprogramować, jak aplikacja ma na takie zachowanie reagować — i to w miejscu, które ma dość kontekstu, by podjąć decyzję, a niekoniecznie tam, gdzie problem wystąpił.</p>
+<p>Wyjątek zgłaszamy słowem <code>throw</code>, a deklarujemy w sygnaturze metody słowem <code>throws</code>:</p>
+<pre><code>void verify(String country) throws IOException {
+    if (country == null) {
+        throw new IllegalArgumentException("country must not be null");
+    }
+    // ...
+}</code></pre>
+<h3>Hierarchia: Error, unchecked, checked</h3>
+<p>Wszystkie wyjątki dziedziczą po <code>java.lang.Throwable</code>, a dalej dzielą się na trzy grupy.</p>
+<p><b>Errors</b> — rozszerzają klasę <code>java.lang.Error</code>. Są wywoływane przez JVM i oznaczają poważne problemy środowiska, a nie błędy logiki aplikacji. Programista nie powinien zajmować się ich obsługą — zwykle nie da się sensownie kontynuować pracy. Przykłady:</p>
+<ol><li><code>ExceptionInInitializerError</code> — błąd w statycznym inicjalizatorze klasy</li><li><code>StackOverflowError</code> — przepełnienie stosu, zwykle nieskończona rekurencja</li><li><code>NoClassDefFoundError</code> — klasa była przy kompilacji, ale brakuje jej w runtime</li></ol>
+<p><b>Unchecked exceptions</b> — podklasy <code>java.lang.RuntimeException</code>. Kompilator nie wymaga ich obsługi ani deklarowania. Wywołuje je programista albo JVM; gdy wywołuje je JVM (np. <code>NullPointerException</code>), zwykle oznaczają błąd w kodzie i nie należy ich łapać „na wszelki wypadek” — łatwiej wtedy znaleźć kontekst wystąpienia, bo program zatrzymuje się w miejscu błędu. Popularne wyjątki:</p>
+<ul><li><code>ArithmeticException</code> — np. dzielenie całkowite przez zero</li><li><code>ArrayIndexOutOfBoundsException</code> — indeks poza zakresem tablicy</li><li><code>ClassCastException</code> — rzutowanie na niekompatybilny typ</li><li><code>IllegalArgumentException</code> — nieprawidłowy argument metody</li><li><code>NullPointerException</code> — odwołanie do <code>null</code></li><li><code>NumberFormatException</code> — parsowanie napisu, który nie jest liczbą</li></ul>
+<p><code>IllegalArgumentException</code> oraz <code>NumberFormatException</code> są typowo wywoływane przez programistę (świadomie, jako walidacja), pozostałe najczęściej przez JVM.</p>
+<p><b>Checked exceptions</b> — wszystkie podklasy <code>java.lang.Exception</code> oprócz <code>RuntimeException</code>. Java wymaga, aby wyjątki typu checked były obsłużone w aplikacji: albo złapane w <code>try-catch</code>, albo zadeklarowane w <code>throws</code>. Mogą zostać wywołane przez JVM lub programistę. Popularne wyjątki:</p>
+<ol><li><code>FileNotFoundException</code></li><li><code>IOException</code></li></ol>
+<p>Checked exceptions dobrze pasują do sytuacji, z których wywołujący może się podnieść (brak pliku, niedostępna sieć). Do błędów programisty (zły argument, zły stan obiektu) używaj unchecked — inaczej każdy wywołujący musi pisać pusty <code>catch</code>.</p>
+<h3>Obsługa: try, catch, finally</h3>
+<pre><code>try {
+    String content = Files.readString(path);
+    process(content);
+} catch (FileNotFoundException e) {
+    log.warn("Brak pliku {}", path);
+} catch (IOException e) {
+    throw new UncheckedIOException("Nie udało się odczytać " + path, e);
+} finally {
+    // wykona się zawsze: po sukcesie, po catch i po throw
+}</code></pre>
+<p>Zasady warte zapamiętania:</p>
+<ol><li>Gdy <code>try</code> ma wiele bloków <code>catch</code>, wykona się tylko pierwszy pasujący — dlatego bardziej szczegółowe wyjątki deklaruj przed ogólnymi (<code>FileNotFoundException</code> przed <code>IOException</code>), inaczej kompilator zgłosi błąd nieosiągalnego bloku. Od Javy 7 możesz też łapać kilka typów naraz: <code>catch (IOException | SQLException e)</code>.</li><li>Blok <code>finally</code> wykonuje się zawsze, niezależnie od tego, czy wystąpił wyjątek. Do zamykania zasobów lepszy jest jednak try-with-resources, który robi to automatycznie i bezpieczniej:</li></ol>
+<pre><code>try (var reader = Files.newBufferedReader(path)) {
+    return reader.readLine();
+} // reader zamknięty automatycznie, także przy wyjątku</code></pre>
+<ol start="3"><li>Łapiąc wyjątek i zgłaszając nowy, zawsze przekazuj oryginał jako przyczynę (<code>cause</code>) — jak w przykładzie wyżej. Inaczej tracisz stack trace, który mówi, gdzie naprawdę leży problem.</li></ol>
+<h3>Wyjątki a dziedziczenie</h3>
+<p>Kiedy metoda nadpisuje metodę z superklasy lub interfejsu, nie może deklarować <b>szerszych</b> wyjątków checked niż metoda nadpisywana. Może deklarować węższe albo żadne — wywołujący przez typ bazowy nie jest przygotowany na nowy rodzaj błędu:</p>
+<pre><code>interface Repository {
+    String load() throws IOException;
+}
+
+class CachedRepository implements Repository {
+    @Override
+    public String load() {          // OK: wężej, bez checked exception
+        return cache.get();
+    }
+}</code></pre>
+<p>Wyjątki unchecked tego ograniczenia nie mają — można je zgłaszać zawsze.</p>
+<h3>Własne wyjątki</h3>
+<p>Gdy wyjątek ma nieść informację domenową, warto zdefiniować własny typ. W praktyce większość własnych wyjątków robi się jako unchecked:</p>
+<pre><code>public class CountryNotFoundException extends RuntimeException {
+    public CountryNotFoundException(String code) {
+        super("Nieznany kod kraju: " + code);
+    }
+}</code></pre>
+<p>Komunikat wyjątku pisz dla człowieka, który będzie czytał logi: co się stało, na jakich danych i co można z tym zrobić. Samo <code>"error"</code> nie pomaga nikomu.</p>
+<h3>Na co uważać</h3>
+<ul><li>Nie łap <code>Exception</code> ani <code>Throwable</code> „na wszelki wypadek” i nie zostawiaj pustych bloków <code>catch</code> — to ukrywa błędy i zamienia awarię w cichą korupcję danych.</li><li>Nie używaj wyjątków do sterowania normalnym przepływem programu (np. jako zamiennika <code>if</code>) — są drogie i zaciemniają kod.</li><li>Nie loguj tego samego wyjątku na każdym poziomie wywołań. Loguj raz, tam gdzie go obsługujesz, albo przekazuj dalej z przyczyną.</li><li><code>NullPointerException</code> od Javy 14 ma pomocne komunikaty (wskazuje, która zmienna była <code>null</code>) — czytaj je, zamiast zgadywać.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Trzy grupy wyjątków to trzy różne sytuacje: <code>Error</code> to problem JVM, checked to przewidywalny problem środowiska, który wywołujący ma obsłużyć, a unchecked to najczęściej błąd programisty, który ma zatrzymać program głośno i wcześnie. Łap szczegółowo, przekazuj przyczynę, zamykaj zasoby przez try-with-resources — a wyjątki będą pomagać, zamiast przeszkadzać.</p>
+<p>Źródła: <a href="https://docs.oracle.com/javase/tutorial/essential/exceptions/">https://docs.oracle.com/javase/tutorial/essential/exceptions/</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/06/wyjatki-informacje-warte-zapamietania.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2020/05/bipredykat-bifunkcja-bikonsument.html">Interfejsy funkcyjne w Javie — Predicate, Function, Consumer, Supplier i wersje Bi</a></h2><p class="date">31 maja 2020</p><div class="content"><p>W poście tym przybliżam interfejsy funkcyjne z pakietu <code>java.util.function</code>, wprowadzone w Javie 8. Interfejs funkcyjny to interfejs z dokładnie jedną metodą abstrakcyjną — dzięki temu można go implementować wyrażeniem lambda albo referencją do metody, a kod przyjmujący zachowanie jako parametr przestaje wymagać osobnych klas. Istnieje sześć głównych typów; wszystkich interfejsów w pakiecie jest 43, głównie warianty dla typów prymitywnych (<code>IntPredicate</code>, <code>LongFunction</code> itd.), które oszczędzają boxingu.</p>
+<table><thead><tr><th>Interfejs</th><th>Sygnatura</th><th>Przykład</th></tr></thead><tbody><tr><td><code>UnaryOperator&lt;T&gt;</code></td><td><code>T apply(T t)</code></td><td><code>String::toLowerCase</code></td></tr><tr><td><code>BinaryOperator&lt;T&gt;</code></td><td><code>T apply(T t1, T t2)</code></td><td><code>BigInteger::add</code></td></tr><tr><td><code>Predicate&lt;T&gt;</code></td><td><code>boolean test(T t)</code></td><td><code>Collection::isEmpty</code></td></tr><tr><td><code>Function&lt;T,R&gt;</code></td><td><code>R apply(T t)</code></td><td><code>Arrays::asList</code></td></tr><tr><td><code>Supplier&lt;T&gt;</code></td><td><code>T get()</code></td><td><code>Instant::now</code></td></tr><tr><td><code>Consumer&lt;T&gt;</code></td><td><code>void accept(T t)</code></td><td><code>System.out::println</code></td></tr></tbody></table>
+<h3>1. Operator</h3>
+<p>Reprezentuje funkcję, w której typ wyniku i argumentu jest taki sam. <code>UnaryOperator</code> bierze jeden argument, <code>BinaryOperator</code> dwa:</p>
+<pre><code>UnaryOperator&lt;String&gt; lower = String::toLowerCase;
+BinaryOperator&lt;Integer&gt; sum = Integer::sum;</code></pre>
+<h3>2. Predykat (Predicate)</h3>
+<p>Reprezentuje funkcję, która przyjmuje argument i zwraca <code>boolean</code> — odpowiada „tak” lub „nie” dla podanego elementu. Przykład: sprawdzamy, czy liczba jest parzysta:</p>
+<pre><code>Predicate&lt;Integer&gt; isEven = i -&gt; i % 2 == 0;</code></pre>
+<p>W strumieniu <code>filter(isEven)</code> element trafia do kolekcji wynikowej tylko, gdy predykat zwróci „tak”. Predykaty łączymy metodami domyślnymi <code>and</code>, <code>or</code> i <code>negate</code>:</p>
+<pre><code>Predicate&lt;Integer&gt; positiveEven = isEven.and(i -&gt; i &gt; 0);</code></pre>
+<p><code>BiPredicate</code> sprawdza warunek dla dwóch argumentów:</p>
+<pre><code>BiPredicate&lt;Integer, Integer&gt; sumIsEven = (a, b) -&gt; (a + b) % 2 == 0;
+sumIsEven.test(10, 20); // true
+sumIsEven.test(15, 20); // false</code></pre>
+<h3>3. Funkcja (Function)</h3>
+<p>Reprezentuje funkcję, w której typ wyniku i argumentu może być różny. Przykład: na wejściu <code>Integer</code>, na wyjściu jego kwadrat:</p>
+<pre><code>Function&lt;Integer, Integer&gt; square = i -&gt; i * i;</code></pre>
+<p>Funkcje składamy metodami <code>andThen</code> (najpierw ta, potem następna) i <code>compose</code> (odwrotnie). <code>BiFunction</code> przyjmuje dwa argumenty:</p>
+<pre><code>BiFunction&lt;Integer, Integer, Integer&gt; multiply = (a, b) -&gt; a * b;
+multiply.apply(10, 20); // 200</code></pre>
+<p>Warto zauważyć, że domyślna metoda <code>andThen</code> w <code>BiFunction</code> przyjmuje na wejściu <code>Function</code>, a nie <code>BiFunction</code> — wynik dwóch argumentów przetwarzamy dalej już jako jedną wartość.</p>
+<h3>4. Konsument (Consumer)</h3>
+<p>Reprezentuje funkcję, która przyjmuje argument i nic nie zwraca — wykonuje efekt uboczny, np. zapis albo wypisanie:</p>
+<pre><code>Consumer&lt;String&gt; print = System.out::println;</code></pre>
+<p><code>BiConsumer</code> przetwarza dwa argumenty. Przykład łączący <code>BiFunction</code> i <code>BiConsumer</code> (poprawiony względem oryginału — funkcja wywoływana jest przez <code>apply</code>, a typy prymitywne nie mogą być parametrami generycznymi):</p>
+<pre><code>record Employee(String name, double salary) {}
+
+BiFunction&lt;String, Double, Employee&gt; create = Employee::new;
+List&lt;Employee&gt; list = new ArrayList&lt;&gt;();
+list.add(create.apply("Anna", 1000.0));
+list.add(create.apply("Ada", 2000.0));
+
+BiConsumer&lt;Employee, Double&gt; raise =
+        (e, d) -&gt; System.out.println(e.name() + ": " + (e.salary() + d));
+list.forEach(e -&gt; raise.accept(e, 600.0));</code></pre>
+<p>Konsumentów łączymy metodą <code>andThen</code>: <code>c1.andThen(c2)</code> wykona najpierw <code>c1</code>, potem <code>c2</code> na tym samym argumencie.</p>
+<h3>5. Dostawca (Supplier)</h3>
+<p>Reprezentuje funkcję, która nie przyjmuje argumentu i zwraca wartość — „dostarcza” ją dopiero, gdy jest potrzebna:</p>
+<pre><code>Supplier&lt;Date&gt; now = Date::new;
+Supplier&lt;List&lt;String&gt;&gt; emptyList = ArrayList::new;</code></pre>
+<p>To różnica względem przekazania gotowej wartości: <code>Supplier</code> odkłada utworzenie obiektu do momentu wywołania <code>get()</code>, co przydaje się przy wartościach domyślnych (<code>Optional.orElseGet</code>) i fabrykach.</p>
+<h3>Porównanie interfejsów jedno- i dwuargumentowych</h3>
+<p><code>Predicate&lt;T&gt;</code> ma jedną metodę abstrakcyjną <code>test</code> oraz metody domyślne <code>and</code>, <code>or</code>, <code>negate</code> i statyczną <code>isEqual</code>. <code>BiPredicate&lt;T,U&gt;</code> ma te same metody domyślne, ale bez statycznej, a jego <code>test</code> przyjmuje dwa argumenty. Podobnie <code>Function&lt;T,R&gt;</code> ma <code>andThen</code>, <code>compose</code> i statyczną <code>identity</code>, a <code>BiFunction&lt;T,U,R&gt;</code> tylko <code>andThen</code>. <code>Consumer&lt;T&gt;</code> i <code>BiConsumer&lt;T,U&gt;</code> mają po jednej metodzie <code>accept</code> i domyślnym <code>andThen</code>.</p>
+<p>Własny interfejs funkcyjny oznaczamy adnotacją <code>@FunctionalInterface</code> — kompilator pilnuje wtedy, by metoda abstrakcyjna była dokładnie jedna:</p>
+<pre><code>@FunctionalInterface
+interface PriceCalculator {
+    BigDecimal calculate(BigDecimal base, BigDecimal taxRate);
+}</code></pre>
+<h3>Na co uważać</h3>
+<ul><li>Zanim zdefiniujesz własny interfejs, sprawdź <code>java.util.function</code> — w 90% przypadków potrzebny kształt już istnieje, a standardowy typ lepiej współpracuje z API strumieni.</li><li>Lambda może rzucać tylko wyjątki unchecked. Gdy operacja rzuca checked exception (np. <code>IOException</code>), opakuj ją w <code>UncheckedIOException</code> albo zdefiniuj własny interfejs z <code>throws</code>.</li><li>Dla typów prymitywnych używaj wariantów <code>IntPredicate</code>, <code>ToIntFunction</code> itd. — <code>Predicate&lt;Integer&gt;</code> w gorącej pętli oznacza boxing każdej wartości.</li><li>Nie przeciążaj metod wariantami <code>Function</code> i <code>Consumer</code> o tej samej liście parametrów — wywołanie lambdą stanie się niejednoznaczne dla kompilatora.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Sześć głównych interfejsów — <code>Predicate</code>, <code>Function</code>, <code>Consumer</code>, <code>Supplier</code> i operatory — plus ich wersje dwuargumentowe <code>Bi*</code> pokrywają większość sytuacji, w których zachowanie przekazujemy jako parametr. Jedna metoda abstrakcyjna, metody domyślne do łączenia (<code>and</code>, <code>andThen</code>, <code>negate</code>) i współpraca z lambdami oraz referencjami do metod to cała idea; reszta pakietu to warianty prymitywne.</p>
+<p>Źródła: <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/package-summary.html">https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/package-summary.html</a>, <a href="https://devcave.pl/effective-java/interfejsy-funkcyjne-w-javie">https://devcave.pl/effective-java/interfejsy-funkcyjne-w-javie</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/05/bipredykat-bifunkcja-bikonsument.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2020/05/reactive-streams-i-projekt-reactor.html">Reactive Streams i Project Reactor — Mono, Flux i backpressure</a></h2><p class="date">5 maja 2020</p><div class="content"><p>W tym wpisie zebrałem krótkie informacje na temat Reactive Streams i Project Reactor. Problem, który rozwiązują: gdy producent danych jest szybszy niż konsument (szybka baza, wolny klient HTTP), klasyczne podejście albo blokuje wątek, albo zalewa pamięć kolejką. Reactive Streams to specyfikacja asynchronicznego strumienia z <strong>backpressure</strong> — konsument sam mówi, ile elementów jest gotów przyjąć, a producent nie wysyła więcej.</p>
+<h3>Cztery interfejsy specyfikacji</h3>
+<p>Elementy występujące w Reactive Streams dzielimy na:</p>
+<ul><li><strong>Publisher</strong> — źródło elementów; metoda <code>subscribe(Subscriber)</code>.</li><li><strong>Subscriber</strong> — odbiorca; metody <code>onSubscribe</code>, <code>onNext</code>, <code>onError</code>, <code>onComplete</code>.</li><li><strong>Subscription</strong> — połączenie między nimi; metody <code>request(n)</code> (poproś o n elementów) i <code>cancel()</code>.</li><li><strong>Processor</strong> — jednocześnie Subscriber i Publisher, czyli etap pośredni przetwarzania.</li></ul>
+<p>Przebieg jest zawsze taki sam: gdy Subscriber subskrybuje Publishera, powstaje Subscription i trafia do metody <code>onSubscribe</code>. Subscriber zgłasza zapotrzebowanie przez <code>subscription.request(n)</code>, a Publisher wysyła co najwyżej n elementów przez <code>onNext</code>. Gdy elementów zabraknie, wywoływane jest <code>onComplete</code>; gdy wystąpi błąd, subskrypcja zostaje przerwana i wywoływane jest <code>onError</code>. Po <code>onError</code>/<code>onComplete</code> strumień jest zakończony — nie ma dalszych <code>onNext</code>.</p>
+<h3>Project Reactor: Mono i Flux</h3>
+<p>Reactor to implementacja specyfikacji rozwijana przez zespół Springa; aktualnie (grudzień 2026) bieżąca linia to reactor-core 3.9.x, a wersje artefaktów wyrównuje BOM <code>io.projectreactor:reactor-bom</code>. Dwa typy, których używa się na co dzień, to implementacje interfejsu Publisher:</p>
+<ul><li><strong>Mono&lt;T&gt;</strong> — strumień 0 lub 1 elementu (np. odpowiedź z jednego zapytania).</li><li><strong>Flux&lt;T&gt;</strong> — strumień 0..N elementów (np. lista wyników, zdarzenia).</li></ul>
+<p>Kluczowa zasada: <strong>nic się nie dzieje, dopóki nie zasubskrybujesz</strong>. Zbudowanie <code>Mono</code>/<code>Flux</code> to tylko opis obliczenia; wykonanie zaczyna <code>subscribe()</code> — w aplikacji webowej robi to framework (np. Spring WebFlux), w teście <code>StepVerifier</code>, a ręczne <code>subscribe()</code> zostaje głównie do przykładów i miejsc brzegowych.</p>
+<pre><code>Flux&lt;String&gt; names = Flux.just("Anna", "Ada", "Adam")
+        .map(String::toUpperCase)
+        .filter(name -&gt; name.length() &gt; 3);
+
+names.subscribe(
+        name -&gt; System.out.println("onNext: " + name),
+        error -&gt; System.err.println("onError: " + error),
+        () -&gt; System.out.println("onComplete"));</code></pre>
+<h3>Operatory, od których warto zacząć</h3>
+<p>Na <code>Mono</code>/<code>Flux</code> operujemy metodami-operatorami, z których każdy zwraca nowy strumień:</p>
+<ul><li><code>map</code> — przekształca element synchronicznie (1 → 1).</li><li><code>flatMap</code> — przekształca element w nowy strumień i spłaszcza wyniki (np. wywołanie HTTP dla każdego elementu); kolejność wyników nie jest gwarantowana, od tego jest <code>concatMap</code>.</li><li><code>filter</code>, <code>take</code>, <code>skip</code> — wybór elementów.</li><li><code>zip</code>, <code>merge</code>, <code>concat</code> — łączenie strumieni.</li><li><code>onErrorResume</code>, <code>onErrorReturn</code>, <code>retry</code> — obsługa błędów; błąd w strumieniu to sygnał <code>onError</code>, nie wyjątek rzucany do wywołującego, więc <code>try-catch</code> wokół operatorów go nie złapie.</li><li><code>subscribeOn</code> / <code>publishOn</code> — na jakich wątkach (schedulerach) wykonuje się praca; operacje blokujące (JDBC, pliki) trzeba odsunąć na <code>Schedulers.boundedElastic()</code>, inaczej zatykają wątki obsługi zdarzeń.</li></ul>
+<p>Przykład bliższy praktyce — pobranie użytkowników i ich zamówień bez blokowania:</p>
+<pre><code>Mono&lt;List&lt;Order&gt;&gt; ordersForUser(long userId) {
+    return userRepository.findById(userId)          // Mono&lt;User&gt;
+            .flatMapMany(user -&gt; orderRepository.findByUser(user)) // Flux&lt;Order&gt;
+            .collectList();                          // Mono&lt;List&lt;Order&gt;&gt;
+}</code></pre>
+<h3>Kiedy Mono.just, a kiedy Optional</h3>
+<p>W dokumentacji Reactor (linki poniżej) szczególnie przydatne są: zestawienie „który operator wybrać” — m.in. kiedy użyć <code>Mono.just</code>, a kiedy lepszy jest <code>Optional</code> (gdy wartość już masz w ręku i nie ma asynchroniczności, <code>Optional</code> jest prostszy) — oraz FAQ z najlepszymi praktykami, np. jak odebrać i obsłużyć żądanie synchroniczne w kodzie reaktywnym. Do ćwiczeń twórcy Reactor przygotowali projekt lite-rx-api-hands-on na GitHubie: uzupełniasz rozpoczęty kod i testy same mówią, czy operatory dobrane są dobrze. Bardzo polecam.</p>
+<h3>Na co uważać</h3>
+<ul><li>Zapomniane <code>subscribe()</code> to najczęstszy błąd początkujących: kod „nic nie robi”, bo strumień nigdy nie wystartował.</li><li>Nie blokuj w środku strumienia: <code>Thread.sleep</code>, synchroniczne HTTP i JDBC na wątkach Netty potrafią zatrzymać całą aplikację. Blokowanie odsuwaj na <code>boundedElastic</code>, a najlepiej zamień na API reaktywne (R2DBC, WebClient).</li><li><code>flatMap</code> bez limitu współbieżności przy dużym strumieniu wygeneruje tysiące równoległych wywołań. Parametr <code>flatMap(fn, concurrency)</code> pozwala to ograniczyć.</li><li>Błędy obsługuj operatorami (<code>onErrorResume</code>, <code>retry</code> z backoffem), a nie <code>try-catch</code> — sygnał błędu płynie strumieniem, nie stosem wywołań.</li><li>Testuj <code>StepVerifier</code> z reactor-test, a nie <code>block()</code> w teście — <code>block()</code> ukrywa problemy z backpressure i anulowaniem.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Reactive Streams to kontrakt: Publisher wysyła tylko tyle, ile Subscriber zamówił przez <code>request(n)</code>, a koniec i błąd są osobnymi sygnałami. Reactor ubiera ten kontrakt w <code>Mono</code> (0–1 element) i <code>Flux</code> (0–N) oraz bogaty zestaw operatorów (<code>map</code>, <code>flatMap</code>, <code>onErrorResume</code>). Pamiętaj o trzech rzeczach: bez subskrypcji nic się nie wykonuje, nie blokuj wątków zdarzeń i obsługuj błędy operatorami.</p>
+<p>Źródła: <a href="https://github.com/reactive-streams/reactive-streams-jvm">https://github.com/reactive-streams/reactive-streams-jvm</a>, <a href="https://projectreactor.io/docs/core/release/reference/">https://projectreactor.io/docs/core/release/reference/</a>, <a href="https://github.com/reactor/lite-rx-api-hands-on">https://github.com/reactor/lite-rx-api-hands-on</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/05/reactive-streams-i-projekt-reactor.html">Czytaj na Blogspocie</a></p></article><nav class="pagination"><a href="strona-2.html">Poprzednia</a><a href="index.html">1</a><a href="strona-2.html">2</a><span class="current">3</span><a href="strona-4.html">4</a><a href="strona-5.html">5</a><a href="strona-6.html">6</a><a href="strona-7.html">7</a><a href="strona-8.html">8</a><a href="strona-9.html">9</a><a href="strona-10.html">10</a><a href="strona-11.html">11</a><a href="strona-12.html">12</a><a href="strona-13.html">13</a><a href="strona-14.html">14</a><a href="strona-15.html">15</a><a href="strona-16.html">16</a><a href="strona-4.html">Następna</a></nav>
+</main>
+<footer><div style="text-align:left"><article style="padding:0;overflow:hidden"><div style="height:180px;background:url(assets/tlo.jpg) center/cover no-repeat"></div><div style="padding:0 30px 26px"><img src="assets/avatar.jpg" alt="Avatar" style="width:112px;height:112px;border-radius:50%;border:4px solid #fff;object-fit:cover;margin-top:-56px;display:block"><h2 style="margin-top:12px">O mnie</h2><div class="content"><p>Autor bloga technicznego o programowaniu i narzędziach. Wpisy na tej stronie synchronizują się z Blogspotem.</p><p><a href="https://www.linkedin.com/feed/">LinkedIn</a></p></div></div></article></div><p>© 2026</p></footer>
+</div>
+</body>
+</html>

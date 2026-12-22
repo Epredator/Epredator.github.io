@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etroya.pl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geo&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Lato,Arial,Helvetica,sans-serif;background-color:#062f1d;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(rgba(57,211,83,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(57,211,83,.16) 1px,transparent 1px);background-size:14px 14px,14px 14px,70px 70px,70px 70px;color:#222}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:52px 0 30px;color:#fff}header h1{margin:0;font-family:Geo,Arial,sans-serif;font-weight:400;font-size:46px;letter-spacing:.5px}header p{margin:8px 0 0;color:#cdeeda;font-size:17px}
+article{background:#fff;border-radius:8px;padding:26px 30px;margin:0 0 26px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+article h2{margin:0 0 6px;font-family:Lato,Arial,Helvetica,sans-serif;font-size:28px;line-height:1.2}article h2 a{color:#0b6b3a;text-decoration:none}article h2 a:hover{text-decoration:underline}
+.date{color:#777;font-size:13px;margin:0 0 16px}.content{font-size:15.5px;line-height:1.65;overflow-wrap:break-word}.content img{max-width:100%;height:auto}.content a{color:#0b6b3a}.content pre{overflow-x:auto;background:#f4f4f4;padding:12px;border-radius:6px;font-size:13.5px}.content code{font-family:Consolas,monospace}.content table{border-collapse:collapse;max-width:100%}.content td,.content th{border:1px solid #ccc;padding:6px 10px}
+.more{margin:18px 0 0}.more a{color:#0b6b3a;font-weight:bold;text-decoration:none}.more a:hover{text-decoration:underline}
+footer{padding:6px 0 42px;color:#fff;font-size:14px}
+.pagination{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0} .pagination a,.pagination span{background:#fff;color:#0d5c2e;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700} .pagination span.current{background:#0d5c2e;color:#fff} </style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Etroya.pl</h1><p>web notatnik technologiczny</p></header>
+<main>
+
+<article><h2><a href="https://adamtrojnar.blogspot.com/2020/04/tworzenie-historyjek-stories-co-oznacza.html">Tworzenie historyjek użytkownika — co oznaczają INVEST oraz 3C</a></h2><p class="date">6 kwietnia 2020</p><div class="content"><p>Historyjki użytkownika (user stories) mają swój początek w eXtreme Programming. Zespoły scrumowe implementują, w zależności od doświadczenia i potrzeb, różne techniki: eXtreme Programming, Test-Driven Development, programowanie w parach lub całym zespołem przy jednym komputerze. Historyjka jest w tym wszystkim najmniejszą jednostką wartości: opisuje, kto czego potrzebuje i po co — tak, żeby zespół mógł to dostarczyć i zweryfikować w jednym sprincie.</p>
+<p>Dobrze przemyślana historyjka spełnia dwie checklisty: <b>3C</b> (z czego się składa) oraz <b>INVEST</b> (jakiej jest jakości).</p>
+<h3>3C: Card, Conversation, Confirmation</h3>
+<p><b>Card (karta).</b> Historyjkę zapisujemy na karcie — dawniej samoprzylepnej karteczce, dziś zwykle jako zadanie w Jirze. Karta powinna mieć powtarzalny szablon odpowiadający na pytania: kto? co? dlaczego? Klasyczna forma:</p>
+<blockquote>Jako &lt;rola użytkownika&gt; chcę &lt;akcja&gt;, aby &lt;korzyść&gt;.<br>(As a &lt;user role&gt; I want &lt;action&gt; so that &lt;benefit&gt;.)</blockquote>
+<p>Przykład: „Jako klient chcę widzieć ekran powitalny po zalogowaniu do portalu, aby od razu widzieć swoje konta i transakcje”. Zwróć uwagę na część „aby” — to ona mówi, po co historyjka istnieje, i pozwala zaproponować prostsze rozwiązanie, jeśli istnieje.</p>
+<p><b>Conversation (rozmowa).</b> Karta to tylko zaproszenie do rozmowy, nie specyfikacja. Każdy członek zespołu przed rozpoczęciem pracy powinien przygotować się na ile to możliwe: im wcześniej mamy potrzebne informacje i dobrze wykorzystany czas na analizę, tym mniej zajmie implementacja. Wątpliwości przedstawiamy Właścicielowi Produktu i całemu zespołowi, zapraszając też osoby bezpośrednio związane z historyjką — przedstawicieli biznesu czy innych zespołów.</p>
+<p><b>Confirmation (potwierdzenie).</b> Właściciel Produktu oraz zespół wspólnie zgadzają się, że historyjka jest kompletna i może być poddana implementacji. Muszą współpracować proaktywnie. Historyjka zawiera kryteria akceptacji, dzięki którym wszystkie strony stwierdzą, czy jest ukończona. Dobry format kryteriów to given/when/then:</p>
+<blockquote><b>Given</b> jestem zalogowany do portalu na komputerze i nigdy nie logowałem się na telefonie,<br><b>When</b> loguję się do portalu na telefonie,<br><b>Then</b> widzę ekran logowania z informacją o nowym urządzeniu.</blockquote>
+<p>Kryteria akceptacji zapisane w tym formacie da się wprost przełożyć na testy akceptacyjne — i o to chodzi.</p>
+<h3>INVEST: jakość historyjki</h3>
+<p>Akronim INVEST to sześć cech dobrej historyjki:</p>
+<ul><li><b>Independent (niezależna)</b> — historyjki muszą być jak najbardziej niezależne. Im mniej zależności, np. technicznych, tym lepiej: zespół może je realizować w dowolnej kolejności i nie blokuje się nawzajem.</li><li><b>Negotiable (negocjowalna)</b> — wszystko jest zmienne, szczególnie zespoły pracujące w metodyce Agile muszą wziąć to sobie do serca. Zostaw przestrzeń na modyfikację: karta opisuje potrzebę, a nie gotowe rozwiązanie.</li><li><b>Valuable (wartościowa)</b> — musimy wiedzieć, jaka wartość biznesowa stoi za historyjką. Wszystkie historyjki powinny być połączone z jasno określonymi celami biznesowymi; jeśli nikt nie umie powiedzieć, kto na niej zyskuje, prawdopodobnie nie jest potrzebna.</li><li><b>Estimable (estymowalna)</b> — historyjka musi być na tyle zrozumiana przez zespół, aby mógł określić, ile zajmie jej wykonanie. Nie oznacza to, że musimy znać każdy szczegół implementacji — ale niepewności trzeba nazwać, a nie ukryć w estymacie.</li><li><b>Small (mała)</b> — historyjka musi zmieścić się w jednym sprincie, a najlepiej w kilku dniach pracy. Jednym z dobrych sposobów na podział jest sprawdzenie, gdzie w opisie występuje słowo „lub” oraz „i”. Inne metody podziału:<ul><li>na podstawie kolejnych kroków użytkowania,</li><li>na podstawie kanału wejścia/wyjścia (każdy kanał osobną historią),</li><li>ze względu na dostępne opcje funkcjonalności,</li><li>ze względu na rolę osoby,</li><li>ze względu na datę — każdy ważniejszy okres osobną historyjką,</li><li>ze względu na operacje CRUD.</li></ul>Ważna uwaga: nigdy nie dziel historyjek ze względu na system, komponent ani szczegół architektury. Historyjka „backend do logowania” i „frontend do logowania” osobno nie dają żadnej wartości — dopiero razem, a wtedy podział był pozorny.</li><li><b>Testable (testowalna)</b> — każda osoba zaangażowana w historyjkę musi się zgodzić, w jaki sposób będzie ona testowana. Najlepiej, aby zespół miał zdefiniowane Definition of Done (DoD), wspólne dla wszystkich historyjek.</li></ul>
+<h3>Jak to wygląda w praktyce</h3>
+<p>Słaba historyjka: „Zrobić logowanie”. Nie wiadomo dla kogo, po co, co znaczy „zrobione” i czy zmieści się w sprincie.</p>
+<p>Dobra historyjka: „Jako klient chcę zalogować się adresem e-mail i hasłem, aby mieć dostęp do swoich kont”, z kryteriami akceptacji: poprawne dane wpuszczają do portalu, błędne hasło pokazuje komunikat bez ujawniania, czy konto istnieje, po pięciu błędnych próbach konto blokuje się na 15 minut. Jest niezależna, mała, testowalna i wiadomo, kto na niej zyskuje.</p>
+<h3>Na co uważać</h3>
+<ul><li>Historyjka to nie zadanie techniczne. „Dodać kolumnę do bazy” nie ma użytkownika ani korzyści — takie rzeczy są krokami wewnątrz historyjki, nie osobnymi historyjkami.</li><li>Kryteria akceptacji to nie lista życzeń. Jeśli jest ich dwadzieścia, historyjka jest za duża — podziel ją według metod z punktu Small.</li><li>„Negocjowalna” nie znaczy „nieokreślona”. Rozmowa ma się odbyć przed sprintem, a nie w jego trakcie, gdy zespół już koduje zgadywankę.</li><li>Estymata nie jest zobowiązaniem co do daty. Służy planowaniu kolejności, a nie rozliczeniu zespołu.</li></ul>
+<h3>Podsumowanie</h3>
+<p>3C mówi, z czego składa się historyjka: karta z szablonem kto/co/dlaczego, rozmowa, która doprecyzowuje szczegóły, i potwierdzenie w postaci kryteriów akceptacji. INVEST sprawdza jej jakość: niezależna, negocjowalna, wartościowa, estymowalna, mała i testowalna. Historyjka, która przechodzi obie checklisty, mieści się w sprincie i wiadomo, kiedy jest skończona.</p>
+<p>Źródła: <a href="https://www.berteig.com/how-to-apply-agile/summary-of-user-stories-the-three-cs-and-invest/">https://www.berteig.com/how-to-apply-agile/summary-of-user-stories-the-three-cs-and-invest/</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/04/tworzenie-historyjek-stories-co-oznacza.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2020/04/jak-zamknac-proces-nasluchujacym-na.html">Jak zamknąć proces zajmujący port — Windows, Linux i macOS</a></h2><p class="date">2 kwietnia 2020</p><div class="content"><p>Klasyczny komunikat przy starcie aplikacji: „port 8080 is already in use”. Zwykle winny jest poprzedni, niedomknięty proces — serwer deweloperski, który przeżył zamknięcie terminala, albo druga instancja tej samej aplikacji. Procedura jest zawsze ta sama: znajdź PID procesu nasłuchującego na porcie, sprawdź, co to za program, i dopiero potem go zamknij. Poniżej warianty dla Windows, Linuksa i macOS.</p>
+<h3>Windows: netstat i taskkill</h3>
+<p>W konsoli Windows (cmd lub PowerShell) wyszukaj PID używający portu:</p>
+<pre><code>netstat -ano | findstr :8080</code></pre>
+<p>Wynik pokazuje m.in. kolumnę PID. Zwróć uwagę na stan <code>LISTENING</code> — to proces nasłuchujący; wpisy <code>ESTABLISHED</code>/<code>TIME_WAIT</code> to połączenia, nie właściciel portu. Zanim zabijesz proces, sprawdź, co to jest:</p>
+<pre><code>tasklist /FI "PID eq 1234"</code></pre>
+<p>Jeśli to Twój zawieszony serwer (np. <code>node.exe</code> albo <code>java.exe</code>), zamknij go:</p>
+<pre><code>taskkill /PID 1234 /F</code></pre>
+<p>Po poprawnym zamknięciu konsola pokaże komunikat <code>SUCCESS: The process with PID 1234 has been terminated.</code></p>
+<p>W PowerShellu to samo zrobisz czytelniej, bez parsowania tekstu:</p>
+<pre><code>Get-NetTCPConnection -LocalPort 8080 -State Listen |
+  Select-Object LocalAddress, LocalPort, OwningProcess
+Stop-Process -Id 1234 -Force</code></pre>
+<p>Graficzna alternatywa z oryginału wpisu to <strong>CurrPorts</strong> (NirSoft): wyświetla listę procesów z kolumnami Local Port i Process Id, więc zablokowany port (np. 8080 zajęty przez <code>node.exe</code>) znajdujesz wzrokiem i odczytujesz PID do <code>taskkill</code>.</p>
+<h3>Linux: ss, lsof, fuser</h3>
+<p>Na Linuksie <code>netstat</code> ustąpił miejsca poleceniu <code>ss</code> (pakiet iproute2):</p>
+<pre><code>sudo ss -tlnp 'sport = :8080'</code></pre>
+<p>Flagi: <code>-t</code> TCP, <code>-l</code> tylko nasłuchujące, <code>-n</code> bez rozwiązywania nazw, <code>-p</code> pokaż proces. Bez <code>sudo</code> zobaczysz tylko własne procesy. Alternatywnie:</p>
+<pre><code>sudo lsof -i :8080</code></pre>
+<p>Zamknięcie procesu: najpierw grzecznie sygnałem SIGTERM, dopiero gdy nie reaguje — SIGKILL:</p>
+<pre><code>kill 1234        # SIGTERM: proces może się posprzątać
+kill -9 1234     # SIGKILL: natychmiast, bez sprzątania</code></pre>
+<p>Jednolinijkowa wersja z <code>fuser</code>, która sama znajduje i zabija proces na porcie:</p>
+<pre><code>sudo fuser -k 8080/tcp</code></pre>
+<h3>macOS: lsof</h3>
+<p>Na macOS nie ma <code>ss</code>; standardem jest <code>lsof</code>:</p>
+<pre><code>lsof -nP -iTCP:8080 -sTCP:LISTEN
+kill 1234</code></pre>
+<p>Flaga <code>-nP</code> wyłącza rozwiązywanie nazw hostów i portów, dzięki czemu wynik jest szybki i jednoznaczny (widzisz <code>8080</code>, a nie nazwę usługi).</p>
+<h3>Na co uważać</h3>
+<ul><li>Najpierw identyfikuj, potem zabijaj. PID z <code>netstat</code> może należeć do usługi systemowej albo bazy danych, której zamknięcie zaboli bardziej niż zajęty port. <code>tasklist</code> / <code>ps -p 1234</code> kosztuje sekundę.</li><li><code>taskkill /F</code> i <code>kill -9</code> to ostateczność: proces nie zapisze stanu, nie zamknie plików ani połączeń. Zacznij od zwykłego zamknięcia (Ctrl+C w terminalu, <code>kill</code> bez <code>-9</code>, <code>taskkill</code> bez <code>/F</code>).</li><li>Port może trzymać kontener Dockera albo maszyna wirtualna (WSL). Wtedy PID wskazuje na proces Dockera/WSL i zabijanie go jest złym pomysłem — zatrzymaj kontener (<code>docker ps</code>, <code>docker stop</code>) albo zmień mapowanie portów.</li><li>Jeśli port wraca po restarcie aplikacji, problemem jest konfiguracja (dwie usługi na tym samym porcie), a nie zawieszony proces. Rozważ zmianę portu aplikacji (<code>server.port</code> w Spring Boot, <code>--port</code> w narzędziach CLI) zamiast wojny o 8080.</li><li>Porty poniżej 1024 na Linuksie/macOS wymagają uprawnień roota do nasłuchiwania; „permission denied” przy starcie to inny problem niż zajęty port.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Zajęty port rozwiązujesz w trzech krokach: znajdź PID (<code>netstat -ano</code> / <code>Get-NetTCPConnection</code> na Windows, <code>ss -tlnp</code> lub <code>lsof</code> na Linuksie i macOS), sprawdź, co to za proces, i zamknij go najłagodniej, jak się da (<code>taskkill</code>, <code>kill</code>, w ostateczności <code>/F</code> / <code>-9</code>). CurrPorts zostaje wygodną opcją graficzną na Windows.</p>
+<p>Źródła: <a href="https://mkyong.com/linux/linux-which-application-is-using-port-8080/">https://mkyong.com/linux/linux-which-application-is-using-port-8080/</a>, <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/taskkill">https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/taskkill</a>, <a href="https://man7.org/linux/man-pages/man8/ss.8.html">https://man7.org/linux/man-pages/man8/ss.8.html</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/04/jak-zamknac-proces-nasluchujacym-na.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2020/03/interfejsy-funkcjonalne-wprowadzone-w.html">Interfejsy funkcjonalne w Javie 8 — jedna metoda abstrakcyjna i Predicate w praktyce</a></h2><p class="date">28 marca 2020</p><div class="content"><p>Interfejs funkcjonalny to interfejs posiadający <strong>dokładnie jedną</strong> metodę abstrakcyjną (Single Abstract Method, SAM). To ograniczenie jest celowe: dzięki niemu kompilator wie, którą metodę implementuje wyrażenie lambda, i może przyjąć lambdę wszędzie tam, gdzie oczekiwany jest taki interfejs. Poza tą jedną metodą abstrakcyjną interfejs może mieć dowolnie wiele metod domyślnych i statycznych — one nie psują „funkcyjności”.</p>
+<p>Uwaga na częsty błąd w notatkach: nie „przynajmniej jedna metoda abstrakcyjna” i nie „wiele metod abstrakcyjnych”. Druga metoda abstrakcyjna sprawia, że interfejs przestaje być funkcjonalny i lambda już się do niego nie przypisze. Pilnuje tego adnotacja <code>@FunctionalInterface</code> — warto ją stawiać na własnych interfejsach, bo błąd wychodzi przy kompilacji interfejsu, a nie dopiero u użytkowników:</p>
+<pre><code>@FunctionalInterface
+interface PriceCalculator {
+    BigDecimal calculate(BigDecimal base, BigDecimal taxRate);
+
+    default BigDecimal withVat(BigDecimal base) {
+        return calculate(base, new BigDecimal("0.23"));
+    }
+}</code></pre>
+<h3>Funkcyjne interfejsy, które już znasz</h3>
+<p>Java 8 nie wymyśliła interfejsów funkcjonalnych od zera — wiele istniejących interfejsów spełnia warunek SAM i od razu zaczęło działać z lambdami:</p>
+<ul><li><code>Comparable&lt;T&gt;</code> — jedna metoda <code>compareTo</code>; sortowanie przez <code>Comparator.comparing(...)</code> to ten sam pomysł.</li><li><code>Runnable</code> — jedna metoda <code>run</code>; zamiast klasy anonimowej piszesz <code>new Thread(() -&gt; doWork())</code>.</li><li><code>Callable&lt;V&gt;</code> — jedna metoda <code>call</code>, która w odróżnieniu od <code>Runnable</code> zwraca wynik i może rzucić wyjątek.</li><li><code>ActionListener</code> — jedna metoda <code>actionPerformed</code> (Swing).</li></ul>
+<p>Pakiet <code>java.util.function</code> zawiera natomiast predefiniowane interfejsy funkcyjne do codziennej pracy: <code>Predicate</code>, <code>Function</code>, <code>Consumer</code>, <code>Supplier</code> i operatory wraz z wersjami dwuargumentowymi. Szczegółowy przegląd tego pakietu jest w osobnym wpisie; tutaj skupimy się na <code>Predicate</code>, bo to na nim najlepiej widać ideę.</p>
+<h3>Predicate: funkcja zwracająca prawda/fałsz</h3>
+<p><code>Predicate&lt;T&gt;</code> to funkcja matematyczna, która dla podanej wartości zwraca <code>boolean</code> — odpowiada, czy warunek jest spełniony. Wprowadzony w Javie 8, ma jedną metodę abstrakcyjną <code>test()</code>, która przyjmuje jedną wartość, wykonuje sprawdzenie i zwraca wynik.</p>
+<p>Przykład dla parametru generycznego <code>Integer</code>:</p>
+<pre><code>import java.util.function.Predicate;
+
+public class PredicateSampleInt {
+    public static void main(String[] args) {
+        Predicate&lt;Integer&gt; p = i -&gt; i &gt; 10;
+        System.out.println(p.test(100)); // true
+        System.out.println(p.test(9));   // false
+    }
+}</code></pre>
+<p>Przykład dla <code>String</code> — uwaga, napisów nie porównujemy operatorem <code>&gt;</code>, tylko sprawdzamy np. długość:</p>
+<pre><code>Predicate&lt;String&gt; longerThan5 = s -&gt; s.length() &gt; 5;
+System.out.println(longerThan5.test("Ala ma kota")); // true
+System.out.println(longerThan5.test("Kot"));         // false</code></pre>
+<p>Przykład dla kolekcji — predykat przyjmuje kolekcję i sprawdza, czy jest pusta. Zwróć uwagę na typy generyczne zamiast surowego <code>Collection</code> i na to, że do <code>test</code> przekazujemy kolekcję, a nie liczbę:</p>
+<pre><code>List&lt;String&gt; names = new ArrayList&lt;&gt;();
+names.add("a");
+
+Predicate&lt;List&lt;String&gt;&gt; isEmpty = c -&gt; c.isEmpty();
+System.out.println(isEmpty.test(names));          // false
+System.out.println(isEmpty.test(List.of()));      // true</code></pre>
+<p>Ten sam predykat możesz zapisać referencją do metody: <code>Predicate&lt;List&lt;String&gt;&gt; isEmpty = List::isEmpty;</code> — to ta sama funkcja, tylko krócej.</p>
+<h3>Łączenie predykatów</h3>
+<p>Istnieje również możliwość łączenia predykatów metodami domyślnymi:</p>
+<ul><li>negacja: <code>p1.negate()</code></li><li>koniunkcja (i): <code>p1.and(p2)</code></li><li>alternatywa (lub): <code>p1.or(p2)</code></li></ul>
+<pre><code>Predicate&lt;Integer&gt; positive = i -&gt; i &gt; 0;
+Predicate&lt;Integer&gt; even = i -&gt; i % 2 == 0;
+
+Predicate&lt;Integer&gt; positiveEven = positive.and(even);
+Predicate&lt;Integer&gt; notPositive = positive.negate();
+
+List&lt;Integer&gt; numbers = List.of(-4, -3, 0, 1, 2, 3, 4);
+List&lt;Integer&gt; result = numbers.stream()
+        .filter(positiveEven)
+        .toList(); // [2, 4]</code></pre>
+<p>Łączenie działa leniwie i z krótkim spięciem: w <code>p1.and(p2)</code> drugi predykat nie wykona się, gdy pierwszy zwróci <code>false</code> — tak jak przy operatorze <code>&amp;&amp;</code>. Dzięki temu złożony warunek budujesz z małych, nazwanych kawałków, które da się testować osobno, zamiast jednego długiego <code>if</code> z pięcioma warunkami.</p>
+<h3>Gdzie predykaty spotkasz na co dzień</h3>
+<ul><li><code>Stream.filter(predicate)</code> — wybór elementów strumienia.</li><li><code>Collection.removeIf(predicate)</code> — usuwanie elementów spełniających warunek.</li><li><code>Files.find(...)</code> i wyszukiwanie w kolekcjach — warunek jako parametr zamiast osobnej pętli.</li><li>Walidacja: lista reguł jako <code>List&lt;Predicate&lt;Order&gt;&gt;</code>, sprawdzana w pętli albo strumieniem.</li></ul>
+<h3>Na co uważać</h3>
+<ul><li>Dokładnie jedna metoda abstrakcyjna. Metody domyślne i statyczne są dozwolone, druga abstrakcyjna — nie. Stawiaj <code>@FunctionalInterface</code>, żeby kompilator pilnował tego za Ciebie.</li><li>Metody <code>Object</code> (<code>equals</code>, <code>hashCode</code>, <code>toString</code>) zadeklarowane w interfejsie nie liczą się do limitu SAM — implementacja i tak dziedziczy je po <code>Object</code>.</li><li>Dla typów prymitywnych używaj <code>IntPredicate</code>, <code>LongPredicate</code>, <code>DoublePredicate</code> — <code>Predicate&lt;Integer&gt;</code> w gorącej pętli oznacza boxing każdej wartości.</li><li>Predykat powinien być czysty: bez efektów ubocznych i bez zmiany stanu. <code>filter</code> może wywołać go w nieoczekiwanej kolejności (zwłaszcza w strumieniu równoległym), a efekt uboczny w warunku to przepis na trudny błąd.</li><li>Nazywaj predykaty jak pytania: <code>isEmpty</code>, <code>positive</code>, <code>longerThan5</code>. Warunek czytany w <code>filter(...)</code> ma brzmieć jak zdanie.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Interfejs funkcjonalny to dokładnie jedna metoda abstrakcyjna plus dowolnie wiele metod domyślnych i statycznych — to ta jedna metoda pozwala przypisać lambdę. Stare interfejsy (<code>Runnable</code>, <code>Callable</code>, <code>Comparable</code>) zyskały dzięki temu drugie życie, a pakiet <code>java.util.function</code> dostarczył gotowe kształty. <code>Predicate</code> pokazuje ideę najlepiej: mały, nazwany warunek, który łączysz przez <code>and</code>/<code>or</code>/<code>negate</code> i przekazujesz do <code>filter</code> zamiast przepisywać pętle.</p>
+<p>Źródła: <a href="https://docs.oracle.com/javase/8/docs/api/java/util/function/Predicate.html">https://docs.oracle.com/javase/8/docs/api/java/util/function/Predicate.html</a>, <a href="https://dev.java/learn/lambdas/">https://dev.java/learn/lambdas/</a>, <a href="https://learn.oracle.com/ols/course/prepare-for-java-se-certification/82508/79482/124478">https://learn.oracle.com/ols/course/prepare-for-java-se-certification/82508/79482/124478</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/03/interfejsy-funkcjonalne-wprowadzone-w.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2020/03/roznice-miedzy-interfejsem-z-metoda.html">Interfejs z metodą domyślną a klasa abstrakcyjna — różnice i kiedy co wybrać</a></h2><p class="date">25 marca 2020</p><div class="content"><p>Od Javy 8 interfejs może mieć metody z implementacją (domyślne, <code>default</code>), więc pytanie „interfejs czy klasa abstrakcyjna?” przestało być oczywiste. Poniżej lista różnic między interfejsem z metodą domyślną a klasą abstrakcyjną — zasady z Javy 8 obowiązują do dziś, doszły tylko metody prywatne w interfejsach (Java 9) i klasy zapieczętowane (sealed, Java 17).</p>
+<h3>Interfejs z metodą domyślną</h3>
+<ol><li>Każda zmienna w interfejsie jest zawsze <code>public static final</code> — to stała, nie można zadeklarować pola instancji.</li><li>Interfejs nie przechowuje stanu obiektu.</li><li>W interfejsie nie można deklarować konstruktora.</li><li>W interfejsie nie ma bloków inicjalizacyjnych instancji ani statycznych (jest tylko inicjalizacja stałych).</li><li>Interfejs funkcjonalny (jedna metoda abstrakcyjna) może być implementowany wyrażeniem lambda — niezależnie od tego, ile ma metod domyślnych.</li><li>W interfejsie nie można nadpisywać metod klasy <code>Object</code> (<code>equals</code>, <code>hashCode</code>, <code>toString</code>) metodą domyślną.</li></ol>
+<pre><code>interface Named {
+    String name(); // metoda abstrakcyjna
+
+    default String greeting() {
+        return "Cześć, " + name();
+    }
+}</code></pre>
+<h3>Klasa abstrakcyjna</h3>
+<ol><li>W klasie abstrakcyjnej można deklarować pola instancji, także chronione (<code>protected</code>), używane przez klasy dziedziczące.</li><li>Klasa abstrakcyjna może przechowywać stan obiektu.</li><li>W klasie abstrakcyjnej można deklarować konstruktory — wywoływane przez <code>super(...)</code> z klas pochodnych.</li><li>W klasie abstrakcyjnej można deklarować bloki inicjalizacyjne instancji i statyczne.</li><li>Klasy abstrakcyjnej nie zaimplementujesz lambdą — lambda działa tylko dla interfejsu funkcjonalnego.</li><li>W klasie abstrakcyjnej możesz nadpisywać metody klasy <code>Object</code>.</li></ol>
+<pre><code>abstract class Animal {
+    protected final String name;
+
+    protected Animal(String name) {
+        this.name = name;
+    }
+
+    abstract String sound();
+
+    String introduce() {
+        return name + " mówi: " + sound();
+    }
+
+    @Override
+    public String toString() {
+        return "Animal[" + name + "]";
+    }
+}</code></pre>
+<h3>Zestawienie</h3>
+<table><thead><tr><th>Cecha</th><th>Interfejs</th><th>Klasa abstrakcyjna</th></tr></thead><tbody><tr><td>Stan (pola instancji)</td><td>nie, tylko stałe <code>public static final</code></td><td>tak</td></tr><tr><td>Konstruktor</td><td>nie</td><td>tak</td></tr><tr><td>Bloki inicjalizacyjne</td><td>nie</td><td>tak</td></tr><tr><td>Metody z implementacją</td><td>domyślne, statyczne, prywatne (Java 9+)</td><td>dowolne</td></tr><tr><td>Lambda</td><td>tak, gdy jedna metoda abstrakcyjna</td><td>nie</td></tr><tr><td>Nadpisywanie metod <code>Object</code></td><td>nie</td><td>tak</td></tr><tr><td>Ile można „odziedziczyć”</td><td>wiele interfejsów</td><td>jedną klasę</td></tr><tr><td>Widoczność członków</td><td><code>public</code> (pola i metody abstrakcyjne)</td><td>dowolna, w tym <code>protected</code> i <code>private</code></td></tr></tbody></table>
+<p>Ostatni wiersz tabeli jest w praktyce najważniejszy: klasa może implementować wiele interfejsów, ale dziedziczy tylko po jednej klasie. Dlatego interfejs opisuje <strong>zdolność</strong> („umie się porównać”, „umie się zamknąć”), a klasa abstrakcyjna <strong>wspólną bazę</strong> z stanem i zachowaniem dla rodziny klas.</p>
+<h3>Konflikt metod domyślnych</h3>
+<p>Gdy klasa implementuje dwa interfejsy z tą samą metodą domyślną, kompilator nie zgaduje — musisz nadpisać metodę i jawnie wybrać implementację:</p>
+<pre><code>interface A { default String hello() { return "A"; } }
+interface B { default String hello() { return "B"; } }
+
+class C implements A, B {
+    @Override
+    public String hello() {
+        return A.super.hello(); // jawny wybór
+    }
+}</code></pre>
+<p>Jeśli jedna implementacja jest bardziej szczegółowa (interfejs dziedziczy po drugim), wygrywa ona automatycznie. Metoda z klasy — także odziedziczona po klasie abstrakcyjnej — zawsze wygrywa z metodą domyślną interfejsu.</p>
+<h3>Kiedy co wybrać</h3>
+<ul><li><strong>Interfejs</strong>, gdy definiujesz kontrakt dla niepowiązanych klas, chcesz wielu implementacji, mockowania w testach albo lambd. Metody domyślne dokładaj, gdy możesz je wyrazić przez inne metody interfejsu (jak <code>greeting()</code> przez <code>name()</code>), a od Javy 9 wydzielaj wspólną logikę do metod prywatnych interfejsu.</li><li><strong>Klasę abstrakcyjną</strong>, gdy klasy pochodne dzielą stan, konstruktor i znaczną część implementacji, a hierarchia jest zamknięta i Twoja. Wzorzec template method (szkielet algorytmu w klasie bazowej, kroki w pochodnych) to klasyczny przykład.</li><li><strong>Sealed</strong> (Java 17+), gdy chcesz zamknąć hierarchię do znanej listy podklas — działa i z klasami, i z interfejsami, a kompilator pilnuje wyczerpującego <code>switch</code>.</li></ul>
+<h3>Na co uważać</h3>
+<ul><li>Metoda domyślna to nie miejsce na logikę wymagającą stanu — interfejs stanu nie ma, więc taka metoda szybko zamienia się w zgadywanie przez gettery. Jeśli potrzebujesz pól, to znak, że chcesz klasy abstrakcyjnej albo kompozycji.</li><li>Dodanie metody abstrakcyjnej do opublikowanego interfejsu łamie wszystkich implementatorów. Metoda domyślna jest bezpiecznym sposobem ewolucji API — po to ją wprowadzono.</li><li>Nie twórz hierarchii klas „na zapas”. Kompozycja (pole z obiektem pomocniczym) zwykle wygrywa z głębokim dziedziczeniem, a interfejs + kompozycja pokrywa większość przypadków, w których dawniej sięgało się po klasę abstrakcyjną.</li><li><code>protected</code> w klasie abstrakcyjnej to część API dla klas pochodnych — zmieniaj je tak ostrożnie jak publiczne.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Interfejs z metodą domyślną daje kontrakt i zachowanie bez stanu: stałe zamiast pól, brak konstruktora, wiele implementowanych interfejsów i lambdy, gdy metoda abstrakcyjna jest jedna. Klasa abstrakcyjna daje wspólną bazę: stan, konstruktor, bloki inicjalizacyjne i nadpisywanie metod <code>Object</code>, ale tylko jedną w hierarchii. Wybieraj interfejs dla zdolności i kontraktów, klasę abstrakcyjną dla rodziny klas ze wspólnym stanem — a konflikt metod domyślnych rozwiązuj jawnie przez <code>A.super.metoda()</code>.</p>
+<p>Źródła: <a href="https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html">https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html</a>, <a href="https://dev.java/learn/interfaces/">https://dev.java/learn/interfaces/</a>, <a href="https://learn.oracle.com/ols/course/prepare-for-java-se-certification/82508/79482/124477">https://learn.oracle.com/ols/course/prepare-for-java-se-certification/82508/79482/124477</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/03/roznice-miedzy-interfejsem-z-metoda.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2020/02/java-8-features.html">Nowe funkcje w Javie 8 — lambda, Stream API i java.time</a></h2><p class="date">29 lutego 2020</p><div class="content"><p>Wersja 8 Javy została wydana 18 marca 2014 roku i do dziś jest jedną z najważniejszych premier w historii języka: to ona wprowadziła programowanie funkcyjne do Javy. Zasadnicze zmiany, które weszły wraz z Java 8:</p>
+<ul><li>wyrażenia lambda,</li><li>interfejsy funkcyjne (functional interfaces),</li><li>domyślne i statyczne metody w interfejsach,</li><li>gotowe interfejsy funkcyjne: <code>Predicate</code>, <code>Function</code>, <code>Consumer</code>, <code>Supplier</code> (szczegóły w osobnym wpisie o interfejsach funkcyjnych),</li><li>referencje do metod i konstruktorów operatorem <code>::</code>,</li><li>Stream API,</li><li>nowe API daty i czasu (<code>java.time</code>),</li><li><code>Optional</code> — pojemnik na wartość, która może nie istnieć.</li></ul>
+<h3>1. Wyrażenia lambda</h3>
+<p>Lambda to popularna nazwa funkcji anonimowej: bez nazwy i modyfikatora dostępu, zdefiniowanej w miejscu użycia. Najłatwiej zrozumieć ją, przechodząc od klasy anonimowej. Klasa anonimowa implementująca interfejs funkcyjny <code>Predicate</code> wygląda tak (uwaga: metoda nazywa się <code>test</code>, nie <code>apply</code>):</p>
+<pre><code>Predicate&lt;Integer&gt; isEven = new Predicate&lt;Integer&gt;() {
+    @Override
+    public boolean test(Integer integer) {
+        return integer % 2 == 0;
+    }
+};</code></pre>
+<p>Ta sama logika jako lambda to jedna linijka — kompilator wie z typu zmiennej, że chodzi o <code>Predicate&lt;Integer&gt;</code>, więc typy argumentów wnioskuje sam:</p>
+<pre><code>Predicate&lt;Integer&gt; isEven = integer -&gt; integer % 2 == 0;</code></pre>
+<p>Składnia: <code>-&gt;</code> oddziela argumenty (lewa strona) od ciała (prawa). Funkcję matematyczną <code>(x, y) → x² + y²</code> zapiszemy jako <code>(x, y) -&gt; x * x + y * y</code>. Przy jednym argumencie nawiasy można opuścić (<code>x -&gt; x * x</code>), a przy kilku instrukcjach dodajemy klamry i jawne <code>return</code>:</p>
+<pre><code>(x, y) -&gt; {
+    System.out.println("Squaring " + x + " and " + y);
+    return x * x + y * y;
+}</code></pre>
+<p>Lambda może używać zmiennych z otoczenia, o ile są finalne lub „efektywnie finalne” (niezmieniane po przypisaniu). W IntelliJ IDEA konwersję klasy anonimowej na lambdę podpowiada sama IDE (Alt+Enter).</p>
+<h3>Referencje do metod</h3>
+<p>Gdy lambda tylko wywołuje istniejącą metodę, można ją skrócić referencją <code>::</code>. Wyrażenie <code>integer -&gt; isEven.test(integer)</code> jest równoważne <code>isEven::test</code>, a <code>System.out::println</code> zastępuje <code>s -&gt; System.out.println(s)</code>. Działają też referencje do konstruktorów: <code>ArrayList::new</code> to <code>Supplier&lt;List&gt;</code>.</p>
+<pre><code>List&lt;Integer&gt; data = List.of(3, 1, 6, 2, 9, 0, 5, 4, 8, 7);
+List&lt;Integer&gt; evens = data.stream()
+        .filter(integer -&gt; integer % 2 == 0)
+        .toList();</code></pre>
+<h3>2. Domyślne i statyczne metody w interfejsach</h3>
+<p>Interfejs może mieć metody z implementacją: domyślne (<code>default</code>), które klasa implementująca może nadpisać, oraz statyczne, wywoływane przez nazwę interfejsu. To dzięki metodom domyślnym Java 8 dodała <code>stream()</code> i <code>forEach()</code> do istniejących kolekcji, nie łamiąc zgodności:</p>
+<pre><code>interface SampleInterf {
+    default void hello() {
+        System.out.println("default method");
+    }
+    static void info() {
+        System.out.println("static method");
+    }
+}
+
+class Test implements SampleInterf {
+    public static void main(String[] args) {
+        new Test().hello();   // default method
+        SampleInterf.info();  // static method
+    }
+}</code></pre>
+<p>Metody statycznej interfejsu nie można nadpisywać w klasie implementującej; działa jak metoda narzędziowa przypisana do interfejsu.</p>
+<h3>3. Stream API</h3>
+<p>Stream to interfejs z pakietu <code>java.util.stream</code> do deklaratywnego przetwarzania kolekcji: opisujesz, co ma się stać z elementami, a nie jak iterować. Strumień tworzymy z kolekcji metodą <code>stream()</code>, łączymy operacje pośrednie (<code>filter</code>, <code>map</code>, <code>sorted</code>) i kończymy operacją terminalną (<code>toList</code>, <code>count</code>, <code>reduce</code>):</p>
+<pre><code>List&lt;String&gt; names = employees.stream()
+        .filter(e -&gt; e.salary() &gt; 5000)
+        .map(Employee::name)
+        .sorted()
+        .toList();</code></pre>
+<p>Strumień jest jednorazowy — po operacji terminalnej nie można go użyć ponownie. Wariant <code>parallelStream()</code> dzieli pracę na wątki, ale opłaca się tylko przy dużych danych i operacjach bez efektów ubocznych.</p>
+<h3>4. java.time i Optional</h3>
+<p>Nowe API daty i czasu zastąpiło wadliwe <code>Date</code>/<code>Calendar</code> niemutowalnymi typami: <code>LocalDate</code>, <code>LocalTime</code>, <code>LocalDateTime</code>, <code>Instant</code>, <code>Duration</code>, <code>Period</code> i <code>DateTimeFormatter</code>:</p>
+<pre><code>LocalDate today = LocalDate.now();
+LocalDate inTwoWeeks = today.plusWeeks(2);
+long days = ChronoUnit.DAYS.between(today, inTwoWeeks);</code></pre>
+<p><code>Optional&lt;T&gt;</code> jawnie oznacza „wartość może nie istnieć” i wymusza obsługę tego przypadku zamiast <code>NullPointerException</code>:</p>
+<pre><code>Optional&lt;User&gt; user = repository.findById(id);
+String name = user.map(User::name).orElse("gość");</code></pre>
+<h3>Na co uważać</h3>
+<ul><li>Java 8 to dziś wersja historyczna: nowe projekty startują na aktualnym LTS (Java 25), a funkcje z tego wpisu są w niej oczywistością, z dodatkami jak <code>List.of</code> czy <code>Stream.toList()</code> (Java 16+; w Javie 8 zbierało się przez <code>collect(Collectors.toList())</code>).</li><li>Lambdy nie zastępują metod tam, gdzie logika jest długa — wielolinijkowa lambda w środku strumienia czyta się gorzej niż nazwana metoda i referencja <code>::</code>.</li><li><code>Optional</code> służy jako typ zwracany; nie używaj go jako pola klasy ani parametru metody.</li><li>Stare <code>Date</code>/<code>Calendar</code> w nowym kodzie to dług techniczny — <code>java.time</code> jest bezpieczne wątkowo i czytelniejsze.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Java 8 zmieniła styl pisania w Javie: lambdy i referencje do metod usunęły boilerplate klas anonimowych, interfejsy funkcyjne i metody domyślne umożliwiły Stream API, a <code>java.time</code> i <code>Optional</code> uporządkowały daty i brak wartości. Wszystko to jest dziś fundamentem języka — kolejne wersje tylko ten fundament rozbudowują.</p>
+<p>Źródła: <a href="https://docs.oracle.com/javase/8/docs/technotes/guides/language/enhancements.html">https://docs.oracle.com/javase/8/docs/technotes/guides/language/enhancements.html</a>, <a href="https://dev.java/learn/lambdas/">https://dev.java/learn/lambdas/</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/02/java-8-features.html">Czytaj na Blogspocie</a></p></article><nav class="pagination"><a href="strona-3.html">Poprzednia</a><a href="index.html">1</a><a href="strona-2.html">2</a><a href="strona-3.html">3</a><span class="current">4</span><a href="strona-5.html">5</a><a href="strona-6.html">6</a><a href="strona-7.html">7</a><a href="strona-8.html">8</a><a href="strona-9.html">9</a><a href="strona-10.html">10</a><a href="strona-11.html">11</a><a href="strona-12.html">12</a><a href="strona-13.html">13</a><a href="strona-14.html">14</a><a href="strona-15.html">15</a><a href="strona-16.html">16</a><a href="strona-5.html">Następna</a></nav>
+</main>
+<footer><div style="text-align:left"><article style="padding:0;overflow:hidden"><div style="height:180px;background:url(assets/tlo.jpg) center/cover no-repeat"></div><div style="padding:0 30px 26px"><img src="assets/avatar.jpg" alt="Avatar" style="width:112px;height:112px;border-radius:50%;border:4px solid #fff;object-fit:cover;margin-top:-56px;display:block"><h2 style="margin-top:12px">O mnie</h2><div class="content"><p>Autor bloga technicznego o programowaniu i narzędziach. Wpisy na tej stronie synchronizują się z Blogspotem.</p><p><a href="https://www.linkedin.com/feed/">LinkedIn</a></p></div></div></article></div><p>© 2026</p></footer>
+</div>
+</body>
+</html>

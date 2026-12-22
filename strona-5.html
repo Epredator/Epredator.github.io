@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etroya.pl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geo&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Lato,Arial,Helvetica,sans-serif;background-color:#062f1d;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(rgba(57,211,83,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(57,211,83,.16) 1px,transparent 1px);background-size:14px 14px,14px 14px,70px 70px,70px 70px;color:#222}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:52px 0 30px;color:#fff}header h1{margin:0;font-family:Geo,Arial,sans-serif;font-weight:400;font-size:46px;letter-spacing:.5px}header p{margin:8px 0 0;color:#cdeeda;font-size:17px}
+article{background:#fff;border-radius:8px;padding:26px 30px;margin:0 0 26px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+article h2{margin:0 0 6px;font-family:Lato,Arial,Helvetica,sans-serif;font-size:28px;line-height:1.2}article h2 a{color:#0b6b3a;text-decoration:none}article h2 a:hover{text-decoration:underline}
+.date{color:#777;font-size:13px;margin:0 0 16px}.content{font-size:15.5px;line-height:1.65;overflow-wrap:break-word}.content img{max-width:100%;height:auto}.content a{color:#0b6b3a}.content pre{overflow-x:auto;background:#f4f4f4;padding:12px;border-radius:6px;font-size:13.5px}.content code{font-family:Consolas,monospace}.content table{border-collapse:collapse;max-width:100%}.content td,.content th{border:1px solid #ccc;padding:6px 10px}
+.more{margin:18px 0 0}.more a{color:#0b6b3a;font-weight:bold;text-decoration:none}.more a:hover{text-decoration:underline}
+footer{padding:6px 0 42px;color:#fff;font-size:14px}
+.pagination{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0} .pagination a,.pagination span{background:#fff;color:#0d5c2e;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700} .pagination span.current{background:#0d5c2e;color:#fff} </style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Etroya.pl</h1><p>web notatnik technologiczny</p></header>
+<main>
+
+<article><h2><a href="https://adamtrojnar.blogspot.com/2020/02/angular-9-wydany.html">Od Angulara 9 do 22 — co zmieniło się od Ivy do sygnałów</a></h2><p class="date">6 lutego 2020</p><div class="content"><p>W lutym 2020 roku została wydana kolejna wersja Angulara — dziewiąta. Dziś (grudzień 2026) bieżąca wersja to <strong>Angular 22.3.x</strong>, a wersje do 20 włącznie nie mają już wsparcia. Warto więc wrócić do tamtej listy zmian i zobaczyć, które z nich były początkiem czegoś większego, a co zmieniło się od tego czasu naprawdę.</p>
+<h3>1. Ivy — silnik, który zmienił wszystko po cichu</h3>
+<p>Najważniejsza zmiana w Angularze 9: domyślna kompilacja z użyciem Ivy, nowego silnika renderującego. Dzięki niemu paczki nowo stworzonych aplikacji zajmowały mniej miejsca, a aplikacja szybciej otwierała się w przeglądarce użytkownika. Z perspektywy lat Ivy okazało się fundamentem: to na nim stanęły późniejsze zmiany, których w 2020 roku nikt nie zapowiadał — komponenty standalone (bez NgModule), nowy control flow w szablonach (<code>@if</code>, <code>@for</code>) i sygnały.</p>
+<h3>2. Ahead-of-time także w development</h3>
+<p>Od Angulara 9 <code>ng serve</code> kompiluje aplikację ahead-of-time (AOT) zamiast just-in-time (JIT): szablony są kompilowane przy budowaniu, a nie w przeglądarce, więc błędy szablonów wychodzą wcześniej, a start aplikacji jest szybszy. Dziś to oczywistość — JIT zniknął z codziennej pracy, a builder oparty o esbuild buduje projekt w sekundy.</p>
+<h3>3. Sprawdzanie typów w szablonach: basic, full, strict</h3>
+<p>Angular 9 rozbudował sprawdzanie szablonów o tryby basic, full i strict, definiujące, jak dokładnie Angular parsuje i typuje templatki komponentów. Kierunek się utrzymał: w nowych projektach <code>strictTemplates</code> jest włączone domyślnie, a literówka w nazwie pola w szablonie to błąd kompilacji, nie pusty ekran na produkcji. Włącz strict mode w starszym projekcie przy najbliższej okazji — koszt to poprawienie błędów, które i tak tam są.</p>
+<h3>4. <code>@ViewChild</code> i <code>static: false</code> domyślnie</h3>
+<p>W Angularze 9 <code>@ViewChild(...)</code> bez opcji <code>static</code> zachowuje się jak <code>static: false</code>, czyli element jest dostępny po wykryciu zmian (w <code>ngAfterViewInit</code>), a <code>static: true</code> ustawiasz tylko, gdy elementu potrzebujesz już w <code>ngOnInit</code>. Dziś do tego samego służą też zapytania sygnałowe <code>viewChild()</code>:</p>
+<pre><code>// Angular 9
+@ViewChild('input') input?: ElementRef&lt;HTMLInputElement&gt;;
+
+// Angular 22 — zapytanie jako sygnał
+readonly input = viewChild&lt;ElementRef&lt;HTMLInputElement&gt;&gt;('input');</code></pre>
+<h3>Co zmieniło się od Angulara 9 do 22</h3>
+<ul><li><strong>Standalone zamiast NgModule</strong> (od 14, domyślnie od 17/19): komponent deklaruje własne importy, moduły są opcjonalne.</li><li><strong>Sygnały</strong> (od 16, stabilne w kolejnych wersjach): reaktywność bez RxJS tam, gdzie wystarczy wartość; <code>signal</code>, <code>computed</code>, <code>effect</code>, wejścia <code>input()</code> i zapytania <code>viewChild()</code>. W Angularze 22 stabilne są też Signal Forms i Resource API (<code>resource()</code>, <code>httpResource()</code>).</li><li><strong>Zoneless</strong> (domyślnie w nowych projektach od 21): wykrywanie zmian bez zone.js, oparte o sygnały i zdarzenia; mniejsze paczki i przewidywalniejsze odświeżanie.</li><li><strong>OnPush domyślnie</strong> (22): komponenty odświeżają się, gdy zmienią się ich wejścia lub sygnały, a nie przy każdej okazji.</li><li><strong>Vitest zamiast Karmy</strong> w nowych projektach (od 21); Karma nadal działa, ale kierunek jest jasny.</li><li><strong>Cykl wydań</strong>: od Angulara 22 jedna wersja główna rocznie (czerwiec), wsparcie 12 miesięcy aktywne + 12 miesięcy LTS. Angular 22 wymaga Node <code>^22.22.3</code>, <code>^24.15.0</code> albo <code>&gt;=26</code> i TypeScripta 6.0.x.</li></ul>
+<p>Przykładowy komponent w dzisiejszym stylu — standalone, sygnały, nowy control flow:</p>
+<pre><code>import { Component, computed, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-counter',
+  template: `
+    &lt;button (click)="increment()"&gt;Kliknięć: {{ count() }}&lt;/button&gt;
+    @if (double() &gt; 10) {
+      &lt;p&gt;Podwojona wartość przekroczyła 10.&lt;/p&gt;
+    }
+  `,
+})
+export class CounterComponent {
+  readonly count = signal(0);
+  readonly double = computed(() =&gt; this.count() * 2);
+
+  increment(): void {
+    this.count.update(value =&gt; value + 1);
+  }
+}</code></pre>
+<h3>Aktualizacja: jedna wersja naraz</h3>
+<p>Instrukcja aktualizacji z 2020 roku (<code>npm install --no-save @angular/cli@^8.3.15</code>, potem <code>ng update @angular/cli @angular/core</code>) miała dobrą zasadę, która obowiązuje do dziś: aktualizuj o jedną wersję główną naraz i pozwól migracjom CLI wykonać większość pracy:</p>
+<pre><code>ng update @angular/cli @angular/core</code></pre>
+<p>Skok z Angulara 9 prosto do 22 nie jest wspierany — to trzynaście kroków, po drodze zmieniają się Node i TypeScript, a każdy krok warto domknąć zielonymi testami. Aktualny przewodnik krok po kroku znajdziesz na angular.dev (Update Guide), a schematy migracyjne (<code>ng generate @angular/core:standalone</code> i podobne) automatyzują przejście na standalone, nowy control flow i sygnały.</p>
+<h3>Na co uważać</h3>
+<ul><li>Wersje Angulara do 20 włącznie nie dostają już poprawek bezpieczeństwa. Projekt na Angularze 9 to nie „stabilny”, tylko niewspierany — zaplanuj aktualizację albo izolację.</li><li>Nie mieszaj stylów bez planu: komponenty standalone, NgModule, RxJS i sygnały mogą współistnieć, ale zespół powinien wiedzieć, który styl jest docelowy, inaczej każdy plik będzie wyglądał inaczej.</li><li>Zoneless wymaga dyscypliny: zmiana pola klasy poza sygnałem i zdarzeniem nie odświeży widoku. To celowe, ale stary kod liczący na zone.js trzeba przepisać, nie tylko wyłączyć polyfill.</li><li>Przypinaj wersje Node i TypeScripta do wymagań Angulara (<code>.nvmrc</code>, <code>engines</code>) — niezgodny Node to najczęstszy powód, dla którego <code>ng update</code> się wysypuje.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Angular 9 przyniósł Ivy, AOT w development, strict sprawdzanie szablonów i rozsądny domyślny <code>@ViewChild</code> — wszystko to zostało i stało się fundamentem. Od tego czasu framework zmienił się bardziej, niż zapowiadała tamta lista: standalone, sygnały, zoneless, OnPush domyślnie i Vitest. Jeśli Twój projekt pamięta jeszcze Angulara 9, droga do 22 prowadzi krokami <code>ng update</code> po jednej wersji — długa, ale w większości automatyczna.</p>
+<p>Źródła: <a href="https://blog.angular.io/version-9-of-angular-now-available-project-ivy-has-arrived-23c97b63cfa3">https://blog.angular.io/version-9-of-angular-now-available-project-ivy-has-arrived-23c97b63cfa3</a>, <a href="https://angular.dev/update-guide">https://angular.dev/update-guide</a>, <a href="https://angular.dev/reference/releases">https://angular.dev/reference/releases</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/02/angular-9-wydany.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2014/04/nie-mozesz-odpalic-projektu-z-tomcat-bo.html">Tomcat nie startuje: „port 8084 is already in use” — jak odblokować port</a></h2><p class="date">30 kwietnia 2014</p><div class="content"><p>Twoja aplikacja nie może zostać uruchomiona, ponieważ port, na którym chce się odpalić Tomcat, jest zajęty przez jakiś inny program. Najczęściej to poprzednia instancja Tomcata, która nie zamknęła się czysto, albo inna usługa na tym samym porcie. Masz trzy wyjścia: zamknąć proces trzymający port, zatrzymać usługę, która go trzyma, albo zmienić port Tomcata. Zacznij od diagnozy, kto ten port trzyma.</p>
+<p>Aktualnie (grudzień 2026) wspierane linie Tomcata to 11.0.x (najnowsza 11.0.30, wymaga Javy 17+), 10.1.x i 9.0.x (wsparcie do 31 marca 2027). Sam błąd wygląda tak samo we wszystkich: w logu <code>catalina.out</code> znajdziesz <code>java.net.BindException: Address already in use</code> albo komunikat IDE „Port 8084 is already in use”.</p>
+<h3>1. Sprawdź, który program używa portu</h3>
+<p>Na Linuksie:</p>
+<pre><code>sudo ss -tlnp 'sport = :8084'
+# starszy wariant z oryginału wpisu:
+netstat -o | grep 8084</code></pre>
+<p><code>netstat</code> wyświetla połączenia, tabele routujące, statystyki i tłumaczenia adresów sieciowych; po <code>|</code> wydajemy polecenie, aby zostały wyświetlone tylko wpisy zawierające numer portu 8084, co przyspiesza „ręczne” przeszukiwanie. Dziś preferowane jest <code>ss</code>, bo <code>netstat</code> nie ma w wielu dystrybucjach domyślnie. Na macOS:</p>
+<pre><code>lsof -nP -iTCP:8084 -sTCP:LISTEN</code></pre>
+<p>Na Windows:</p>
+<pre><code>netstat -ano | findstr :8084</code></pre>
+<p>We wszystkich przypadkach wynikiem jest PID procesu nasłuchującego na porcie.</p>
+<h3>2. Zamknij proces trzymający port</h3>
+<p>Najpierw sprawdź, co to za proces (<code>ps -p &lt;PID&gt;</code> na Linuksie/macOS, <code>tasklist /FI "PID eq &lt;PID&gt;"</code> na Windows). Jeśli to stary Tomcat (<code>java</code>), zamknij go najłagodniej, jak się da:</p>
+<pre><code>kill &lt;PID&gt;          # SIGTERM: Tomcat zamknie się czysto
+kill -9 &lt;PID&gt;       # tylko gdy nie reaguje</code></pre>
+<p>Na Windows odpowiednikiem jest:</p>
+<pre><code>taskkill /PID 3581
+taskkill /PID 3581 /F</code></pre>
+<p>gdzie PID jest numerem PID programu, który zajmuje nasz port, a <code>/F</code> wymusza zamknięcie.</p>
+<p>Szybszym sposobem na odblokowanie portu jest użycie komendy <code>fuser</code>, która sama znajduje proces po porcie:</p>
+<pre><code>sudo fuser -k 8084/tcp</code></pre>
+<p>Program <code>fuser</code> jest bardzo dobry do zabijania procesów; warto się z nim zapoznać — wpisz <code>fuser --help</code>. Uwaga: w oryginale wpisu przy porcie 8084 widniała komenda dla 8080 — zawsze podstawiaj port z komunikatu błędu.</p>
+<p>Jeśli Tomcat działa jako usługa, zamykaj go przez menedżera usług, a nie <code>kill</code>, inaczej może sam się podnieść albo zostawić bałagan:</p>
+<pre><code>sudo systemctl stop tomcat
+sudo systemctl status tomcat</code></pre>
+<h3>3. Albo zmień port Tomcata</h3>
+<p>Gdy portu nie możesz zwolnić (trzyma go inna potrzebna usługa), zmień port konektora w <code>conf/server.xml</code>:</p>
+<pre><code>&lt;Connector port="8085" protocol="HTTP/1.1"
+           connectionTimeout="20000"
+           redirectPort="8443" /&gt;</code></pre>
+<p>Pamiętaj też o pozostałych portach Tomcata: shutdown (domyślnie 8005) i AJP (8009, w nowych wersjach domyślnie wyłączony). Konflikt może dotyczyć każdego z nich, nie tylko HTTP. W Spring Boot z wbudowanym Tomcatem port zmienisz jedną właściwością: <code>server.port=8085</code>.</p>
+<h3>Na co uważać</h3>
+<ul><li>Nie zabijaj procesu w ciemno: PID może należeć do bazy danych albo usługi systemowej. Identyfikacja przed <code>kill</code> to obowiązek, zwłaszcza na serwerze współdzielonym.</li><li><code>kill -9</code> / <code>taskkill /F</code> na Tomcacie oznacza brak czystego zamknięcia: przerwane transakcje, niedomknięte pliki, czasem uszkodzony katalog roboczy. SIGTERM najpierw.</li><li>Jeśli po zamknięciu procesu port nadal jest zajęty, sprawdź, czy Tomcat nie działa w Dockerze (<code>docker ps</code>) albo czy usługi nie pilnuje systemd z <code>Restart=always</code>.</li><li>Stałe konflikty o ten sam port to sygnał, że dwie usługi mają tę samą konfigurację. Ustal jedną konwencję portów w zespole zamiast codziennie zabijać procesy.</li><li>Trzymaj Tomcata w aktualnej wersji wspieranej linii (11.0.x/10.1.x) — poprawki bezpieczeństwa wychodzą co miesiąc, a linia 9.0.x kończy wsparcie 31 marca 2027.</li></ul>
+<h3>Podsumowanie</h3>
+<p>„8084 is already in use” znaczy, że <code>bind</code> Tomcata trafił na zajęty port. Znajdź właściciela (<code>ss -tlnp</code>, <code>lsof</code>, <code>netstat -ano</code>), zidentyfikuj proces i zamknij go czysto (<code>kill</code>, <code>taskkill</code>, <code>systemctl stop</code>, w ostateczności <code>fuser -k</code> / <code>-9</code>), albo zmień port konektora w <code>server.xml</code>. Diagnoza przed zabijaniem oszczędza nerwów i usług.</p>
+<p>Źródła: <a href="https://tomcat.apache.org/whichversion.html">https://tomcat.apache.org/whichversion.html</a>, <a href="https://tomcat.apache.org/tomcat-11.0-doc/config/http.html">https://tomcat.apache.org/tomcat-11.0-doc/config/http.html</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2014/04/nie-mozesz-odpalic-projektu-z-tomcat-bo.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2013/08/lxde-2-monitory.html">Dwa monitory w LXDE i LXQt — xrandr, Wayland i ustawienia na stałe</a></h2><p class="date">8 sierpnia 2013</p><div class="content"><p>Lekkie środowiska LXDE i jego następca LXQt nie zawsze same ustawiają drugi monitor tak, jak chcemy: obraz bywa sklonowany zamiast rozszerzony, zewnętrzny ekran ląduje po złej stronie, a po restarcie wszystko wraca do punktu wyjścia. Na sesji X11 rozwiązuje to jedno narzędzie — <code>xrandr</code>. Oryginalny wpis z 2013 roku składał się z jednej komendy; poniżej ta komenda w pełnym kontekście: jak znaleźć nazwy wyjść, ustawić układ, rozdzielczość i zapisać ustawienia na stałe, oraz co zrobić, gdy zamiast X11 masz Waylanda.</p>
+<p>Aktualnie (grudzień 2026) bieżąca wersja LXQt to 2.5.0 (5 listopada 2026); samo LXDE jest środowiskiem historycznym, choć nadal dostępnym w repozytoriach dystrybucji. Komendy <code>xrandr</code> działają w obu tak samo, bo dotyczą serwera X, a nie środowiska.</p>
+<h3>Najpierw: nazwy wyjść</h3>
+<p>Nazwy monitorów zależą od sprzętu i sterownika, więc nie kopiuj ich w ciemno z poradników. Wyświetl listę wyjść i obsługiwanych rozdzielczości:</p>
+<pre><code>xrandr</code></pre>
+<p>Wynik pokaże wpisy w rodzaju <code>eDP-1 connected primary 1920x1080+0+0</code> (ekran laptopa), <code>HDMI-1 connected</code> (zewnętrzny monitor) i <code>DP-1 disconnected</code>. Gwiazdka przy rozdzielczości oznacza tryb bieżący, plus — tryb preferowany monitora. W 2013 roku typowe nazwy to <code>LVDS-1</code> i <code>VGA-1</code>; dziś częściej spotkasz <code>eDP-1</code>, <code>HDMI-1</code>/<code>HDMI-A-1</code> i <code>DP-1</code>.</p>
+<h3>Rozszerzenie pulpitu na dwa monitory</h3>
+<p>Komenda z oryginału wpisu włączała monitor VGA po lewej stronie ekranu laptopa:</p>
+<pre><code>xrandr --output VGA-1 --auto --left-of LVDS-1</code></pre>
+<p><code>--auto</code> wybiera preferowaną rozdzielczość monitora, a <code>--left-of</code> ustawia go po lewej. Współczesny odpowiednik dla laptopa z monitorem HDMI po prawej, ustawionym jako główny:</p>
+<pre><code>xrandr --output HDMI-1 --auto --right-of eDP-1 --primary</code></pre>
+<p>Przydatne warianty:</p>
+<pre><code># konkretna rozdzielczość i odświeżanie
+xrandr --output HDMI-1 --mode 2560x1440 --rate 144 --right-of eDP-1
+
+# klonowanie ekranu (prezentacja na rzutniku)
+xrandr --output HDMI-1 --auto --same-as eDP-1
+
+# obrót monitora do pionu
+xrandr --output HDMI-1 --auto --rotate left --right-of eDP-1
+
+# wyłączenie wyjścia
+xrandr --output HDMI-1 --off</code></pre>
+<p>Jeśli wolisz klikanie, graficznym odpowiednikiem jest ARandR (w LXDE/LXQt bywa też LXRandR, w LXQt — ustawienia monitorów). ARandR potrafi zapisać układ jako skrypt shellowy, co przydaje się w następnym kroku.</p>
+<h3>Ustawienia na stałe</h3>
+<p><code>xrandr</code> zmienia układ tylko do końca sesji. Żeby wracał po zalogowaniu, zapisz komendę w autostarcie. W LXDE/LXQt najprościej plikiem <code>.desktop</code> w <code>~/.config/autostart/</code>:</p>
+<pre><code>[Desktop Entry]
+Type=Application
+Name=Dwa monitory
+Exec=xrandr --output HDMI-1 --auto --right-of eDP-1 --primary
+X-GNOME-Autostart-enabled=true</code></pre>
+<p>Alternatywnie dopisz komendę do <code>~/.config/lxsession/LXDE/autostart</code> (LXDE) albo użyj ustawień sesji LXQt. Uwaga: autostart wykona się też, gdy monitor nie będzie podłączony — <code>xrandr</code> po prostu zgłosi błąd dla nieistniejącego wyjścia i nic złego się nie stanie, ale przy częstym dokowaniu/oddokowywaniu wygodniejszy jest skrypt sprawdzający, czy wyjście jest <code>connected</code>.</p>
+<h3>A gdy sesja jest na Waylandzie?</h3>
+<p><code>xrandr</code> działa tylko na X11. Na Waylandzie układ monitorów ustawia kompozytor, więc narzędzie zależy od środowiska: w LXQt z kompozytorem opartym o wlroots (labwc, Wayfire) użyjesz <code>wlr-randr</code>, a ustawienia na stałe zapisuje np. <code>kanshi</code> (profile per zestaw monitorów). Składnia jest podobna:</p>
+<pre><code>wlr-randr
+wlr-randr --output HDMI-A-1 --on --pos 1920,0</code></pre>
+<p>Sprawdź, na czym działa Twoja sesja: <code>echo $XDG_SESSION_TYPE</code> zwróci <code>x11</code> albo <code>wayland</code>. To najczęstszy powód, dla którego komenda z poradnika „nie działa” — jest poprawna, ale dla innego serwera wyświetlania.</p>
+<h3>Na co uważać</h3>
+<ul><li>Nazwy wyjść kopiuj z własnego <code>xrandr</code>, nie z poradnika. <code>VGA-1</code>/<code>LVDS-1</code> z 2013 roku na współczesnym laptopie prawie na pewno nie istnieją.</li><li><code>--auto</code> czasem wybiera rozdzielczość niższą niż natywna (zły kabel, przejściówka, limit portu). Wtedy wymuś <code>--mode</code> i <code>--rate</code> z listy obsługiwanych trybów.</li><li>Skalowanie przy różnych DPI (np. laptop 4K + monitor Full HD) na X11 jest globalne i kompromisowe; <code>--scale</code> pomaga, ale obraz bywa rozmyty. To jeden z powodów przejścia na Waylanda, gdzie skalowanie działa per monitor.</li><li>Panel LXDE/LXQt po zmianie układu potrafi zostać na „starym” monitorze. Ustaw <code>--primary</code> na tym ekranie, na którym chcesz panel i okna startowe.</li><li>Przy problemach z wykrywaniem monitora sprawdź kabel i port, zanim zaczniesz grzebać w konfiguracji — <code>disconnected</code> w <code>xrandr</code> przy podłączonym kablu to zwykle sprzęt, nie oprogramowanie.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Dwa monitory w LXDE/LXQt na X11 to trzy kroki: <code>xrandr</code> bez argumentów, żeby poznać nazwy wyjść, komenda z <code>--output</code>, <code>--auto</code> i pozycją (<code>--left-of</code>/<code>--right-of</code>/<code>--same-as</code>) oraz zapisanie jej w autostarcie, żeby układ przetrwał restart. Na Waylandzie tę samą rolę pełni <code>wlr-randr</code> lub ustawienia kompozytora — najpierw sprawdź typ sesji, potem dobieraj narzędzie.</p>
+<p>Źródła: <a href="https://lxqt-project.org/releases/">https://lxqt-project.org/releases/</a>, <a href="https://man.archlinux.org/man/xrandr.1">https://man.archlinux.org/man/xrandr.1</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2013/08/lxde-2-monitory.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2013/04/problemy-z-logowaniem-do-panelu.html">Nie możesz zalogować się do panelu Joomla? Od 2.5 do Joomla 6</a></h2><p class="date">29 kwietnia 2013</p><div class="content"><p>Wpisujesz poprawny login i hasło, a panel administratora Joomla odsyła Cię z powrotem do formularza logowania — bez komunikatu o błędzie albo z komunikatem, który nic nie wyjaśnia. Oryginalny wpis dotyczył Joomli 2.5 i jednej konkretnej przyczyny: wyłączonych pluginów uwierzytelniania. Ta przyczyna istnieje do dziś, ale doszły kolejne, a sama Joomla 2.5 od dawna nie dostaje poprawek. Poniżej diagnostyka od najprostszej przyczyny do najgłębszej.</p>
+<p>Aktualnie (grudzień 2026) bieżąca wersja to <strong>Joomla 6.2.2</strong> (1 grudnia 2026); linia 5.4.x dostaje jeszcze poprawki bezpieczeństwa (5.4.12), a Joomla 4 i starsze — w tym 2.5 — nie mają wsparcia. Jeśli Twoja strona nadal stoi na 2.5, problem z logowaniem to najmniejszy z problemów: zaplanuj migrację, a do tego czasu ogranicz dostęp do panelu (np. po adresie IP).</p>
+<h3>1. Wyłączone pluginy uwierzytelniania i użytkownika</h3>
+<p>To przyczyna z oryginału wpisu. Joomla loguje przez pluginy: <code>plg_authentication_joomla</code> sprawdza hasło, a <code>plg_user_joomla</code> obsługuje sesję użytkownika. Gdy któryś jest wyłączony, logowanie „przechodzi” i wraca do formularza.</p>
+<p>Przez phpMyAdmin otwórz bazę strony i tabelę rozszerzeń. W oryginale nazywała się <code>jos_extensions</code>; dziś prefiks tabel jest losowy, więc szukaj tabeli kończącej się na <code>_extensions</code> (prefiks sprawdzisz w pliku <code>configuration.php</code>, zmienna <code>$dbprefix</code>). Znajdź wiersze <code>plg_authentication_joomla</code> i <code>plg_user_joomla</code> i sprawdź kolumnę <code>enabled</code> — ma mieć wartość <code>1</code>. Jeśli ma <code>0</code>, zmień na <code>1</code>:</p>
+<pre><code>UPDATE #__extensions SET enabled = 1
+WHERE name IN ('plg_authentication_joomla', 'plg_user_joomla');</code></pre>
+<p>W zapytaniu podmień <code>#__</code> na własny prefiks, np. <code>a1b2c_extensions</code>. Przed ręczną edycją bazy zrób kopię zapasową — choćby eksport tej jednej tabeli.</p>
+<h3>2. Sesje i ciasteczka</h3>
+<p>Gdy pluginy są włączone, a logowanie nadal odbija, winne bywają sesje:</p>
+<ul><li><strong>Zmień domenę strony?</strong> W <code>configuration.php</code> sprawdź <code>$cookie_domain</code> i <code>$cookie_path</code> — stara domena po migracji sprawia, że ciasteczko sesji ląduje nie tam, gdzie trzeba. Puste wartości są bezpiecznym domyślnym wyborem.</li><li><strong>Wyczyść ciasteczka</strong> dla domeny strony w przeglądarce i spróbuj w trybie prywatnym — wykluczysz uszkodzone ciasteczko i rozszerzenia przeglądarki.</li><li><strong>Sprawdź czas serwera.</strong> Sesje oparte o czas potrafią wygasać natychmiast, gdy zegar serwera jest rozjechany.</li><li>Wyczyść zawartość katalogu cache Joomli (<code>cache/</code> i <code>administrator/cache/</code>) przez FTP/SSH — uszkodzony cache potrafi blokować logowanie po aktualizacjach.</li></ul>
+<h3>3. Uwierzytelnianie wieloskładnikowe (MFA)</h3>
+<p>W Joomla 4+ konto administratora może mieć włączone MFA (kod z aplikacji, klucz sprzętowy). Jeśli zgubiłeś drugi składnik, nie zalogujesz się samym hasłem. Wyjścia: kody zapasowe wygenerowane przy włączaniu MFA, drugi administrator, który wyłączy MFA na Twoim koncie, albo — ostatecznie — wyłączenie MFA w bazie danych (tabela <code>_user_mfa</code> / wpisy metod dla użytkownika). To operacja na żywym organizmie: kopia zapasowa obowiązkowa.</p>
+<h3>4. Nie pamiętasz hasła</h3>
+<p>Hasła w bazie są haszowane, nie odzyskasz ich wprost — ustawiasz nowe. Kolejność prób: formularz „nie pamiętam hasła” na stronie (jeśli poczta działa), drugi administrator resetujący hasło w panelu, a na końcu ręczna zmiana hasza w tabeli <code>_users</code> przez phpMyAdmin (kolumna <code>password</code>, hasz bcrypt generowany np. funkcją w phpMyAdmin albo narzędziem z dokumentacji Joomla). Po resecie wymuś zmianę hasła przy pierwszym logowaniu i sprawdź, czy na koncie nie ma obcych sesji.</p>
+<h3>5. Rozszerzenie bezpieczeństwa blokuje panel</h3>
+<p>Komponenty typu Admin Tools potrafią blokować logowanie po serii nieudanych prób, zmieniać adres panelu (sekretny parametr w URL) albo ograniczać dostęp po IP. Jeśli panel „zniknął” albo zwraca 403, sprawdź dokumentację zainstalowanego rozszerzenia bezpieczeństwa — często ma awaryjną procedurę odblokowania przez FTP (zmiana nazwy katalogu pluginu). Nie kasuj rozszerzeń na ślepo przez FTP, bo zostawisz bałagan w bazie.</p>
+<h3>Na co uważać</h3>
+<ul><li>Joomla 2.5 (i 3.x, i 4.x) nie dostaje poprawek bezpieczeństwa. Publiczna strona na takiej wersji to zaproszenie dla botów; migracja do 5.4/6.x jest ważniejsza niż samo logowanie.</li><li>Każdą ręczną edycję bazy poprzedź kopią zapasową i zapisuj, co zmieniłeś. Jedna pomyłka w tabeli <code>_extensions</code> potrafi położyć stronę skuteczniej niż wyłączony plugin.</li><li>Nie włączaj pluginów „na próbę” hurtowo. Włączaj dokładnie te dwa od uwierzytelniania; inne wyłączone pluginy mogły zostać wyłączone celowo.</li><li>Po odzyskaniu dostępu: aktualizacja Joomli i rozszerzeń, silne hasło, MFA dla administratorów, kopia zapasowa i przegląd kont użytkowników — problem z logowaniem bywa pierwszym objawem włamania, nie tylko awarii.</li><li>Jeśli logowanie działa z jednego adresu IP, a z innego nie, szukaj blokady IP (rozszerzenie bezpieczeństwa, hosting, WAF), a nie błędu Joomli.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Odbijające logowanie do panelu Joomla ma kilka typowych przyczyn: wyłączone pluginy <code>plg_authentication_joomla</code>/<code>plg_user_joomla</code> (sprawdzisz w tabeli <code>_extensions</code>, <code>enabled = 1</code>), ciasteczka i sesje po zmianie domeny, zgubione MFA, zapomniane hasło oraz blokady rozszerzeń bezpieczeństwa. Diagnozuj w tej kolejności, zawsze z kopią zapasową przed edycją bazy — a jeśli strona stoi na Joomli 2.5, potraktuj to jako sygnał do migracji na wspieraną wersję.</p>
+<p>Źródła: <a href="https://www.joomla.org/announcements/release-news.html">https://www.joomla.org/announcements/release-news.html</a>, <a href="https://downloads.joomla.org/pl/cms/joomla6">https://downloads.joomla.org/pl/cms/joomla6</a>, <a href="https://docs.joomla.org/">https://docs.joomla.org/</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2013/04/problemy-z-logowaniem-do-panelu.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2013/04/imporexport-bazy-danych-przy-uzyciu.html">Import i eksport bazy MySQL z konsoli — mysqldump bez phpMyAdmina</a></h2><p class="date">27 kwietnia 2013</p><div class="content"><p>Do codziennego zarządzania bazą danych większość osób używa phpMyAdmina i słusznie — jest wygodny. Konsola wygrywa tam, gdzie phpMyAdmin się poddaje: przy dużych plikach (limity uploadu i czasu wykonania PHP), przy automatyzacji (cron, skrypty wdrożeniowe) i przy pracy przez SSH na serwerze bez panelu. Dwa narzędzia wystarczą: <code>mysqldump</code> do eksportu i klient <code>mysql</code> do importu.</p>
+<p>Aktualnie (grudzień 2026) wspierane linie MySQL to LTS 9.7 i 8.4 oraz wydania Innovation (26.10); komendy poniżej działają też w MariaDB, gdzie odpowiednikami są <code>mariadb-dump</code> i <code>mariadb</code> (stare nazwy zwykle nadal działają jako aliasy).</p>
+<h3>Eksport: mysqldump</h3>
+<p>Kopia jednej bazy do pliku SQL:</p>
+<pre><code>mysqldump -h nazwaHosta -u nazwaUzytkownika -p nazwaBazy &gt; kopia.sql</code></pre>
+<p>Flaga <code>-p</code> bez hasła sprawi, że program zapyta o nie interaktywnie. Nie wpisuj hasła wprost po <code>-p</code> (np. <code>-pmojehaslo</code>) — zostaje w historii powłoki i na liście procesów. Dla lokalnego serwera <code>-h</code> możesz pominąć.</p>
+<p>W praktyce warto od razu dodać opcje, które robią kopię kompletną i spójną:</p>
+<pre><code>mysqldump -u uzytkownik -p \
+  --single-transaction \
+  --routines --triggers --events \
+  --default-character-set=utf8mb4 \
+  nazwaBazy | gzip &gt; kopia-$(date +%F).sql.gz</code></pre>
+<ul><li><code>--single-transaction</code> — spójny zrzut tabel InnoDB bez blokowania ich na czas kopii.</li><li><code>--routines --triggers --events</code> — procedury, wyzwalacze i zdarzenia, których domyślny zrzut nie obejmuje w całości.</li><li><code>gzip</code> w rurze — plik SQL kompresuje się zwykle kilkukrotnie, a data w nazwie ułatwia rotację kopii.</li></ul>
+<p>Warianty: kilka baz naraz (<code>--databases baza1 baza2</code>), wszystkie bazy wraz z użytkownikami (<code>--all-databases</code>, wymaga uprawnień administratora), sama struktura bez danych (<code>--no-data</code>) albo same dane (<code>--no-create-info</code>).</p>
+<h3>Import: klient mysql</h3>
+<p>Komenda z oryginału wpisu — wczytanie pliku SQL do istniejącej bazy:</p>
+<pre><code>mysql -h nazwaHostaBazyDanych -u twojaNazwaUzytkownika -p nazwaBazyDanych &lt; plikSQLdoWrzucenia.sql</code></pre>
+<p>Przykład z oryginału (adres i nazwy przykładowe):</p>
+<pre><code>mysql -h 192.161.23.21 -u Administrator -p testowa_baza &lt; my_import.sql</code></pre>
+<p>Musisz znajdować się w katalogu z plikiem albo podać pełną ścieżkę. Baza docelowa musi istnieć — jeśli jej nie ma, utwórz ją wcześniej z właściwym kodowaniem:</p>
+<pre><code>CREATE DATABASE nazwaBazy CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;</code></pre>
+<p>Skompresowaną kopię importujesz bez rozpakowywania do pliku:</p>
+<pre><code>gunzip -c kopia.sql.gz | mysql -u uzytkownik -p nazwaBazy</code></pre>
+<h3>Duże bazy i automatyzacja</h3>
+<p><code>mysqldump</code> odtwarza dane instrukcjami <code>INSERT</code>, więc przywracanie bardzo dużej bazy trwa. Dla setek gigabajtów lepsze jest MySQL Shell (<code>util.dumpInstance()</code> / <code>util.loadDump()</code>, równoległy zrzut i ładowanie) albo kopia fizyczna (np. Percona XtraBackup). Do codziennych kopii małej i średniej bazy <code>mysqldump</code> z crona w zupełności wystarcza — pod warunkiem, że hasło nie leży w skrypcie: użyj pliku <code>~/.my.cnf</code> z prawami <code>600</code> albo <code>mysql_config_editor</code>.</p>
+<h3>Na co uważać</h3>
+<ul><li>Kopia, której nigdy nie przywracałeś, nie jest kopią. Przynajmniej raz przetestuj import na osobnej bazie i sprawdź, czy aplikacja na niej wstaje.</li><li>Kodowanie: eksportuj i importuj w <code>utf8mb4</code>. Mieszanie <code>latin1</code>/<code>utf8</code> kończy się krzaczkami w polskich znakach, a naprawa po fakcie jest bolesna.</li><li>Import do bazy z danymi dokłada i nadpisuje tabele z pliku, ale nie usuwa tabel, których w pliku nie ma. Czyste odtworzenie rób na pustej bazie.</li><li>Uprawnienia: użytkownik do kopii potrzebuje m.in. <code>SELECT</code>, <code>SHOW VIEW</code>, <code>TRIGGER</code>, a przy <code>--all-databases</code> znacznie więcej. Nie używaj konta root w skryptach aplikacyjnych.</li><li>Plik kopii zawiera wszystkie dane, czasem z haszami haseł. Traktuj go jak dane produkcyjne: szyfrowanie, ograniczony dostęp, kopia poza serwerem.</li><li>Przy imporcie z nowszej wersji MySQL na starszą mogą wystąpić nieznane opcje kolumn/silników. Eksportuj z myślą o wersji docelowej i testuj.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Eksport to <code>mysqldump</code> (najlepiej z <code>--single-transaction</code>, <code>--routines --triggers --events</code> i kompresją), import to klient <code>mysql</code> z przekierowaniem pliku na wejście. Konsola omija limity phpMyAdmina, nadaje się do crona i SSH, a jedyne zasady to: hasło podawaj interaktywnie, trzymaj się <code>utf8mb4</code> i testuj przywracanie, zanim kopia będzie naprawdę potrzebna.</p>
+<p>Źródła: <a href="https://dev.mysql.com/doc/refman/8.4/en/mysqldump.html">https://dev.mysql.com/doc/refman/8.4/en/mysqldump.html</a>, <a href="https://mariadb.com/kb/en/mariadb-dump/">https://mariadb.com/kb/en/mariadb-dump/</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2013/04/imporexport-bazy-danych-przy-uzyciu.html">Czytaj na Blogspocie</a></p></article><nav class="pagination"><a href="strona-4.html">Poprzednia</a><a href="index.html">1</a><a href="strona-2.html">2</a><a href="strona-3.html">3</a><a href="strona-4.html">4</a><span class="current">5</span><a href="strona-6.html">6</a><a href="strona-7.html">7</a><a href="strona-8.html">8</a><a href="strona-9.html">9</a><a href="strona-10.html">10</a><a href="strona-11.html">11</a><a href="strona-12.html">12</a><a href="strona-13.html">13</a><a href="strona-14.html">14</a><a href="strona-15.html">15</a><a href="strona-16.html">16</a><a href="strona-6.html">Następna</a></nav>
+</main>
+<footer><div style="text-align:left"><article style="padding:0;overflow:hidden"><div style="height:180px;background:url(assets/tlo.jpg) center/cover no-repeat"></div><div style="padding:0 30px 26px"><img src="assets/avatar.jpg" alt="Avatar" style="width:112px;height:112px;border-radius:50%;border:4px solid #fff;object-fit:cover;margin-top:-56px;display:block"><h2 style="margin-top:12px">O mnie</h2><div class="content"><p>Autor bloga technicznego o programowaniu i narzędziach. Wpisy na tej stronie synchronizują się z Blogspotem.</p><p><a href="https://www.linkedin.com/feed/">LinkedIn</a></p></div></div></article></div><p>© 2026</p></footer>
+</div>
+</body>
+</html>

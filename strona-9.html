@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etroya.pl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geo&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Lato,Arial,Helvetica,sans-serif;background-color:#062f1d;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(rgba(57,211,83,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(57,211,83,.16) 1px,transparent 1px);background-size:14px 14px,14px 14px,70px 70px,70px 70px;color:#222}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:52px 0 30px;color:#fff}header h1{margin:0;font-family:Geo,Arial,sans-serif;font-weight:400;font-size:46px;letter-spacing:.5px}header p{margin:8px 0 0;color:#cdeeda;font-size:17px}
+article{background:#fff;border-radius:8px;padding:26px 30px;margin:0 0 26px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+article h2{margin:0 0 6px;font-family:Lato,Arial,Helvetica,sans-serif;font-size:28px;line-height:1.2}article h2 a{color:#0b6b3a;text-decoration:none}article h2 a:hover{text-decoration:underline}
+.date{color:#777;font-size:13px;margin:0 0 16px}.content{font-size:15.5px;line-height:1.65;overflow-wrap:break-word}.content img{max-width:100%;height:auto}.content a{color:#0b6b3a}.content pre{overflow-x:auto;background:#f4f4f4;padding:12px;border-radius:6px;font-size:13.5px}.content code{font-family:Consolas,monospace}.content table{border-collapse:collapse;max-width:100%}.content td,.content th{border:1px solid #ccc;padding:6px 10px}
+.more{margin:18px 0 0}.more a{color:#0b6b3a;font-weight:bold;text-decoration:none}.more a:hover{text-decoration:underline}
+footer{padding:6px 0 42px;color:#fff;font-size:14px}
+.pagination{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0} .pagination a,.pagination span{background:#fff;color:#0d5c2e;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700} .pagination span.current{background:#0d5c2e;color:#fff} </style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Etroya.pl</h1><p>web notatnik technologiczny</p></header>
+<main>
+
+<article><h2><a href="https://adamtrojnar.blogspot.com/2011/06/adonet.html">ADO.NET i Entity Framework Core — dostęp do bazy danych w .NET</a></h2><p class="date">11 czerwca 2011</p><div class="content"><p>Oryginalny wpis z 2011 roku składał się z dwóch linków: do materiałów MSDN o dostępie do baz danych (z literówką „MSND”) i do bloga zespołu ADO.NET. Piętnaście lat później ADO.NET nadal istnieje i nadal jest fundamentem — ale większość programistów .NET nie pisze już ręcznie połączeń, komend i czytników. Na ADO.NET stoi Entity Framework Core, a bezpośredni dostęp do ADO.NET zostaje tam, gdzie liczy się pełna kontrola nad SQL-em i wydajność. Poniżej wprowadzenie do obu warstw.</p><p>Aktualnie (grudzień 2026) bieżące wersje to <strong>EF Core 11</strong> dla .NET 11 oraz <strong>EF Core 10</strong> dla .NET 10 LTS (wsparcie do 10 listopada 2028). Wersja EF Core powinna odpowiadać głównej wersji .NET aplikacji. Dostawca dla SQL Servera to pakiet <code>Microsoft.Data.SqlClient</code> — następca starego <code>System.Data.SqlClient</code>.</p><h4>Czym jest ADO.NET</h4><p>ADO.NET to zestaw interfejsów i klas do pracy z bazami danych: połączenie (<code>DbConnection</code>), komenda (<code>DbCommand</code>), parametry, czytnik wierszy (<code>DbDataReader</code>) i transakcje. Każdy silnik bazy ma własnego dostawcę implementującego te interfejsy: <code>Microsoft.Data.SqlClient</code> dla SQL Servera, <code>Npgsql</code> dla PostgreSQL, <code>MySqlConnector</code> dla MySQL/MariaDB, <code>Microsoft.Data.Sqlite</code> dla SQLite. Kod napisany na interfejsach <code>System.Data.Common</code> działa z każdym dostawcą.</p><p>Bezpośrednie zapytanie w dzisiejszym C# wygląda tak:</p><pre><code>using Microsoft.Data.SqlClient;
+
+await using var connection = new SqlConnection(connectionString);
+await connection.OpenAsync();
+
+await using var command = new SqlCommand(
+    "SELECT Id, Nazwa FROM Produkty WHERE Cena &gt; @minCena", connection);
+command.Parameters.AddWithValue("@minCena", 100m);
+
+await using var reader = await command.ExecuteReaderAsync();
+while (await reader.ReadAsync())
+{
+    Console.WriteLine($"{reader.GetInt32(0)}: {reader.GetString(1)}");
+}</code></pre><p>Trzy rzeczy są tu ważne od zawsze i nie zmieniły się od 2011 roku: parametry zamiast sklejania SQL-a z danych użytkownika (ochrona przed SQL injection), zamykanie połączeń (<code>await using</code>) oraz asynchroniczne operacje wejścia/wyjścia.</p><h4>Entity Framework Core: ORM na ADO.NET</h4><p>EF Core mapuje tabele na klasy C# i zapytania LINQ na SQL. Zamiast czytnika i ręcznego mapowania kolumn piszesz:</p><pre><code>public class SklepDbContext : DbContext
+{
+    public DbSet&lt;Produkt&gt; Produkty =&gt; Set&lt;Produkt&gt;();
+
+    protected override void OnConfiguring(DbContextOptionsBuilder options)
+        =&gt; options.UseSqlServer(connectionString);
+}
+
+await using var db = new SklepDbContext();
+var drogie = await db.Produkty
+    .Where(p =&gt; p.Cena &gt; 100m)
+    .OrderBy(p =&gt; p.Nazwa)
+    .ToListAsync();</code></pre><p>EF Core generuje parametryzowany SQL, śledzi zmiany obiektów i zapisuje je jednym <code>SaveChangesAsync()</code>. Schemat bazy rozwija się migracjami (<code>dotnet ef migrations add</code>, <code>dotnet ef database update</code>), które są wersjonowane razem z kodem. To dziś domyślny sposób pracy z bazą relacyjną w .NET.</p><h4>Kiedy ADO.NET, kiedy EF Core, kiedy Dapper</h4><ul><li><strong>EF Core</strong> — domyślny wybór: CRUD, relacje, migracje, produktywność. Sprawdza się w większości aplikacji biznesowych.</li><li><strong>Czyste ADO.NET</strong> — gdy potrzebujesz pełnej kontroli: zapytania masowe, <code>SqlBulkCopy</code>, procedury składowane o nietypowych wynikach, krytyczna wydajność i minimalne alokacje.</li><li><strong>Dapper</strong> — lekki mikro-ORM: piszesz SQL ręcznie, a Dapper mapuje wyniki na obiekty. Dobry kompromis dla zapytań raportowych i miejsc, gdzie wygenerowany SQL EF Core jest za słaby.</li></ul><p>Te warstwy można łączyć w jednej aplikacji: EF Core do zapisu i typowych odczytów, Dapper lub ADO.NET do ciężkich raportów. EF Core pozwala też wykonać surowy SQL (<code>FromSql</code>, <code>ExecuteSql</code>) w ramach tego samego kontekstu i transakcji.</p><h4>Na co uważać</h4><ul><li>Nigdy nie sklejaj SQL-a z danych użytkownika — parametry w ADO.NET, Dapperze i EF Core (<code>FromSqlInterpolated</code>) rozwiązują SQL injection. Samo <code>FromSqlRaw</code> ze sklejonym napisem wraca do problemu.</li><li><code>AddWithValue</code> potrafi zgadywać typ parametru nieoptymalnie (np. <code>nvarchar</code> zamiast <code>varchar</code>); przy problemach z planami zapytań podawaj typ jawnie.</li><li>EF Core nie zwalnia ze znajomości SQL-a. Sprawdzaj generowane zapytania (logowanie EF, <code>ToQueryString()</code>), uważaj na problem N+1 i ładuj powiązane dane świadomie (<code>Include</code>, projekcje <code>Select</code>).</li><li><code>DbContext</code> jest krótkotrwały i nie jest bezpieczny wątkowo: jeden kontekst na żądanie/operację, rejestrowany w DI jako scoped.</li><li>Connection string z hasłem nie należy do repozytorium: konfiguracja środowiska, user-secrets lokalnie, a na produkcji managed identity / sekret w sejfie.</li><li>Dobieraj wersję EF Core do wersji .NET i aktualizuj w ramach linii (np. 10.0.x) — poprawki bezpieczeństwa wychodzą co miesiąc razem z .NET.</li></ul><h4>Podsumowanie</h4><p>ADO.NET z linków z 2011 roku to nadal fundament dostępu do danych w .NET: połączenia, komendy z parametrami i czytniki, implementowane przez dostawców dla każdej bazy. Na co dzień pisze się jednak wyżej — w EF Core (obecnie 10 LTS / 11), który mapuje obiekty i LINQ na SQL, a po czyste ADO.NET lub Dappera sięga się tam, gdzie potrzebna jest kontrola nad zapytaniem. Zasady bezpieczeństwa — parametry, krótkie połączenia, sekrety poza repozytorium — nie zmieniły się od czasów MSDN.</p><p>Źródła: https://learn.microsoft.com/en-us/ef/core/, https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/</p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2011/06/adonet.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2011/06/programy-sieciowy-przystepna-teoria-c.html">(bez tytułu)</a></h2><p class="date">9 czerwca 2011</p><div class="content"><a href="http://www.asawicki.info/Mirror/Beej_s%20Guide%20to%20Network%20Programming%20PL/html/theory.html">Programy Sieciowy- przystępna teoria C++</a> // <a href="http://www.asawicki.info/Mirror/Beej_s%20Guide%20to%20Network%20Programming%20PL/html/clientserver.html">Tworzenie procesów potomnych dla Klienta (podłączanie wielu klientów do jednego serwera)</a> // <a href="http://www.pracuj.pl/rynek-pracy-w-polsce-telepraca.htm?ref=gg&amp;utm_source=gg&amp;utm_medium=hover#top">Telepraca</a> // <a href="http://www.whitehouse.gov/">Strona białego domu zrobiona na drupalu</a> // <a href="http://www.cplusplus.com/">Opis bibliotek w C++</a> // <a href="http://www.koders.com/c/fidBA34B16D0731D0AE92D06DEAC3B0762F71552E57.aspx">Biblioteki programistyczne do pobrania</a><br />
+<br />
+<br />
+<div class="separator" style="clear: both; text-align: center;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi3jCdA_w2euPHCTw-ak9Bm_2BOTozPyV50LuOP1LoCF9cHnNq2JcmTEHbX5zJ_EORnKqHiHAQQr8xfAHz5n28JZlmsSohBr2j5MuMefkTtX8oqbi-nEV7t0hknVgcJCby1pdPaU1TlwyT6/s1600/TCP_connecting.png" imageanchor="1" style="margin-left: 1em; margin-right: 1em;"><img border="0" height="15" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi3jCdA_w2euPHCTw-ak9Bm_2BOTozPyV50LuOP1LoCF9cHnNq2JcmTEHbX5zJ_EORnKqHiHAQQr8xfAHz5n28JZlmsSohBr2j5MuMefkTtX8oqbi-nEV7t0hknVgcJCby1pdPaU1TlwyT6/s400/TCP_connecting.png" width="400" /></a></div><br />
+Przebieg połączenia TCP serwer-klient<br />
+<br />
+<a name='more'></a>Kod serwera i klienta: <br />
+<blockquote style="font-family: &quot;Courier New&quot;,Courier,monospace;"><i>#include &lt;iostream.h&gt; <br />
+#include &lt;winsock2.h&gt; <br />
+<br />
+const unsigned int maxchars = 200; //maximum number of chars for the buffer (i/o) <br />
+<br />
+//The client <br />
+void Client() <br />
+{ <br />
+&nbsp;&nbsp;&nbsp;char dest_ip[15]; //destination IP <br />
+&nbsp;&nbsp;&nbsp;cout &lt;&lt; "Destination IP: "; <br />
+&nbsp;&nbsp;&nbsp;cin &gt;&gt; dest_ip; <br />
+&nbsp;&nbsp;&nbsp;cout &lt;&lt; endl; <br />
+<br />
+&nbsp;&nbsp;&nbsp;SOCKET go; //create the sending socket structure <br />
+<br />
+<br />
+&nbsp;&nbsp;&nbsp;if(go = socket(AF_INET,SOCK_STREAM,0)) <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "--- Sending socket created successfully!\n"; <br />
+&nbsp;&nbsp;&nbsp;else <br />
+&nbsp;&nbsp;&nbsp;{ <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "Can't create sending socket! Aborting!\n"; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WSACleanup(); <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(0); <br />
+&nbsp;&nbsp;&nbsp;} <br />
+<br />
+&nbsp;&nbsp;&nbsp;sockaddr_in target; <br />
+<br />
+&nbsp;&nbsp;&nbsp;target.sin_family = AF_INET; <br />
+&nbsp;&nbsp;&nbsp;target.sin_port = htons(7979); //sending port <br />
+&nbsp;&nbsp;&nbsp;target.sin_addr.s_addr = inet_addr(dest_ip); <br />
+<br />
+<br />
+&nbsp;&nbsp;&nbsp;if(connect(go,(LPSOCKADDR)&amp;target,sizeof(target)) == SOCKET_ERROR) <br />
+&nbsp;&nbsp;&nbsp;{ <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "Can't connect! Aborting!\n"; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WSACleanup(); <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(0); <br />
+&nbsp;&nbsp;&nbsp;} <br />
+&nbsp;&nbsp;&nbsp;else <br />
+&nbsp;&nbsp;&nbsp;{ <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "--- Connected successfully!\n\n"; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "-| Enter 000 when you want to end the session!\n\n"; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;char buff[maxchars]; <br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while(buff[0] != '0' || buff[1] != '0' || buff[2] != '0') <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cin.getline(buff,maxchars);&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "Enter data: "; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if(buff[0] != '0' || buff[1] != '0' || buff[2] != '0') <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;send(go,buff,sizeof(buff),0); <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;else <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;send(go,buff,sizeof(buff),0); <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;closesocket(go); <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "-&gt; Session closed!\n"; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WSACleanup(); <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(0); <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} <br />
+<br />
+<br />
+&nbsp;&nbsp;&nbsp;} <br />
+} <br />
+<br />
+void Server() <br />
+{ <br />
+&nbsp;&nbsp;&nbsp;SOCKET come; <br />
+<br />
+&nbsp;&nbsp;&nbsp;if(come = socket(AF_INET,SOCK_STREAM,0)) <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "--- Receiving socket created successfully!\n"; <br />
+&nbsp;&nbsp;&nbsp;else <br />
+&nbsp;&nbsp;&nbsp;{ <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "Can't create receiving socket! Aborting!\n"; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WSACleanup(); <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(0); <br />
+&nbsp;&nbsp;&nbsp;} <br />
+<br />
+&nbsp;&nbsp;&nbsp;sockaddr_in addr; //the address structure for a TCP socket <br />
+<br />
+&nbsp;&nbsp;&nbsp;addr.sin_family = AF_INET; //Address family internet <br />
+&nbsp;&nbsp;&nbsp;addr.sin_port = htons(7979); //Receiving port <br />
+&nbsp;&nbsp;&nbsp;addr.sin_addr.s_addr = htonl(INADDR_ANY); <br />
+<br />
+&nbsp;&nbsp;&nbsp;if(bind(come,(LPSOCKADDR)&amp;addr,sizeof(addr)) == SOCKET_ERROR) <br />
+&nbsp;&nbsp;&nbsp;{ //error <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "Error binding! Aborting!\n"; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WSACleanup(); //unload WinSock <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(0); //quit <br />
+&nbsp;&nbsp;&nbsp;} <br />
+<br />
+&nbsp;&nbsp;&nbsp;if(listen(come,1) == SOCKET_ERROR) <br />
+&nbsp;&nbsp;&nbsp;{ //error. unable to listen <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "Error listening! Aborting!\n"; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;closesocket(come); <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WSACleanup(); <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(0); <br />
+&nbsp;&nbsp;&nbsp;} <br />
+&nbsp;&nbsp;&nbsp;else <br />
+&nbsp;&nbsp;&nbsp;{ <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SOCKET client; //socket handles to clients <br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;client = accept(come,NULL,NULL); <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if(client == INVALID_SOCKET) <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ //error accepting the connection <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "Can't accept connection! Aborting!\n"; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;closesocket(come); <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WSACleanup(); <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(0); <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;else <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; endl; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;char buffer[maxchars]; //buffer for incomming messages <br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;while(buffer[0] != '0' || buffer[1] != '0' || buffer[2] != '0') <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;buffer[0] = 0; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;buffer[1] = 0; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;buffer[2] = 0; <br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;recv(client,buffer,sizeof(buffer),0); <br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if(buffer[0] != '0' || buffer[1] != '0' || buffer[2] != '0') <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if(strlen(buffer) &gt; 0) <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "Received: " &lt;&lt; buffer &lt;&lt; endl; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;else <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;closesocket(come); <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "-&gt; Session closed!\n" &lt;&lt; endl; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WSACleanup(); <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(0); <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} <br />
+<br />
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} <br />
+&nbsp;&nbsp;&nbsp;} <br />
+<br />
+} <br />
+<br />
+void main() <br />
+{ <br />
+&nbsp;&nbsp;&nbsp; <br />
+&nbsp;&nbsp;&nbsp;WSADATA w; <br />
+<br />
+&nbsp;&nbsp;&nbsp;if(WSAStartup(0x0202,&amp;w)) <br />
+&nbsp;&nbsp;&nbsp;{ <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "Can't initialize WinSock. Aborting!\n"; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(0); <br />
+&nbsp;&nbsp;&nbsp;} <br />
+&nbsp;&nbsp;&nbsp;else <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "--- WinSock initialized successfully!\n"; <br />
+<br />
+&nbsp;&nbsp;&nbsp;if(w.wVersion != 0x0202) <br />
+&nbsp;&nbsp;&nbsp;{ //wrong version <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "Wrong version.Aborting!\n"; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WSACleanup(); //Unload ws2_32.dll <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(0); <br />
+&nbsp;&nbsp;&nbsp;} <br />
+&nbsp;&nbsp;&nbsp;else <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "--- Version 2.2 accepted!\n"; <br />
+<br />
+<br />
+&nbsp;&nbsp;&nbsp;char o; <br />
+&nbsp;&nbsp;&nbsp;cout &lt;&lt; endl; <br />
+&nbsp;&nbsp;&nbsp;while(o != '1' &amp;&amp; o!= '2' &amp;&amp; o != '3') <br />
+&nbsp;&nbsp;&nbsp;{ <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "1 - Run Server\n"; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "2 - Run Client\n"; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "3 - Exit\n"; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; "Enter 1,2 or 3: "; <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cin &gt;&gt; o; <br />
+&nbsp;&nbsp;&nbsp;} <br />
+<br />
+&nbsp;&nbsp;&nbsp;switch(o) <br />
+&nbsp;&nbsp;&nbsp;{ <br />
+&nbsp;&nbsp;&nbsp;case '1': <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Server(); <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break; <br />
+&nbsp;&nbsp;&nbsp;case '2': <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Client(); <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break; <br />
+&nbsp;&nbsp;&nbsp;case '3': <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exit(0); <br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break; <br />
+&nbsp;&nbsp;&nbsp;}; <br />
+} </i></blockquote><i style="font-family: &quot;Courier New&quot;,Courier,monospace;">                                  </i> //</div><p class="more"><a href="https://adamtrojnar.blogspot.com/2011/06/programy-sieciowy-przystepna-teoria-c.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2011/06/umbraco.html">Umbraco — CMS na .NET: dla kogo i od czego zacząć</a></h2><p class="date">7 czerwca 2011</p><div class="content"><p>Oryginalny wpis z 2011 roku nazywał Umbraco „CMS od Microsoftu” i cytował opis z MSDN: system do szybkiego tworzenia witryn i złożonych aplikacji sieciowych, natywnie obsługujący formanty ASP.NET, używany w ponad 60 000 witryn, m.in. Heinz.com i Peugeot.com. Dwie rzeczy trzeba dziś sprostować: Umbraco nigdy nie było produktem Microsoftu (to duński projekt open source na licencji MIT, rozwijany przez firmę Umbraco HQ), a technologia pod spodem zmieniła się całkowicie — z ASP.NET Web Forms na współczesny .NET.</p><p>Aktualnie (grudzień 2026) bieżąca wersja długiego wsparcia to <strong>Umbraco 17 LTS</strong> (17.9.0, na .NET 10, wsparcie do 27 listopada 2028), a najnowsza wersja krótkiego wsparcia to <strong>Umbraco 19</strong> (19.0.0 z 10 grudnia 2026, na .NET 11). Nowe wersje główne ukazują się co pół roku; LTS co dwa lata, w rytmie .NET. Dla większości wdrożeń właściwym wyborem jest linia LTS.</p><h4>Czym Umbraco jest dziś</h4><p>Umbraco to CMS, w którym programista definiuje typy dokumentów (document types) i szablony w Razorze (ASP.NET Core), a redaktor wypełnia treść w panelu administracyjnym (backoffice). Filozofia jest odwrotna niż w WordPressie: zamiast tysięcy wtyczek i motywów dostajesz czysty, elastyczny rdzeń i budujesz dokładnie taką strukturę treści, jakiej potrzebuje strona. Dlatego Umbraco jest popularne w firmach i instytucjach, które mają zespół .NET i chcą CMS-a pasującego do ich aplikacji, a nie odwrotnie.</p><p>Najważniejsze elementy współczesnego Umbraco:</p><ul><li><strong>Backoffice</strong> — panel redaktora przebudowany w nowszych wersjach na komponenty webowe; uprawnienia, workflow publikacji, wersjonowanie treści.</li><li><strong>Content Delivery API</strong> — treść dostępna przez REST/JSON, więc front może być headless (np. Next.js, Astro), a Umbraco pełni rolę zaplecza treści.</li><li><strong>Pakiety</strong> — rozszerzenia z katalogu marketplace (formularze, SEO, e-commerce), instalowane jako pakiety NuGet.</li><li><strong>Umbraco Cloud</strong> — opcjonalny hosting zarządzany na Azure; można też hostować samodzielnie wszędzie, gdzie działa .NET.</li></ul><h4>Od czego zacząć</h4><p>Umbraco instaluje się jak projekt .NET, z szablonów <code>dotnet new</code>:</p><pre><code>dotnet new install Umbraco.Templates
+dotnet new umbraco -n MojaStrona
+cd MojaStrona
+dotnet run</code></pre><p>Instalator w przeglądarce poprowadzi przez konfigurację bazy (na start wystarczy SQLite, produkcyjnie SQL Server lub PostgreSQL) i konto administratora. Potem definiujesz typy dokumentów, szablony Razor i treść. Całość jest zwykłym projektem ASP.NET Core, więc wersjonujesz go Gitem i wdrażasz jak każdą aplikację .NET.</p><h4>Kiedy Umbraco, a kiedy coś innego</h4><p>Umbraco sprawdzi się, gdy zespół pracuje w .NET, strona ma złożoną, ustrukturyzowaną treść i redaktorów, a wymagania wykraczają poza bloga: serwisy firmowe i instytucjonalne, portale, strony wielojęzyczne, headless z własnym frontem. Prosta strona-wizytówka szybciej powstanie na WordPressie albo generatorze statycznym; sklep z dużym katalogiem lepiej obsłuży dedykowana platforma e-commerce (choć Umbraco ma pakiety sklepowe). Decyduje dopasowanie do zespołu i opieki nad stroną: CMS na .NET bez programisty .NET to kłopot, tak samo jak każdy CMS bez aktualizacji.</p><h4>Na co uważać</h4><ul><li>Trzymaj się wspieranych wersji. Umbraco 13 LTS straciło wsparcie 14 grudnia 2026; starsze linie (7, 8, 10) od dawna nie dostają poprawek. Aktualizacje bezpieczeństwa wychodzą regularnie i trzeba je wdrażać.</li><li>Wybieraj LTS do produkcji, chyba że zespół świadomie aktualizuje co pół roku po wersjach STS.</li><li>Pakiety dobieraj oszczędnie i sprawdzaj ich zgodność z wersją CMS-a; porzucony pakiet blokuje aktualizacje.</li><li>Baza produkcyjna to SQL Server/PostgreSQL z kopiami zapasowymi; SQLite zostaw do nauki i prototypów.</li><li>Treść i kod to dwie różne rzeczy: typy dokumentów i szablony trzymaj w repozytorium (eksport/serializacja), żeby środowiska dało się odtworzyć.</li></ul><h4>Podsumowanie</h4><p>Umbraco z notatki z 2011 roku to dziś dojrzały, otwarty CMS na współczesnym .NET — nie „od Microsoftu”, lecz z duńskiego Umbraco HQ, na licencji MIT. Bieżąca linia LTS to 17 na .NET 10, najnowsza to 19 na .NET 11. Siła Umbraco to elastyczny model treści i programistyczny charakter: idealny dla zespołów .NET budujących złożone serwisy, mniej potrzebny przy prostej wizytówce.</p><p>Źródła: https://umbraco.com/, https://docs.umbraco.com/</p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2011/06/umbraco.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2011/06/swietna-stronka-do-wzorowanie-sie.html">(bez tytułu)</a></h2><p class="date">3 czerwca 2011</p><div class="content"><a href="http://www.ngenworks.com/">Świetna Stronka do wzorowanie się desingiem</a> // <a href="http://net.tutsplus.com/tutorials/html-css-techniques/design-a-beautiful-website-from-scratch/">Tworzymy stronie w Photoshop'ie [ang] //&nbsp;</a><br />
+<a href="http://paste.org/pastebin/view/34406">CSS tego bloga&nbsp; </a>   //<a href="http://www.phpeveryday.com/articles/CodeIgniter-Introduction-to-CodeIgniter-Framework-P146.html"> PHP Every Day CodeIgniter</a> // <a href="http://www.2expertsdesign.com/tutorials/codeigniter-framework-tutorials-for-php-application">PHP framework Tutorials</a> // <a href="http://www.linux.pl/?id=szkolenia&amp;show=2016">Co uczy przykładowy płatny kurs CodeIgniter</a></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2011/06/swietna-stronka-do-wzorowanie-sie.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2011/06/ciekawa-strona-prywatna-z-programami.html">(bez tytułu)</a></h2><p class="date">2 czerwca 2011</p><div class="content"><a href="http://wilk13.net/">Ciekawa strona prywatna z programami</a> // <a href="http://webmade.org/kursy-online/kurs-mysql.php">webmade.org -kurs tworzenia www</a> // <a href="http://encyklopedia.helion.pl/">Helionica -słownik informatyczny Helion</a> // <a href="http://www.wykop.pl/ramka/76369/41-najlepszych-efektow-photoshop-a/">41 najlepszych efektów zdjęć w Photoshopie</a> // <a href="http://www.jagoda.home.pl/Informacje/Komputer/Glebia.xhtml">Głębia koloru</a> // <a href="http://www.swiatlo.tak.pl/pts/pts-kolor.php">Światło i oświetlenie</a> // <a href="http://www.webtrends.com/">Webtrends -statystyki WWW</a></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2011/06/ciekawa-strona-prywatna-z-programami.html">Czytaj na Blogspocie</a></p></article><nav class="pagination"><a href="strona-8.html">Poprzednia</a><a href="index.html">1</a><a href="strona-2.html">2</a><a href="strona-3.html">3</a><a href="strona-4.html">4</a><a href="strona-5.html">5</a><a href="strona-6.html">6</a><a href="strona-7.html">7</a><a href="strona-8.html">8</a><span class="current">9</span><a href="strona-10.html">10</a><a href="strona-11.html">11</a><a href="strona-12.html">12</a><a href="strona-13.html">13</a><a href="strona-14.html">14</a><a href="strona-15.html">15</a><a href="strona-16.html">16</a><a href="strona-10.html">Następna</a></nav>
+</main>
+<footer><div style="text-align:left"><article style="padding:0;overflow:hidden"><div style="height:180px;background:url(assets/tlo.jpg) center/cover no-repeat"></div><div style="padding:0 30px 26px"><img src="assets/avatar.jpg" alt="Avatar" style="width:112px;height:112px;border-radius:50%;border:4px solid #fff;object-fit:cover;margin-top:-56px;display:block"><h2 style="margin-top:12px">O mnie</h2><div class="content"><p>Autor bloga technicznego o programowaniu i narzędziach. Wpisy na tej stronie synchronizują się z Blogspotem.</p><p><a href="https://www.linkedin.com/feed/">LinkedIn</a></p></div></div></article></div><p>© 2026</p></footer>
+</div>
+</body>
+</html>

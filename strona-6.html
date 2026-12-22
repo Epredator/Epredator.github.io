@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etroya.pl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geo&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Lato,Arial,Helvetica,sans-serif;background-color:#062f1d;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(rgba(57,211,83,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(57,211,83,.16) 1px,transparent 1px);background-size:14px 14px,14px 14px,70px 70px,70px 70px;color:#222}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:52px 0 30px;color:#fff}header h1{margin:0;font-family:Geo,Arial,sans-serif;font-weight:400;font-size:46px;letter-spacing:.5px}header p{margin:8px 0 0;color:#cdeeda;font-size:17px}
+article{background:#fff;border-radius:8px;padding:26px 30px;margin:0 0 26px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+article h2{margin:0 0 6px;font-family:Lato,Arial,Helvetica,sans-serif;font-size:28px;line-height:1.2}article h2 a{color:#0b6b3a;text-decoration:none}article h2 a:hover{text-decoration:underline}
+.date{color:#777;font-size:13px;margin:0 0 16px}.content{font-size:15.5px;line-height:1.65;overflow-wrap:break-word}.content img{max-width:100%;height:auto}.content a{color:#0b6b3a}.content pre{overflow-x:auto;background:#f4f4f4;padding:12px;border-radius:6px;font-size:13.5px}.content code{font-family:Consolas,monospace}.content table{border-collapse:collapse;max-width:100%}.content td,.content th{border:1px solid #ccc;padding:6px 10px}
+.more{margin:18px 0 0}.more a{color:#0b6b3a;font-weight:bold;text-decoration:none}.more a:hover{text-decoration:underline}
+footer{padding:6px 0 42px;color:#fff;font-size:14px}
+.pagination{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0} .pagination a,.pagination span{background:#fff;color:#0d5c2e;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700} .pagination span.current{background:#0d5c2e;color:#fff} </style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Etroya.pl</h1><p>web notatnik technologiczny</p></header>
+<main>
+
+<article><h2><a href="https://adamtrojnar.blogspot.com/2013/04/phpmyadmin-opcja-logowania-bez-podania.html">phpMyAdmin bez hasła (AllowNoPassword) — dlaczego nie i co zamiast</a></h2><p class="date">22 kwietnia 2013</p><div class="content"><p>Komunikat „Login without a password is forbidden by configuration (see AllowNoPassword)” pojawia się, gdy próbujesz zalogować się do phpMyAdmina kontem bazy danych, które nie ma hasła — najczęściej lokalnym <code>root</code> po świeżej instalacji MySQL/MariaDB. Oryginalny wpis pokazywał, jak odblokować takie logowanie. Technicznie to jedna linijka konfiguracji. Problem w tym, że prawie nigdy nie powinieneś jej odblokowywać — poniżej najpierw bezpieczne rozwiązanie, a dopiero potem sama opcja i warunki, w których ma sens.</p>
+<p>Aktualnie (grudzień 2026) bieżąca wersja phpMyAdmina to 5.2.3; opcja <code>AllowNoPassword</code> działa w niej tak samo jak w 2013 roku.</p>
+<h3>Najpierw: ustaw hasło, nie zdejmuj blokady</h3>
+<p>Blokada istnieje, bo konto bez hasła w panelu WWW oznacza: każdy, kto otworzy adres phpMyAdmina, ma pełny dostęp do baz. Boty skanują internet w poszukiwaniu <code>/phpmyadmin</code> bez przerwy. Zamiast zdejmować blokadę, utwórz konto z hasłem do pracy w panelu:</p>
+<pre><code>CREATE USER 'admin'@'localhost' IDENTIFIED BY 'silne-haslo';
+GRANT ALL PRIVILEGES ON *.* TO 'admin'@'localhost' WITH GRANT OPTION;
+FLUSH PRIVILEGES;</code></pre>
+<p>Na Ubuntu/Debianie lokalny <code>root</code> MariaDB loguje się przez gniazdo systemowe (<code>sudo mariadb</code>) i celowo nie ma hasła — to bezpieczne lokalnie, ale nie nadaje się do panelu WWW. Osobne konto z hasłem, jak wyżej, jest właściwą odpowiedzią. Do codziennej pracy twórz konta z uprawnieniami tylko do potrzebnych baz, a konto administracyjne zostaw do zadań administracyjnych.</p>
+<h3>Sama opcja AllowNoPassword</h3>
+<p>Jeśli świadomie chcesz dopuścić logowanie bez hasła — np. na odizolowanej maszynie deweloperskiej bez dostępu z sieci — edytujesz plik konfiguracyjny phpMyAdmina, na Ubuntu/Debianie <code>/etc/phpmyadmin/config.inc.php</code>:</p>
+<pre><code>sudo nano /etc/phpmyadmin/config.inc.php</code></pre>
+<p>Znajdź fragment:</p>
+<pre><code>/* Uncomment the following to enable logging in to passwordless accounts,
+ * after taking note of the associated security risks. */
+// $cfg['Servers'][$i]['AllowNoPassword'] = TRUE;</code></pre>
+<p>i usuń komentarz <code>//</code> na początku ostatniej linii. W nano zapisujesz przez Ctrl+O, wychodzisz Ctrl+X. Plik musisz otworzyć z <code>sudo</code>, inaczej nie zapiszesz zmian — tak jak w oryginale wpisu. Po zmianie odśwież stronę logowania; restart serwera WWW zwykle nie jest potrzebny, bo konfiguracja PHP jest czytana przy każdym żądaniu.</p>
+<h3>Bezpieczniejsze alternatywy</h3>
+<ul><li><strong>Konto z hasłem</strong> (jak wyżej) — rozwiązanie domyślne, także lokalnie.</li><li><strong>Dostęp tylko lokalnie:</strong> phpMyAdmin nasłuchujący wyłącznie na <code>localhost</code>, a zdalny dostęp przez tunel SSH (<code>ssh -L 8080:localhost:80 serwer</code>) albo VPN. Wtedy panel w ogóle nie jest wystawiony do internetu.</li><li><strong>Dodatkowa warstwa przed panelem:</strong> uwierzytelnianie HTTP (Basic Auth) na serwerze WWW, ograniczenie po adresie IP, niestandardowa ścieżka zamiast <code>/phpmyadmin</code>. To uzupełnienie hasła, nie zamiennik.</li><li><strong>Klient desktopowy przez SSH</strong> (np. DBeaver, MySQL Workbench z tunelem) zamiast panelu WWW — mniej powierzchni ataku.</li><li>Wyłącz logowanie roota w panelu (<code>$cfg['Servers'][$i]['AllowRoot'] = false;</code>) i trzymaj phpMyAdmina zaktualizowanego; to cel częstych ataków.</li></ul>
+<h3>Na co uważać</h3>
+<ul><li><code>AllowNoPassword = TRUE</code> na serwerze dostępnym z internetu to praktycznie publiczny dostęp do baz danych. Nie rób tego na produkcji, hostingu współdzielonym ani VPS-ie „tylko na chwilę” — skanery znajdą panel szybciej, niż zdążysz go wyłączyć.</li><li>Opcja dotyczy kont bez hasła w bazie, a nie „pomijania formularza”. Jeśli konto ma hasło, nadal musisz je podać.</li><li>Po eksperymentach lokalnych przywróć komentarz w konfiguracji. Zapomniane <code>AllowNoPassword</code> w obrazie maszyny wirtualnej potrafi pojechać dalej, niż planowałeś.</li><li>Samo ukrycie adresu panelu nie jest zabezpieczeniem. Hasło, ograniczenie dostępu i aktualizacje — w tej kolejności.</li><li>Sprawdź prawa do <code>config.inc.php</code>: plik może zawierać sekrety (<code>blowfish_secret</code>), więc nie powinien być czytelny dla wszystkich użytkowników systemu.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Komunikat o <code>AllowNoPassword</code> to zabezpieczenie, nie usterka. Właściwa reakcja to konto bazy z silnym hasłem (i ograniczonymi uprawnieniami), a panel dostępny lokalnie, przez tunel SSH/VPN albo za dodatkowym uwierzytelnianiem. Samą opcję odblokowuj tylko na odizolowanej maszynie deweloperskiej, świadomie i na krótko — jedną linijką w <code>/etc/phpmyadmin/config.inc.php</code>.</p>
+<p>Źródła: <a href="https://docs.phpmyadmin.net/en/latest/config.html">https://docs.phpmyadmin.net/en/latest/config.html</a>, <a href="https://www.phpmyadmin.net/">https://www.phpmyadmin.net/</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2013/04/phpmyadmin-opcja-logowania-bez-podania.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2013/04/kopiowanie-i-kompresowanie-plikow-z.html">Kopiowanie plików przez SSH — scp, rsync i tar w praktyce</a></h2><p class="date">18 kwietnia 2013</p><div class="content"><p>SSH to nie tylko zdalny terminal. Ten sam szyfrowany kanał służy do kopiowania plików (<code>scp</code>, <code>sftp</code>, <code>rsync</code>) i przesyłania archiwów (<code>tar</code> przez rurę), bez stawiania osobnego serwera FTP. Oryginalny wpis kończył się na teorii i logowaniu; poniżej praktyka, której w tytule brakowało.</p>
+<h3>Teoria w pigułce</h3>
+<p><strong>SSH</strong> (Secure Shell, „bezpieczna powłoka”) to standard protokołów komunikacyjnych do zdalnego łączenia się z innymi komputerami w architekturze klient-serwer. Jest następcą Telnetu; stworzył go fiński programista <strong>Tatu Ylönen</strong>. W odróżnieniu od Telnetu połączenie klient-serwer jest szyfrowane, a klient może uwierzytelniać się hasłem, kluczem (dziś zalecane: Ed25519; historycznie RSA/DSA) albo przez Kerberos. Dane mogą być dodatkowo kompresowane, a połączenie wykorzystywane jako tunel.</p>
+<p>Logowanie wygląda tak samo jak w 2013 roku:</p>
+<pre><code>ssh [login]@[host]
+# np.
+ssh twojaNazwaUzytkownika@ftp.nazwaTwojegoHosta</code></pre>
+<p>gdzie <code>[login]</code> to login do serwera, a <code>[host]</code> nazwa hosta. Niestandardowy port podajesz flagą <code>-p</code>, a powtarzalne połączenia warto opisać raz w <code>~/.ssh/config</code> (alias, host, użytkownik, klucz) — wszystkie narzędzia poniżej korzystają z tej konfiguracji.</p>
+<h3>scp: szybka kopia jednego pliku</h3>
+<pre><code># lokalny -&gt; serwer
+scp plik.zip uzytkownik@serwer:/var/www/
+
+# serwer -&gt; lokalny
+scp uzytkownik@serwer:/var/log/app.log ./
+
+# katalog rekurencyjnie, niestandardowy port
+scp -r -P 2222 ./projekt uzytkownik@serwer:/srv/</code></pre>
+<p>Uwaga na flagi: <code>ssh</code> używa <code>-p</code> (małe), <code>scp</code> używa <code>-P</code> (wielkie). Od OpenSSH 9.0 (2022) <code>scp</code> pod spodem używa protokołu SFTP zamiast starego protokołu scp/rcp; komenda wygląda tak samo, a stary protokół wymusisz flagą <code>-O</code>, gdyby serwer nie miał SFTP. <code>scp</code> nie wznawia przerwanego transferu — do dużych plików wybierz <code>rsync</code>.</p>
+<h3>rsync: katalogi, duże pliki, synchronizacja</h3>
+<p><code>rsync</code> przez SSH przesyła tylko różnice, pomija niezmienione pliki i potrafi wznowić przerwany transfer. Musi być zainstalowany po obu stronach:</p>
+<pre><code>rsync -avz --progress ./projekt/ uzytkownik@serwer:/srv/projekt/</code></pre>
+<p><code>-a</code> zachowuje prawa, czasy i linki, <code>-v</code> pokazuje postęp, <code>-z</code> kompresuje w locie. Uważaj na ukośnik na końcu źródła: <code>./projekt/</code> kopiuje zawartość katalogu, <code>./projekt</code> kopiuje katalog jako całość. Przed synchronizacją z <code>--delete</code> (usuwanie na serwerze plików, których nie ma lokalnie) zawsze zrób próbę na sucho: <code>--dry-run</code>.</p>
+<h3>Kompresowanie: tar przez SSH</h3>
+<p>Gdy chcesz wysłać cały katalog jako jedno archiwum — albo serwer nie ma <code>rsync</code> — połącz <code>tar</code> z rurą SSH. Bez pliku pośredniego:</p>
+<pre><code># wyślij katalog jako archiwum i rozpakuj na serwerze
+tar czf - ./projekt | ssh uzytkownik@serwer 'tar xzf - -C /srv/'
+
+# pobierz archiwum z serwera
+ssh uzytkownik@serwer 'tar czf - /var/www' &gt; kopia.tar.gz</code></pre>
+<p><code>c</code> tworzy archiwum, <code>x</code> rozpakowuje, <code>z</code> kompresuje gzipem, <code>f -</code> oznacza strumień zamiast pliku. Dla lepszej kompresji zamień <code>z</code> na <code>J</code> (xz) kosztem czasu procesora. Klasyczny wariant dwuetapowy też działa: <code>tar czf projekt.tar.gz ./projekt</code>, potem <code>scp projekt.tar.gz ...</code>, a na serwerze <code>tar xzf projekt.tar.gz</code>.</p>
+<h3>sftp: gdy chcesz najpierw zobaczyć</h3>
+<p><code>sftp uzytkownik@serwer</code> otwiera interaktywną sesję: <code>ls</code>, <code>cd</code>, <code>get plik</code>, <code>put plik</code>, <code>mkdir</code>. Przydaje się, gdy nie pamiętasz dokładnej ścieżki albo wybierasz pliki ręcznie. To ten sam protokół, którego dziś używa <code>scp</code>.</p>
+<h3>Na co uważać</h3>
+<ul><li>Loguj się kluczem, nie hasłem: <code>ssh-keygen -t ed25519</code>, potem <code>ssh-copy-id uzytkownik@serwer</code>. Klucz prywatny chroń hasłem (passphrase) i agentem SSH.</li><li>Przy pierwszym połączeniu SSH pyta o odcisk klucza serwera (host key). Akceptuj tylko, gdy odcisk zgadza się z tym podanym przez administratora — inaczej możesz rozmawiać z podszywaczem.</li><li>Kompresja (<code>-z</code>, gzip) pomaga przy tekście i logach, ale przy już skompresowanych plikach (zip, jpg, mp4) tylko obciąża procesor.</li><li><code>rsync --delete</code> bez <code>--dry-run</code> potrafi skasować dane na serwerze przy pomylonej ścieżce. Sprawdzaj kierunek kopiowania dwa razy.</li><li>Na Windows klient OpenSSH (<code>ssh</code>, <code>scp</code>, <code>sftp</code>) jest wbudowany w Windows 10/11; <code>rsync</code> dostaniesz przez WSL albo Git Bash.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Jeden kanał SSH, trzy narzędzia: <code>scp</code> do szybkiej kopii pliku, <code>rsync</code> do katalogów i dużych transferów z wznawianiem, <code>tar</code> przez rurę do archiwów bez plików pośrednich, a <code>sftp</code>, gdy chcesz najpierw rozejrzeć się po serwerze. Do tego klucz Ed25519 zamiast hasła i aliasy w <code>~/.ssh/config</code> — i kopiowanie na serwer przestaje być osobnym zadaniem.</p>
+<p>Źródła: <a href="https://www.openssh.com/">https://www.openssh.com/</a>, <a href="https://man.openbsd.org/scp">https://man.openbsd.org/scp</a>, <a href="https://download.samba.org/pub/rsync/rsync.1">https://download.samba.org/pub/rsync/rsync.1</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2013/04/kopiowanie-i-kompresowanie-plikow-z.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2013/02/globalne-zmienne-smarty-global-uzyte-w.html">Zmienne globalne Smarty w PrestaShop — co zostało w wersji 9</a></h2><p class="date">26 lutego 2013</p><div class="content"><p>Szablony PrestaShop pisane są w Smarty, a rdzeń sklepu wstrzykuje do każdego szablonu zestaw zmiennych globalnych: adresy katalogów, dane sklepu, koszyk, walutę, język i zalogowanego klienta. Oryginalny wpis z 2013 roku był listą tych zmiennych z epoki PrestaShop 1.5. Lista nadal jest dobrą mapą pojęć, ale część nazw zniknęła albo zmieniła kształt — poniżej oryginalny spis uporządkowany, z wyjaśnieniem, jak sprawdzić, co naprawdę jest dostępne w Twojej wersji i motywie.</p>
+<p>Aktualnie (grudzień 2026) bieżąca wersja to <strong>PrestaShop 9.2.2</strong> (17 grudnia 2026, Smarty 4.6.1); linia 8.2 dostaje już tylko poprawki bezpieczeństwa. Motywy frontu nadal używają Smarty, choć panel administracyjny w dużej mierze przeszedł na Twig/Symfony.</p>
+<h3>Adresy katalogów i plików</h3>
+<p>Zmienne z adresami URL katalogów — w szablonie budujesz z nich ścieżki do obrazów, stylów i skryptów:</p>
+<ul><li><code>img_ps_dir</code> — katalog obrazów PrestaShop</li><li><code>img_cat_dir</code> — obrazy kategorii</li><li><code>img_lang_dir</code> — obrazy języków</li><li><code>img_prod_dir</code> — obrazy produktów</li><li><code>img_manu_dir</code> — obrazy producentów</li><li><code>img_sup_dir</code> — obrazy dostawców</li><li><code>img_ship_dir</code> — obrazy przewoźników</li><li><code>img_dir</code> — obrazy motywu</li><li><code>css_dir</code> — style CSS motywu</li><li><code>js_dir</code> — skrypty JavaScript motywu</li><li><code>tpl_dir</code> — katalog bieżącego motywu</li><li><code>modules_dir</code> — katalog modułów</li><li><code>mail_dir</code> — szablony e-maili</li><li><code>pic_dir</code> — katalog wgrywanych obrazów</li></ul>
+<p>Przykład użycia w szablonie:</p>
+<pre><code>&lt;img src="{$img_dir}logo.png" alt="{$shop_name|escape:'html'}"&gt;</code></pre>
+<h3>Sklep, język i waluta</h3>
+<ul><li><code>shop_name</code> — nazwa sklepu</li><li><code>lang_iso</code> — kod ISO bieżącego języka</li><li><code>languages</code> — dostępne języki</li><li><code>currencies</code> — dostępne waluty</li><li><code>currency</code> — bieżąca waluta (obiekt)</li><li><code>id_currency_cookie</code> — ID waluty z ciasteczka</li><li><code>priceDisplay</code> — sposób wyświetlania cen (z podatkiem lub bez)</li><li><code>roundMode</code> — metoda zaokrąglania cen</li><li><code>use_taxes</code> — czy podatki są włączone</li></ul>
+<h3>Koszyk i klient</h3>
+<ul><li><code>cart</code> — koszyk</li><li><code>cart_qties</code> — liczba produktów w koszyku</li><li><code>logged</code> — czy klient jest zalogowany</li><li><code>customerName</code> — nazwa klienta (gdy zalogowany)</li><li><code>cookie</code> — ciasteczko użytkownika</li><li><code>come_from</code> — adres, z którego przyszedł odwiedzający</li><li><code>page_name</code> — nazwa bieżącej strony</li></ul>
+<pre><code>{if $logged}
+  &lt;p&gt;Witaj, {$customerName|escape:'html'}! W koszyku: {$cart_qties}&lt;/p&gt;
+{/if}</code></pre>
+<h3>Co zmieniło się w nowszych wersjach</h3>
+<p>Od PrestaShop 1.7 motywy dostają dane w bardziej uporządkowanych strukturach — m.in. <code>$urls</code> (adresy sklepu i zasobów), <code>$shop</code>, <code>$customer</code>, <code>$cart</code>, <code>$language</code> i <code>$currency</code> jako tablice/obiekty z polami, zamiast płaskiej listy zmiennych z 2013 roku. W wersji 9 ten kierunek się utrzymuje. Praktyczne konsekwencje:</p>
+<ul><li>Nie zakładaj, że zmienna z listy 1.5 istnieje w Twoim motywie. Sprawdź ją w trybie debugowania Smarty (<code>{debug}</code> w szablonie na środowisku testowym) albo w dokumentacji motywu.</li><li>Nowe szablony pisz pod zmienne bieżącego motywu (Classic/Hummingbird i ich dzieci), a stare nazwy traktuj jako wskazówkę przy migracji modułów.</li><li>Dane z klienta (<code>customerName</code>, pola formularzy) zawsze wypisuj z escapowaniem, np. <code>|escape:'html'</code> — Smarty nie escapuje automatycznie wszystkiego, a to prosta droga do XSS.</li><li>Logikę biznesową trzymaj w module/kontrolerze, a w szablonie tylko prezentację. Zmienne globalne kuszą, żeby „doliczyć coś w .tpl” — po aktualizacji sklepu takie miejsce pierwsze się wysypuje.</li></ul>
+<h3>Na co uważać</h3>
+<ul><li>Lista pochodzi z epoki 1.5; w 8.x/9.x część zmiennych ma inne nazwy lub kształt. Weryfikuj w debugu, nie w pamięci.</li><li><code>{debug}</code> i tryb deweloperski włączaj tylko na kopii testowej — na produkcji pokazują strukturę danych sklepu każdemu odwiedzającemu.</li><li>Po zmianie szablonu wyczyść cache Smarty (panel: Wydajność → Wyczyść pamięć podręczną), inaczej zobaczysz starą wersję i będziesz debugować nie ten plik.</li><li>Aktualizuj sklep do wspieranej linii (9.2.x, ewentualnie 8.2.x z poprawkami bezpieczeństwa). Stare wersje z listą zmiennych z 2013 roku mają znane luki, w tym krytyczne w Smarty.</li><li>Zmienne globalne nie zastępują hooków i nadpisań (override). Modyfikacje rób w motywie potomnym i modułach, nie w plikach rdzenia.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Zmienne globalne Smarty to dane, które PrestaShop daje każdemu szablonowi: adresy katalogów (<code>img_dir</code>, <code>css_dir</code>, <code>tpl_dir</code>…), sklep i walutę (<code>shop_name</code>, <code>currency</code>, <code>priceDisplay</code>), koszyk i klienta (<code>cart</code>, <code>cart_qties</code>, <code>logged</code>, <code>customerName</code>). Lista z 2013 roku nadal uczy pojęć, ale w PrestaShop 9 sprawdzaj rzeczywiste zmienne w debugu motywu, escapuj dane klienta i pisz pod struktury bieżącego motywu.</p>
+<p>Źródła: <a href="https://build.prestashop-project.org/news/2026/prestashop-9-2-2-maintenance-release/">https://build.prestashop-project.org/news/2026/prestashop-9-2-2-maintenance-release/</a>, <a href="https://devdocs.prestashop-project.org/">https://devdocs.prestashop-project.org/</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2013/02/globalne-zmienne-smarty-global-uzyte-w.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2013/01/sprawdzanie-wersji-java-zainstalowanej.html">Jak sprawdzić wersję Javy — java, javac i JAVA_HOME</a></h2><p class="date">13 stycznia 2013</p><div class="content"><p>„U mnie działa, u Ciebie nie” bardzo często oznacza po prostu inną wersję Javy. Zanim zaczniesz szukać błędu w kodzie, sprawdź, która Java faktycznie uruchamia się z terminala, która kompiluje i na którą wskazuje <code>JAVA_HOME</code> — bo to mogą być trzy różne instalacje.</p>
+<h3>Podstawowa komenda</h3>
+<p>Aby sprawdzić, jaką masz zainstalowaną wersję Javy na komputerze, wpisz:</p>
+<pre><code>java -version</code></pre>
+<p>Aktualnie (grudzień 2026) bieżąca wersja LTS to Java 25, więc odpowiedź może wyglądać tak:</p>
+<pre><code>openjdk version "25.0.4" 2026-10-20 LTS
+OpenJDK Runtime Environment Temurin-25.0.4+7 (build 25.0.4+7-LTS)
+OpenJDK 64-Bit Server VM Temurin-25.0.4+7 (build 25.0.4+7-LTS, mixed mode, sharing)</code></pre>
+<p>Z trzech linii najważniejsza jest pierwsza: wersja i dystrybucja (tu Eclipse Temurin). Oryginalny wpis z 2013 roku pokazywał <code>java version "1.7.0_07"</code> — dawny schemat numeracji, w którym Java 7 nazywała się 1.7, a Java 8 to 1.8. Od Javy 9 numer jest prosty: 9, 11, 17, 21, 25. Jeśli widzisz <code>1.8.0_xxx</code>, masz Javę 8.</p>
+<h3>Kompilator to osobna sprawa</h3>
+<p><code>java</code> uruchamia programy, ale do kompilacji potrzebujesz <code>javac</code> z JDK. Sprawdź oba:</p>
+<pre><code>javac -version</code></pre>
+<p>Brak <code>javac</code> przy działającym <code>java</code> oznacza, że zainstalowane jest tylko środowisko uruchomieniowe (JRE) albo okrojony runtime — do programowania zainstaluj pełne JDK. Różne wersje <code>java</code> i <code>javac</code> oznaczają bałagan w <code>PATH</code>: kompilujesz jedną wersją, uruchamiasz inną, co kończy się błędem <code>UnsupportedClassVersionError</code>.</p>
+<h3>Która instalacja naprawdę działa</h3>
+<p>Gdy na komputerze jest kilka Jav, sprawdź ścieżki:</p>
+<pre><code># Linux / macOS
+which java
+echo $JAVA_HOME
+
+# Windows (cmd)
+where java
+echo %JAVA_HOME%</code></pre>
+<p><code>JAVA_HOME</code> powinno wskazywać katalog JDK (ten z podkatalogami <code>bin</code>, <code>lib</code>), a nie sam katalog <code>bin</code>. Maven, Gradle i wiele IDE bierze Javę właśnie z <code>JAVA_HOME</code>, więc rozjazd między <code>java -version</code> a <code>JAVA_HOME</code> to klasyczna przyczyna „terminal widzi 25, build widzi 17”.</p>
+<p>Na macOS listę zainstalowanych JDK pokaże:</p>
+<pre><code>/usr/libexec/java_home -V</code></pre>
+<p>Na Linuksie (Debian/Ubuntu) alternatywy przełączysz poleceniem <code>sudo update-alternatives --config java</code>. Przy kilku projektach na różnych wersjach wygodniejszy jest menedżer SDKMAN (<code>sdk list java</code>, <code>sdk use java 21.0.x-tem</code>) — wersję przypinasz per projekt plikiem <code>.sdkmanrc</code>.</p>
+<h3>Wersja w projekcie i w IDE</h3>
+<p>W projekcie Maven/Gradle wersję docelową deklarujesz w pliku budowania (<code>maven.compiler.release</code>, <code>sourceCompatibility</code>/toolchain), a wrapper (<code>mvnw</code>, <code>gradlew</code>) pilnuje wersji narzędzia. IDE ma własną konfigurację SDK projektu — ustaw ją na to samo JDK co terminal, inaczej błędy kompilacji będą „niewytłumaczalne”. W kodzie wersję runtime sprawdzisz przez <code>System.getProperty("java.version")</code> albo <code>Runtime.version()</code>.</p>
+<h3>Na co uważać</h3>
+<ul><li><code>java -version</code> pisze na stderr, nie stdout — w skryptach przekierowuj oba strumienie (<code>java -version 2&gt;&amp;1</code>), inaczej przechwycisz pustkę.</li><li>Samo „najnowsza” nie znaczy „właściwa”: projekt może wymagać konkretnego LTS (8/11/17/21/25). Instaluj wersję wymaganą przez projekt, a niekoniecznie najnowszą.</li><li>Po zmianie <code>JAVA_HOME</code>/<code>PATH</code> otwórz nowy terminal — stary trzyma stare zmienne środowiskowe.</li><li>W Dockerze wersję sprawdzisz tak samo wewnątrz kontenera: <code>docker exec &lt;kontener&gt; java -version</code>; obraz przypinaj tagiem wersji, nie <code>latest</code>.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Trzy komendy wystarczą do diagnozy: <code>java -version</code> (runtime i dystrybucja), <code>javac -version</code> (kompilator z JDK) oraz sprawdzenie <code>JAVA_HOME</code> i ścieżki (<code>which</code>/<code>where java</code>). Jeśli wszystkie wskazują tę samą wersję LTS, a IDE ma ustawione to samo SDK, większość „dziwnych” błędów wersji znika.</p>
+<p>Źródła: <a href="https://openjdk.org/projects/jdk/25/">https://openjdk.org/projects/jdk/25/</a>, <a href="https://adoptium.net/temurin/releases/">https://adoptium.net/temurin/releases/</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2013/01/sprawdzanie-wersji-java-zainstalowanej.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2013/01/wyrazenia-regularne-ang-regular.html">Wyrażenia regularne (regex) — podstawy i przykłady, które naprawdę się przydają</a></h2><p class="date">7 stycznia 2013</p><div class="content"><p>Wyrażenie regularne to wzorzec opisujący tekst: „pięć cyfr, myślnik, trzy cyfry”, „słowo zaczynające się wielką literą”, „wszystkie adresy e-mail w tym pliku”. Regex przydaje się przy walidacji formularzy, przeszukiwaniu logów, zamianie tekstu w edytorze i wyciąganiu danych z napisów. Oryginalny wpis z 2013 roku był zbiorem linków do materiałów o regexach. Poniżej samodzielne wprowadzenie: składnia, przykłady w PHP i JavaScripcie oraz pułapki, na które wpada każdy.</p>
+<h3>Składnia w pigułce</h3>
+<ul><li><code>.</code> — dowolny znak (poza znakiem nowej linii)</li><li><code>\d</code> cyfra, <code>\w</code> znak słowny (litera, cyfra, <code>_</code>), <code>\s</code> biały znak; wielkie litery (<code>\D</code>, <code>\W</code>, <code>\S</code>) oznaczają zaprzeczenie</li><li><code>[abc]</code> — jeden ze znaków z listy, <code>[a-z]</code> zakres, <code>[^abc]</code> — znak spoza listy</li><li><code>*</code> zero lub więcej, <code>+</code> jeden lub więcej, <code>?</code> zero lub jeden, <code>{n,m}</code> od n do m powtórzeń</li><li><code>^</code> początek, <code>$</code> koniec napisu (lub linii przy fladze <code>m</code>)</li><li><code>(...)</code> grupa przechwytująca, <code>(?:...)</code> grupa bez przechwytywania, <code>a|b</code> alternatywa</li><li><code>\.</code> <code>\+</code> itp. — ukośnik „wyłącza” specjalne znaczenie znaku</li></ul>
+<p>Przykład: polski kod pocztowy to dwie cyfry, myślnik i trzy cyfry:</p>
+<pre><code>^\d{2}-\d{3}$</code></pre>
+<p>Kotwice <code>^</code> i <code>$</code> sprawiają, że wzorzec musi pasować do całego napisu, a nie tylko jego fragmentu — przy walidacji to kluczowe.</p>
+<h3>Przykłady w PHP</h3>
+<p>PHP używa biblioteki PCRE; wzorzec zapisuje się między ogranicznikami, np. <code>/.../</code>, a po nich idą flagi (<code>i</code> — bez rozróżniania wielkości liter, <code>u</code> — tryb UTF-8, <code>m</code> — wielolinijkowy).</p>
+<pre><code>&lt;?php
+// walidacja kodu pocztowego
+var_dump(preg_match('/^\d{2}-\d{3}$/', '05-822')); // 1
+
+// wyciąganie grup: data w formacie RRRR-MM-DD
+if (preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', '2026-12-22', $m)) {
+    echo "rok={$m[1]} miesiac={$m[2]} dzien={$m[3]}\n";
+}
+
+// zamiana: wiele białych znaków na jedną spację
+echo preg_replace('/\s+/', ' ', "a  b\tc\n"); // a b c
+
+// wszystkie liczby z tekstu
+preg_match_all('/\d+(?:[.,]\d+)?/', 'cena 12,50 i 3 sztuki', $liczby);
+print_r($liczby[0]); // ['12,50', '3']</code></pre>
+<p>Grupy nazwane poprawiają czytelność: <code>(?&lt;rok&gt;\d{4})-(?&lt;miesiac&gt;\d{2})-(?&lt;dzien&gt;\d{2})</code> — wyniki trafiają do <code>$m['rok']</code> itd. Przy polskich znakach dodaj flagę <code>u</code>, inaczej <code>\w</code> i klasy znaków mogą zachowywać się nieoczekiwanie na bajtach UTF-8.</p>
+<h3>Przykłady w JavaScripcie</h3>
+<p>Składnia jest bardzo podobna; różnice dotyczą m.in. lookbehind (wspierany w nowoczesnych przeglądarkach) i flagi <code>u</code>/<code>v</code> dla Unicode.</p>
+<pre><code>const kod = /^\d{2}-\d{3}$/;
+kod.test('05-822'); // true
+
+const tekst = 'Kontakt: jan@example.com, anna@firma.pl';
+const maile = tekst.match(/[\w.+-]+@[\w-]+\.[\w.]+/g);
+// ['jan@example.com', 'anna@firma.pl']
+
+'2026-12-22'.replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$3.$2.$1');
+// '22.12.2026'</code></pre>
+<p>Wzorzec e-maila powyżej jest uproszczony — celowo. Pełna zgodność z RFC to setki znaków wzorca, a i tak nie sprawdzi, czy skrzynka istnieje. Do walidacji adresu użyj gotowych mechanizmów (<code>filter_var($mail, FILTER_VALIDATE_EMAIL)</code> w PHP, <code>type="email"</code> w formularzu), a regex zostaw do wyciągania adresów z tekstu.</p>
+<h3>Zachłanność i inne pułapki</h3>
+<p>Kwantyfikatory są zachłanne: <code>&lt;.+&gt;</code> na napisie <code>&lt;b&gt;tekst&lt;/b&gt;</code> dopasuje całość od pierwszego <code>&lt;</code> do ostatniego <code>&gt;</code>, a nie sam znacznik. Wersja leniwa <code>&lt;.+?&gt;</code> zatrzyma się na pierwszym <code>&gt;</code>. Jeszcze lepiej: <code>[^&gt;]+</code> — „dowolne znaki poza <code>&gt;</code>” — zwykle jest szybsze i czytelniejsze.</p>
+<p>Inne klasyczne problemy:</p>
+<ul><li><strong>Brak kotwic przy walidacji.</strong> <code>/\d{2}-\d{3}/</code> przepuści <code>abc05-822xyz</code>. Przy sprawdzaniu całego pola dodawaj <code>^...$</code>.</li><li><strong>Kropka bez ukośnika.</strong> Wzorzec <code>plik.txt</code> dopasuje też <code>plikXtxt</code>. Literalną kropkę zapisuj <code>\.</code>.</li><li><strong>Parsowanie HTML regexem.</strong> Zagnieżdżone znaczniki szybko pokonają każdy wzorzec; do HTML użyj parsera DOM.</li><li><strong>Katastrofalne cofanie (ReDoS).</strong> Wzorce w rodzaju <code>(a+)+$</code> na długim, niedopasowanym tekście potrafią zawiesić program na bardzo długo. Unikaj zagnieżdżonych kwantyfikatorów na tych samych znakach, zwłaszcza przy danych od użytkownika.</li><li><strong>Różnice między silnikami.</strong> PCRE (PHP), JavaScript, Python i grep różnią się szczegółami. Wzorzec przenoszony między językami przetestuj, nie zakładaj identyczności.</li></ul>
+<p>Do nauki i testowania wzorców świetnie służą interaktywne narzędzia, np. regex101.com — pokazują dopasowanie na żywo i wyjaśniają każdy element wzorca.</p>
+<h3>Na co uważać</h3>
+<ul><li>Regex to narzędzie do tekstu o regularnej strukturze. Gdy format ma gramatykę (HTML, JSON, SQL), użyj parsera.</li><li>Walidacja regexem sprawdza kształt, nie sens: <code>99-999</code> przejdzie wzorzec kodu pocztowego, a <code>2026-02-31</code> wzorzec daty. Sens sprawdzaj kodem.</li><li>Zapisuj wzorce z komentarzem, co mają dopasowywać, i testuj na przykładach pozytywnych i negatywnych. Regex bez testów psuje się po cichu.</li><li>Przy danych użytkownika pamiętaj o ReDoS: ogranicz długość wejścia i unikaj zagnieżdżonych kwantyfikatorów.</li><li>Polskie znaki: w PHP flaga <code>u</code>, w JavaScripcie flaga <code>u</code>/<code>v</code> i klasy <code>\p{L}</code> dla liter Unicode.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Regex to wzorzec zbudowany z klas znaków (<code>\d</code>, <code>\w</code>, <code>[...]</code>), kwantyfikatorów (<code>+</code>, <code>*</code>, <code>{n,m}</code>), kotwic (<code>^</code>, <code>$</code>) i grup. W PHP obsługują go funkcje <code>preg_match</code>, <code>preg_match_all</code> i <code>preg_replace</code>, w JavaScripcie <code>test</code>, <code>match</code> i <code>replace</code>. Pamiętaj o kotwicach przy walidacji, zachłanności kwantyfikatorów i o tym, że HTML-a oraz e-maili nie waliduje się samym regexem.</p>
+<p>Źródła: <a href="https://www.php.net/manual/en/book.pcre.php">https://www.php.net/manual/en/book.pcre.php</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions</a>, <a href="https://regex101.com/">https://regex101.com/</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2013/01/wyrazenia-regularne-ang-regular.html">Czytaj na Blogspocie</a></p></article><nav class="pagination"><a href="strona-5.html">Poprzednia</a><a href="index.html">1</a><a href="strona-2.html">2</a><a href="strona-3.html">3</a><a href="strona-4.html">4</a><a href="strona-5.html">5</a><span class="current">6</span><a href="strona-7.html">7</a><a href="strona-8.html">8</a><a href="strona-9.html">9</a><a href="strona-10.html">10</a><a href="strona-11.html">11</a><a href="strona-12.html">12</a><a href="strona-13.html">13</a><a href="strona-14.html">14</a><a href="strona-15.html">15</a><a href="strona-16.html">16</a><a href="strona-7.html">Następna</a></nav>
+</main>
+<footer><div style="text-align:left"><article style="padding:0;overflow:hidden"><div style="height:180px;background:url(assets/tlo.jpg) center/cover no-repeat"></div><div style="padding:0 30px 26px"><img src="assets/avatar.jpg" alt="Avatar" style="width:112px;height:112px;border-radius:50%;border:4px solid #fff;object-fit:cover;margin-top:-56px;display:block"><h2 style="margin-top:12px">O mnie</h2><div class="content"><p>Autor bloga technicznego o programowaniu i narzędziach. Wpisy na tej stronie synchronizują się z Blogspotem.</p><p><a href="https://www.linkedin.com/feed/">LinkedIn</a></p></div></div></article></div><p>© 2026</p></footer>
+</div>
+</body>
+</html>

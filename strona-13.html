@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etroya.pl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geo&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Lato,Arial,Helvetica,sans-serif;background-color:#062f1d;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(rgba(57,211,83,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(57,211,83,.16) 1px,transparent 1px);background-size:14px 14px,14px 14px,70px 70px,70px 70px;color:#222}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:52px 0 30px;color:#fff}header h1{margin:0;font-family:Geo,Arial,sans-serif;font-weight:400;font-size:46px;letter-spacing:.5px}header p{margin:8px 0 0;color:#cdeeda;font-size:17px}
+article{background:#fff;border-radius:8px;padding:26px 30px;margin:0 0 26px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+article h2{margin:0 0 6px;font-family:Lato,Arial,Helvetica,sans-serif;font-size:28px;line-height:1.2}article h2 a{color:#0b6b3a;text-decoration:none}article h2 a:hover{text-decoration:underline}
+.date{color:#777;font-size:13px;margin:0 0 16px}.content{font-size:15.5px;line-height:1.65;overflow-wrap:break-word}.content img{max-width:100%;height:auto}.content a{color:#0b6b3a}.content pre{overflow-x:auto;background:#f4f4f4;padding:12px;border-radius:6px;font-size:13.5px}.content code{font-family:Consolas,monospace}.content table{border-collapse:collapse;max-width:100%}.content td,.content th{border:1px solid #ccc;padding:6px 10px}
+.more{margin:18px 0 0}.more a{color:#0b6b3a;font-weight:bold;text-decoration:none}.more a:hover{text-decoration:underline}
+footer{padding:6px 0 42px;color:#fff;font-size:14px}
+.pagination{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0} .pagination a,.pagination span{background:#fff;color:#0d5c2e;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700} .pagination span.current{background:#0d5c2e;color:#fff} </style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Etroya.pl</h1><p>web notatnik technologiczny</p></header>
+<main>
+
+<article><h2><a href="https://adamtrojnar.blogspot.com/2011/03/instalacja-lokalnej-wersji-joomla-na.html">Instalacja Joomla! na Ubuntu 10.10</a></h2><p class="date">24 marca 2011</p><div class="content">Instalacja lokalnej wersji Joomla na Ubuntu (ja robiłem to na Ubuntu 10.10):<br />
+<br />
+Wpisujemy w terminalu&nbsp;<span class="Apple-style-span" style="line-height: 27px;">aby zainstalować Apache + MySQL serv</span>:<br />
+<br />
+<ul>
+<li><span class="Apple-style-span" style="background-color: black; color: white; line-height: 27px;"><i>sudo apt-get install php5</i></span></li>
+<li><span class="Apple-style-span" style="background-color: black; color: white; line-height: 27px;"><i>sudo apt-get install mysql-server-5.1</i></span></li>
+<li><span class="Apple-style-span" style="background-color: black; color: white; line-height: 27px;"><i>sudo apt-get install php5-mysql</i></span></li>
+<li><span class="Apple-style-span" style="background-color: black; color: white; line-height: 27px;"><i>sudo apt-get install mysql-admin</i></span></li>
+<li><span class="Apple-style-span" style="background-color: black; color: white; line-height: 27px;"><i>sudo apt-get install apache2.2-common</i></span></li>
+<li><span class="Apple-style-span" style="background-color: black; color: white; line-height: 27px;"><i>sudo apt-get install libapache2-mod-php5</i></span></li>
+</ul>
+<div>
+<span class="Apple-style-span" style="line-height: 27px;"><span class="Apple-style-span" style="color: white; font-style: italic;">j</span><span class="Apple-style-span">Twoim katalogiem głównym jest &nbsp;</span></span><span class="Apple-style-span" style="line-height: 27px;"><span style="border-bottom-width: 0px; border-color: initial; border-left-width: 0px; border-right-width: 0px; border-style: initial; border-top-width: 0px;"><span class="Apple-style-span" style="font-family: inherit;"><i><b><span class="Apple-style-span" style="font-size: large;">/var/www</span> </b><span class="Apple-style-span" style="font-size: medium;">&nbsp;</span></i>tam będziesz wgrywał katalog ze swoją J! Domyślnie w katalogu <span class="Apple-style-span" style="font-size: large; font-style: italic; font-weight: bold;">var </span><span class="Apple-style-span">nie można zapisywać plików jako użytkownik aby to zmienić musisz nadać chmod 777 dla folderu <i style="font-size: x-large; font-weight: bold;">var/www </i>dzięki temu będziesz mógł wgrywać pliki na swój serwer lokalny. Aby to zrobić w terminalu wpisz:</span></span></span></span></div>
+<div>
+<span class="Apple-style-span" style="line-height: 27px;"><span style="background-color: black; border-bottom-width: 0px; border-color: initial; border-left-width: 0px; border-right-width: 0px; border-style: initial; border-top-width: 0px;"><span class="Apple-style-span" style="font-family: inherit;"><i><span class="Apple-style-span" style="color: white;">sudo chmod -R 777 /var/www</span></i></span></span></span></div>
+<div>
+<span class="Apple-style-span" style="line-height: 27px;"><span style="background-color: black; border-bottom-width: 0px; border-color: initial; border-left-width: 0px; border-right-width: 0px; border-style: initial; border-top-width: 0px;"><span class="Apple-style-span" style="font-family: inherit;"><i><span class="Apple-style-span" style="color: white;"><br />
+</span></i></span></span></span></div>
+<div>
+<span class="Apple-style-span" style="line-height: 27px;"><span style="background-color: black; border-bottom-width: 0px; border-color: initial; border-left-width: 0px; border-right-width: 0px; border-style: initial; border-top-width: 0px;"><span class="Apple-style-span" style="font-family: inherit;"><i><span class="Apple-style-span" style="color: white;">cdn...</span></i></span></span></span></div>
+</div><p class="more"><a href="https://adamtrojnar.blogspot.com/2011/03/instalacja-lokalnej-wersji-joomla-na.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2011/03/blog-post.html">Ciekawe linki</a></h2><p class="date">20 marca 2011</p><div class="content"><table align="center" cellpadding="0" cellspacing="0" class="tr-caption-container" style="margin-left: auto; margin-right: auto; text-align: left;"><tbody>
+<tr><td style="text-align: center;"><a href="http://www.java.pl/" style="margin-left: auto; margin-right: auto;"><img border="0" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjJYeQ0WqPLnrZ8pxMX21TZ0Tz8hxhj8gl7H0jOAs3y5zbBvqJsJBIb1faG-V2lGJ2CsgdZgNxMD8f7VKMT9QalwkbbL9TRJT4rAG-pngpDpTzXATmZSH6Pm7dLtvo8bH06mLaPydnW25U_/s1600/pjug_small.png" /></a></td></tr>
+<tr><td class="tr-caption" style="text-align: center;"><a href="https://files.pbworks.com/download/ZQnyBWpAKK/twitterapi/22554774/twitterapi_logo.png" style="clear: left; float: left; margin-bottom: 1em; margin-right: 1em;"><br />
+</a>Kraków-Joomla</td></tr>
+</tbody></table>
+<div style="text-align: center;"><a href="https://developer.twitter.com/en">https://developer.twitter.com/en</a><br /><br />
+<a href="http://mathworld.wolfram.com/">http://mathworld.wolfram.com/</a></div>
+<br />
+<a href="http://www.blogger.com/"></a><span id="goog_1857696577"></span><span id="goog_1857696578"></span></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2011/03/blog-post.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2011/03/python-i-c.html">Python i C++</a></h2><p class="date">18 marca 2011</p><div class="content"><div class="separator" style="clear: both; text-align: center;"></div><table cellpadding="0" cellspacing="0" class="tr-caption-container" style="clear: left; float: left; margin-bottom: 1em; margin-right: 1em; text-align: center;"><tbody>
+<tr><td style="text-align: center;"><a href="http://cdn1.iconfinder.com/data/icons/oxygen/128x128/mimetypes/application-x-python.png" style="margin-left: auto; margin-right: auto;"><img border="0" src="http://cdn1.iconfinder.com/data/icons/oxygen/128x128/mimetypes/application-x-python.png" style="vertical-align: middle;" /></a></td></tr>
+<tr><td class="tr-caption" style="text-align: center;"><span class="Apple-style-span" style="font-size: small;">Python jest interpreterem</span></td></tr>
+</tbody></table><table cellpadding="0" cellspacing="0" class="tr-caption-container" style="clear: right; float: right; margin-bottom: 1em; margin-left: 1em; text-align: left;"><tbody>
+<tr><td style="text-align: center;"><a href="http://cdn1.iconfinder.com/data/icons/nuove/128x128/mimetypes/source_c.png" style="margin-left: auto; margin-right: auto;"><img border="0" src="http://cdn1.iconfinder.com/data/icons/nuove/128x128/mimetypes/source_c.png" style="vertical-align: middle;" /></a></td></tr>
+<tr><td class="tr-caption" style="text-align: center;"><span class="Apple-style-span" style="font-size: small;">C++ to język kompilowany</span></td></tr>
+</tbody></table><span style="font-family: inherit; font-size: x-large;"></span><br />
+<div style="text-align: center;"><span style="font-family: inherit; font-size: x-large;"><strong>+</strong></span></div><br />
+<div><div><br />
+</div><div><br />
+</div><div><br />
+</div><div><br />
+</div><div><br />
+</div><div><br />
+</div><div><br />
+</div><div><br />
+</div><div><div style="text-align: justify;"><b>Python</b> jest interpretowanym, interaktywnym językiem programowaniastworzonym przez Guino van Rossuma w 1990,obecnie rozwijanym przez Python Software Fundation. Językten wspiera programowanie obiektowe, strukturalnei funkcyjne. Ze względu na bogatą bibliotekę standardową,prostotę, przejrzystość kodu źródłowego (np. bloki są zaznaczaneprzez wcięcia), przenośność, brak statycznej kontrolitypów, możliwość umieszczania dokumentacji w kodzieźródłowym staje się on coraz bardziej popularny – działającą aplikację można utworzyć w bardzo krótkim czasie.Język Python został ciekawie opisany w książce</div></div><div style="text-align: justify;"><b><br />
+</b></div><div style="text-align: justify;"><br />
+<div style="text-align: center;">//&nbsp;<a href="http://issuu.com/helion/docs/wccna1/13?zoomed=true&amp;zoomPercent=158.33333333333331&amp;zoomXPos=0.015495867768595017&amp;zoomYPos=0.24270833333333333">Sieci opis ogólny</a>&nbsp;//&nbsp;<a href="http://www.activestate.com/activepython/downloads">Ściągnij Pythona</a>&nbsp;//<b>&nbsp;<a href="http://pl.wikibooks.org/wiki/Zanurkuj_w_Pythonie">"Zanurkuj w Pythinie" Ebook</a></b><b>&nbsp;&nbsp;//</b></div></div></div></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2011/03/python-i-c.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2011/03/ubuntu-pomoc-strona-2.html">XAAMP+ECLIPSE+JOOMLA</a></h2><p class="date">15 marca 2011</p><div class="content"><h1 class="ha" style="background-attachment: initial; background-clip: initial; background-color: #dbf0fa; background-image: initial; background-origin: initial; border-collapse: collapse; border-right: inherit; color: #333333; font-family: arial, sans-serif; font-size: 16px; margin-bottom: 0px; margin-left: 10px; margin-right: 4px; margin-top: 10px; padding-bottom: 4px; padding-left: 14px; padding-right: 14px; padding-top: 4px; text-align: center;"><span class="hP" id=":12k" style="padding-right: 10px;">Dlaczego ludzie pozostają przeciętni<wbr></wbr>?</span></h1><br />
+<br />
+<br />
+<div style="text-align: center;"><span class="Apple-style-span" style="border-collapse: collapse; font-family: arial, sans-serif; font-size: 13px;"><b>Bo poświęcają więcej czasu na rozrywkę i</b></span></div><b><span class="Apple-style-span" style="border-collapse: collapse; font-family: arial, sans-serif; font-size: 13px;"></span></b><br />
+<div style="text-align: center;"><b><span class="Apple-style-span" style="border-collapse: collapse; font-family: arial, sans-serif; font-size: 13px;">uciekanie od rzeczywistości niż na</span></b></div><b><span class="Apple-style-span" style="border-collapse: collapse; font-family: arial, sans-serif; font-size: 13px;"><div style="text-align: center;">rozwijanie siebie i spełnianie swoich</div></span></b><span class="Apple-style-span" style="border-collapse: collapse; font-family: arial, sans-serif; font-size: 13px;"><div style="text-align: center;"><b>marzeń.</b></div><div style="text-align: center;"><br />
+</div><div style="text-align: center;"><br />
+</div></span><br />
+<span class="Apple-style-span" style="font-family: inherit;"><a href="http://www.ubuntu-pomoc.org/page/2/">Ubuntu - pomoc - strona 2</a></span><br />
+<a href="http://docs.joomla.org/Setting_up_your_workstation_for_Joomla!_development">ECLIPSE konfiguracja pod JOOMLA!</a><br />
+<a href="http://docs.joomla.org/Setting_up_your_workstation_for_Joomla!_development">http://docs.joomla.org/Setting_up_your_workstation_for_Joomla!_development</a><br />
+<span class="Apple-style-span" style="font-family: inherit;"><br />
+</span><br />
+<span class="Apple-style-span" style="font-family: inherit;"><br />
+</span><br />
+<br />
+<a name='more'></a><br />
+<br />
+<h3 style="background-attachment: initial; background-clip: initial; background-color: initial; background-image: none; background-origin: initial; border-bottom-color: initial; border-bottom-style: none; border-bottom-width: initial; color: black; font-size: 17px; font-weight: bold; line-height: 19px; margin-bottom: 0.3em; margin-left: 0px; margin-right: 0px; margin-top: 0px; padding-bottom: 0.17em; padding-top: 0.5em;"><span class="mw-headline"><span class="Apple-style-span" style="font-family: inherit;">Installation on Linux</span></span></h3><div style="font-size: 13px; line-height: 1.5em; margin-bottom: 0.5em; margin-left: 0px; margin-right: 0px; margin-top: 0.4em;"><span class="Apple-style-span" style="font-family: inherit;">Download the latest version available at the&nbsp;<a class="external text" href="http://www.apachefriends.org/en/xampp-linux.html" rel="nofollow" style="background-attachment: initial; background-clip: initial; background-color: initial; background-image: url(http://docs.joomla.org/skins/monobook/external.png); background-origin: initial; background-position: 100% 50%; background-repeat: no-repeat no-repeat; color: #3366bb; padding-right: 13px; text-decoration: none;" title="http://www.apachefriends.org/en/xampp-linux.html">XAMPP web site</a>. After downloading simply type in (if needed, substitute the name of your download file):</span></div><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;"></span><br />
+<pre style="background-color: #f9f9f9; border-bottom-color: rgb(47, 111, 171); border-bottom-style: dashed; border-bottom-width: 1px; border-left-color: rgb(47, 111, 171); border-left-style: dashed; border-left-width: 1px; border-right-color: rgb(47, 111, 171); border-right-style: dashed; border-right-width: 1px; border-top-color: rgb(47, 111, 171); border-top-style: dashed; border-top-width: 1px; color: black; line-height: 1.1em; padding-bottom: 1em; padding-left: 1em; padding-right: 1em; padding-top: 1em;"><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;"><span class="Apple-style-span" style="font-family: inherit;"> sudo tar xvfz xampp-linux-1.7.3a.tar.gz -C /opt 
+</span></span></pre><br />
+<div style="font-size: 13px; line-height: 1.5em; margin-bottom: 0.5em; margin-left: 0px; margin-right: 0px; margin-top: 0.4em;"><span class="Apple-style-span" style="font-family: inherit;">To start XAMPP simply execute the command:</span></div><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;"></span><br />
+<pre style="background-color: #f9f9f9; border-bottom-color: rgb(47, 111, 171); border-bottom-style: dashed; border-bottom-width: 1px; border-left-color: rgb(47, 111, 171); border-left-style: dashed; border-left-width: 1px; border-right-color: rgb(47, 111, 171); border-right-style: dashed; border-right-width: 1px; border-top-color: rgb(47, 111, 171); border-top-style: dashed; border-top-width: 1px; color: black; line-height: 1.1em; padding-bottom: 1em; padding-left: 1em; padding-right: 1em; padding-top: 1em;"><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;"><span class="Apple-style-span" style="font-family: inherit;"> sudo /opt/lampp/lampp start 
+</span></span></pre><br />
+<div style="font-size: 13px; line-height: 1.5em; margin-bottom: 0.5em; margin-left: 0px; margin-right: 0px; margin-top: 0.4em;"><span class="Apple-style-span" style="font-family: inherit;">The XAMPP package for Linux does not includes the XDebug PHP debugger. To install XDebug on Debian or Ubuntu:</span></div><div style="font-size: 13px; line-height: 1.5em; margin-bottom: 0.5em; margin-left: 0px; margin-right: 0px; margin-top: 0.4em;"><span class="Apple-style-span" style="font-family: inherit;">- Install the&nbsp;<i>build-essential</i>&nbsp;package:</span></div><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;"></span><br />
+<pre style="background-color: #f9f9f9; border-bottom-color: rgb(47, 111, 171); border-bottom-style: dashed; border-bottom-width: 1px; border-left-color: rgb(47, 111, 171); border-left-style: dashed; border-left-width: 1px; border-right-color: rgb(47, 111, 171); border-right-style: dashed; border-right-width: 1px; border-top-color: rgb(47, 111, 171); border-top-style: dashed; border-top-width: 1px; color: black; line-height: 1.1em; padding-bottom: 1em; padding-left: 1em; padding-right: 1em; padding-top: 1em;"><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;"><span class="Apple-style-span" style="font-family: inherit;">sudo apt-get update
+sudo apt-get install build-essential
+sudo apt-get install autoconf
+</span></span></pre><br />
+<div style="font-size: 13px; line-height: 1.5em; margin-bottom: 0.5em; margin-left: 0px; margin-right: 0px; margin-top: 0.4em;"><span class="Apple-style-span" style="font-family: inherit;">- Download the&nbsp;<a class="external text" href="http://www.apachefriends.org/en/xampp-linux.html" rel="nofollow" style="background-attachment: initial; background-clip: initial; background-color: initial; background-image: url(http://docs.joomla.org/skins/monobook/external.png); background-origin: initial; background-position: 100% 50%; background-repeat: no-repeat no-repeat; color: #3366bb; padding-right: 13px; text-decoration: none;" title="http://www.apachefriends.org/en/xampp-linux.html">development package</a>&nbsp;for your version of XAMPP and extract it over your existing installation:</span></div><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;"></span><br />
+<pre style="background-color: #f9f9f9; border-bottom-color: rgb(47, 111, 171); border-bottom-style: dashed; border-bottom-width: 1px; border-left-color: rgb(47, 111, 171); border-left-style: dashed; border-left-width: 1px; border-right-color: rgb(47, 111, 171); border-right-style: dashed; border-right-width: 1px; border-top-color: rgb(47, 111, 171); border-top-style: dashed; border-top-width: 1px; color: black; line-height: 1.1em; padding-bottom: 1em; padding-left: 1em; padding-right: 1em; padding-top: 1em;"><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;"><span class="Apple-style-span" style="font-family: inherit;">sudo tar xvfz xampp-linux-devel-1.7.2.tar.gz -C /opt 
+</span></span></pre><br />
+<div style="font-size: 13px; line-height: 1.5em; margin-bottom: 0.5em; margin-left: 0px; margin-right: 0px; margin-top: 0.4em;"><span class="Apple-style-span" style="font-family: inherit;">- Build XDebug:</span></div><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;"></span><br />
+<pre style="background-color: #f9f9f9; border-bottom-color: rgb(47, 111, 171); border-bottom-style: dashed; border-bottom-width: 1px; border-left-color: rgb(47, 111, 171); border-left-style: dashed; border-left-width: 1px; border-right-color: rgb(47, 111, 171); border-right-style: dashed; border-right-width: 1px; border-top-color: rgb(47, 111, 171); border-top-style: dashed; border-top-width: 1px; color: black; line-height: 1.1em; padding-bottom: 1em; padding-left: 1em; padding-right: 1em; padding-top: 1em;"><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;"><span class="Apple-style-span" style="font-family: inherit;">wget http://xdebug.org/files/xdebug-2.0.5.tgz
+tar xzf xdebug-2.0.5.tgz
+cd xdebug-2.0.5/
+/opt/lampp/bin/phpize
+</span></span></pre><br />
+<div style="font-size: 13px; line-height: 1.5em; margin-bottom: 0.5em; margin-left: 0px; margin-right: 0px; margin-top: 0.4em;"><span class="Apple-style-span" style="font-family: inherit;">After this you will have following output on your console…</span></div><span class="Apple-style-span" style="font-family: inherit;"><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;"></span></span><br />
+<pre style="background-color: #f9f9f9; border-bottom-color: rgb(47, 111, 171); border-bottom-style: dashed; border-bottom-width: 1px; border-left-color: rgb(47, 111, 171); border-left-style: dashed; border-left-width: 1px; border-right-color: rgb(47, 111, 171); border-right-style: dashed; border-right-width: 1px; border-top-color: rgb(47, 111, 171); border-top-style: dashed; border-top-width: 1px; color: black; line-height: 1.1em; padding-bottom: 1em; padding-left: 1em; padding-right: 1em; padding-top: 1em;"><span class="Apple-style-span" style="font-family: inherit;"><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;">Configuring for:
+PHP Api Version:         20090626
+Zend Module Api No:      20090626
+Zend Extension Api No:   220090626 
+</span></span></pre><span class="Apple-style-span" style="font-family: inherit;"><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;"></span></span><br />
+<pre style="background-color: #f9f9f9; border-bottom-color: rgb(47, 111, 171); border-bottom-style: dashed; border-bottom-width: 1px; border-left-color: rgb(47, 111, 171); border-left-style: dashed; border-left-width: 1px; border-right-color: rgb(47, 111, 171); border-right-style: dashed; border-right-width: 1px; border-top-color: rgb(47, 111, 171); border-top-style: dashed; border-top-width: 1px; color: black; line-height: 1.1em; padding-bottom: 1em; padding-left: 1em; padding-right: 1em; padding-top: 1em;"><span class="Apple-style-span" style="font-family: inherit;"><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;">./configure --with-php-config=/opt/lampp/bin/php-config
+make
+sudo make install 
+</span></span></pre><br />
+<div style="font-size: 13px; line-height: 1.5em; margin-bottom: 0.5em; margin-left: 0px; margin-right: 0px; margin-top: 0.4em;"><span class="Apple-style-span" style="font-family: inherit;">Then the output will be this.. please monitor the directory specified.</span></div><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;"></span><br />
+<pre style="background-color: #f9f9f9; border-bottom-color: rgb(47, 111, 171); border-bottom-style: dashed; border-bottom-width: 1px; border-left-color: rgb(47, 111, 171); border-left-style: dashed; border-left-width: 1px; border-right-color: rgb(47, 111, 171); border-right-style: dashed; border-right-width: 1px; border-top-color: rgb(47, 111, 171); border-top-style: dashed; border-top-width: 1px; color: black; line-height: 1.1em; padding-bottom: 1em; padding-left: 1em; padding-right: 1em; padding-top: 1em;"><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;"><span class="Apple-style-span" style="font-family: inherit;">Installing shared extensions:     /opt/lampp/lib/php/extensions/no-debug-non-zts-20090626/ 
+</span></span></pre><br />
+<div style="font-size: 13px; line-height: 1.5em; margin-bottom: 0.5em; margin-left: 0px; margin-right: 0px; margin-top: 0.4em;"><span class="Apple-style-span" style="font-family: inherit;">Create a folder in your temp folder that will holds the data file generated by XDebug:</span></div><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;"></span><br />
+<pre style="background-color: #f9f9f9; border-bottom-color: rgb(47, 111, 171); border-bottom-style: dashed; border-bottom-width: 1px; border-left-color: rgb(47, 111, 171); border-left-style: dashed; border-left-width: 1px; border-right-color: rgb(47, 111, 171); border-right-style: dashed; border-right-width: 1px; border-top-color: rgb(47, 111, 171); border-top-style: dashed; border-top-width: 1px; color: black; line-height: 1.1em; padding-bottom: 1em; padding-left: 1em; padding-right: 1em; padding-top: 1em;"><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;"><span class="Apple-style-span" style="font-family: inherit;">sudo mkdir /opt/lampp/tmp/xdebug
+sudo chmod a+rwx -R /opt/lampp/tmp/xdebug 
+</span></span></pre><br />
+<div style="font-size: 13px; line-height: 1.5em; margin-bottom: 0.5em; margin-left: 0px; margin-right: 0px; margin-top: 0.4em;"><b><span class="Apple-style-span" style="font-family: inherit;">Update</span></b></div><div style="font-size: 13px; line-height: 1.5em; margin-bottom: 0.5em; margin-left: 0px; margin-right: 0px; margin-top: 0.4em;"><span class="Apple-style-span" style="font-family: inherit;">As of May 14, 2010 the php5-xdebug package installs version 2.0.5 of XDebug. If you need to install a more current version, you can uninstall the php5-xdebug package with:</span></div><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;"></span><br />
+<pre style="background-color: #f9f9f9; border-bottom-color: rgb(47, 111, 171); border-bottom-style: dashed; border-bottom-width: 1px; border-left-color: rgb(47, 111, 171); border-left-style: dashed; border-left-width: 1px; border-right-color: rgb(47, 111, 171); border-right-style: dashed; border-right-width: 1px; border-top-color: rgb(47, 111, 171); border-top-style: dashed; border-top-width: 1px; color: black; line-height: 1.1em; padding-bottom: 1em; padding-left: 1em; padding-right: 1em; padding-top: 1em;"><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;"><span class="Apple-style-span" style="font-family: inherit;">sudo apt-get remove php5-xdebug
+</span></span></pre><br />
+<div style="font-size: 13px; line-height: 1.5em; margin-bottom: 0.5em; margin-left: 0px; margin-right: 0px; margin-top: 0.4em;"><span class="Apple-style-span" style="font-family: inherit;">then use the following command to install the PECL installer:</span></div><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;"></span><br />
+<pre style="background-color: #f9f9f9; border-bottom-color: rgb(47, 111, 171); border-bottom-style: dashed; border-bottom-width: 1px; border-left-color: rgb(47, 111, 171); border-left-style: dashed; border-left-width: 1px; border-right-color: rgb(47, 111, 171); border-right-style: dashed; border-right-width: 1px; border-top-color: rgb(47, 111, 171); border-top-style: dashed; border-top-width: 1px; color: black; line-height: 1.1em; padding-bottom: 1em; padding-left: 1em; padding-right: 1em; padding-top: 1em;"><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;"><span class="Apple-style-span" style="font-family: inherit;">sudo apt-get install php5-dev
+</span></span></pre><br />
+<div style="font-size: 13px; line-height: 1.5em; margin-bottom: 0.5em; margin-left: 0px; margin-right: 0px; margin-top: 0.4em;"><span class="Apple-style-span" style="font-family: inherit;">and then run</span></div><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;"></span><br />
+<pre style="background-color: #f9f9f9; border-bottom-color: rgb(47, 111, 171); border-bottom-style: dashed; border-bottom-width: 1px; border-left-color: rgb(47, 111, 171); border-left-style: dashed; border-left-width: 1px; border-right-color: rgb(47, 111, 171); border-right-style: dashed; border-right-width: 1px; border-top-color: rgb(47, 111, 171); border-top-style: dashed; border-top-width: 1px; color: black; line-height: 1.1em; padding-bottom: 1em; padding-left: 1em; padding-right: 1em; padding-top: 1em;"><span class="Apple-style-span" style="font-size: 13px; line-height: 19px;"><span class="Apple-style-span" style="font-family: inherit;">sudo pecl install xdebug
+</span></span></pre><br />
+<div style="font-size: 13px; line-height: 1.5em; margin-bottom: 0.5em; margin-left: 0px; margin-right: 0px; margin-top: 0.4em;"><span class="Apple-style-span" style="font-family: inherit;">to install the latest version of XDebug (2.0.5 as of this writing)</span><br />
+<span class="Apple-style-span" style="font-family: inherit;"><br />
+</span><br />
+<div style="text-align: right;"><span class="Apple-style-span" style="font-family: inherit;"><a href="http://docs.joomla.org/Setting_up_your_workstation_for_Joomla!_development">Źródło</a></span></div></div></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2011/03/ubuntu-pomoc-strona-2.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2011/03/autor-deker-za-pomoc-i-wsparcie-w.html">(bez tytułu)</a></h2><p class="date">14 marca 2011</p><div class="content"><div class="separator" style="clear: both; text-align: center;">
+</div>
+<div class="separator" style="clear: both; text-align: center;">
+<br /></div>
+<div class="separator" style="clear: both; text-align: center;">
+<br /></div>
+<div class="separator" style="clear: both; text-align: center;">
+Autor:&nbsp;<span class="Apple-style-span" style="color: #222222; font-family: &quot;georgia&quot; , &quot;utopia&quot; , &quot;palatino linotype&quot; , &quot;palatino&quot; , serif; font-size: 14px; font-weight: bold; line-height: 19px;"><a href="http://ubupomocnik.blogspot.com/2011/02/drupal-na-ubuntu.html">DekeR</a></span></div>
+<blockquote>
+&nbsp;<span class="Apple-style-span" style="color: #222222; font-family: &quot;georgia&quot; , &quot;utopia&quot; , &quot;palatino linotype&quot; , &quot;palatino&quot; , serif; font-size: 15px; line-height: 21px;">Za pomoc i wsparcie w przygotowaniu poniższego wpisu dziękuję serdecznie Fuńkowi!</span><br />
+Wśród dostępnych w internecie systemów zarządzania treścią&nbsp;<b>DRUPAL</b>&nbsp;wydaje mi się najciekawszy - zarówno ideowo jak i funkcjonalnie.<br />
+Niestety, od kiedy znam ten&nbsp;<a href="http://pl.wikipedia.org/wiki/System_zarz%C4%85dzania_tre%C5%9Bci%C4%85" style="color: #990019; text-decoration: none;" target="_blank">CMS</a>&nbsp;[prawie 2 lata], zawsze wykorzystywałem narzędzia dostarczone przez hosterów do jego konfiguracji, zaś internet milczy na temat instalacji krok po kroku dla Ubuntu. Udało mi się w końcu samemu wypracować sposób, a oto on:<br />
+Czeka nas dużo zabawy w terminalu, więc uruchom konsole i wykonuj kolejno opisane poniżej polecenia.<br />
+<table border="1"><tbody>
+<tr><td>sudo apt-get install apache2</td><td>Serwer APACHE</td></tr>
+<tr><td>sudo apt-get install mysql-server</td><td>Bazy danych mySQL</td></tr>
+<tr><td align="center" colspan="2">Podajemy hasło dla root'a bazy mysql - warto je zapamiętać!</td></tr>
+<tr><td>sudo apt-get install mysql-admin</td><td>Program do obsługi mySQL</td></tr>
+<tr><td>sudo apt-get install php5</td><td>Obsługa PHP w wersji 5</td></tr>
+<tr><td>sudo /etc/init.d/apache2 restart</td><td>Restart serwera</td></tr>
+<tr><td>sudo apt-get install libapache2-mod-auth-mysql</td><td>Wsparcie APACHE-mySQL</td></tr>
+<tr><td>sudo apt-get install php5-mysql</td><td>Wsparcie PHP-mySQL</td></tr>
+<tr><td>sudo apt-get install phpmyadmin</td><td>Program do obsługi PHP</td></tr>
+<tr><td>sudo /etc/init.d/apache2 restart</td><td>Restart serwera</td></tr>
+</tbody></table>
+<br />
+<br />
+Porzucamy terminal i możemy się przekonać, czy nasz serwer lokalny naprawdę działa - otwieramy przeglądarkę, wpisując w adresie:<br />
+<b>http://localhost/</b>co powinno spowodować wyświetlenie się notki "<i>It work! [...]</i>".<br />
+Przechodzimy na stronę&nbsp;<a href="http://www.drupal.org/" style="color: #990019; text-decoration: none;" target="_blank">drupal.org</a>&nbsp;i pobieramy interesującą nas wersję, ja wybrałem najnowszą o numerze 7. Przyda się nam jeszcze plik tłumaczenia na język polski&nbsp;<i><b>.po</b></i>&nbsp;który także znajdziemy na tej stronie.<br />
+Otwieramy teraz&nbsp;<b>Komputer -&gt; System plików -&gt; Var</b>&nbsp;gdzie klikamy prawym przyciskiem myszy na folder&nbsp;<b>WWW</b>&nbsp;i&nbsp;<i>otwieramy go jako administrato</i>r. W tej lokalizacji rozpakowujemy paczkę DRUPALa. Zalecam zmienić nazwę z "drupal-7.0" na coś bez znaków specjalnych - np."drupal7".<br />
+Plik tłumaczenia wklejamy do:<b>drupal7/profiles/standard/translations</b><br />
+Wycofujemy się następnie do lokalizacji&nbsp;<b>drupal7/sites/default</b>&nbsp;i tworzymy katalog "<b>files</b>" oraz kopię pliku&nbsp;<b>default.settings.php</b>&nbsp;o nazwie&nbsp;<b>settings.php</b>. Oby obiektom w ich Właściwościach nadajemy wszelkie prawa dostępu.<br />
+Tak przygotowani przechodzimy znowu do przeglądarki i w polu adresu podajemy&nbsp;<b>/localhost/drupal7/install.php</b>&nbsp;- nareszcie jesteśmy w instalatorze DRUPALa!<br />
+Dalsza część nie powinna nastręczać trudności, w internecie jest wiele poradników jak dalej postępować.</blockquote>
+<div class="separator" style="clear: both; text-align: center;">
+<a href="http://www.drupal.pl/files/drupal/imagecache/artykul_big/ubuntu.png" imageanchor="1" style="margin-left: 1em; margin-right: 1em;"></a></div>
+</div><p class="more"><a href="https://adamtrojnar.blogspot.com/2011/03/autor-deker-za-pomoc-i-wsparcie-w.html">Czytaj na Blogspocie</a></p></article><nav class="pagination"><a href="strona-12.html">Poprzednia</a><a href="index.html">1</a><a href="strona-2.html">2</a><a href="strona-3.html">3</a><a href="strona-4.html">4</a><a href="strona-5.html">5</a><a href="strona-6.html">6</a><a href="strona-7.html">7</a><a href="strona-8.html">8</a><a href="strona-9.html">9</a><a href="strona-10.html">10</a><a href="strona-11.html">11</a><a href="strona-12.html">12</a><span class="current">13</span><a href="strona-14.html">14</a><a href="strona-15.html">15</a><a href="strona-16.html">16</a><a href="strona-14.html">Następna</a></nav>
+</main>
+<footer><div style="text-align:left"><article style="padding:0;overflow:hidden"><div style="height:180px;background:url(assets/tlo.jpg) center/cover no-repeat"></div><div style="padding:0 30px 26px"><img src="assets/avatar.jpg" alt="Avatar" style="width:112px;height:112px;border-radius:50%;border:4px solid #fff;object-fit:cover;margin-top:-56px;display:block"><h2 style="margin-top:12px">O mnie</h2><div class="content"><p>Autor bloga technicznego o programowaniu i narzędziach. Wpisy na tej stronie synchronizują się z Blogspotem.</p><p><a href="https://www.linkedin.com/feed/">LinkedIn</a></p></div></div></article></div><p>© 2026</p></footer>
+</div>
+</body>
+</html>

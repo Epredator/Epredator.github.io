@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etroya.pl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geo&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Lato,Arial,Helvetica,sans-serif;background-color:#062f1d;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(rgba(57,211,83,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(57,211,83,.16) 1px,transparent 1px);background-size:14px 14px,14px 14px,70px 70px,70px 70px;color:#222}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:52px 0 30px;color:#fff}header h1{margin:0;font-family:Geo,Arial,sans-serif;font-weight:400;font-size:46px;letter-spacing:.5px}header p{margin:8px 0 0;color:#cdeeda;font-size:17px}
+article{background:#fff;border-radius:8px;padding:26px 30px;margin:0 0 26px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+article h2{margin:0 0 6px;font-family:Lato,Arial,Helvetica,sans-serif;font-size:28px;line-height:1.2}article h2 a{color:#0b6b3a;text-decoration:none}article h2 a:hover{text-decoration:underline}
+.date{color:#777;font-size:13px;margin:0 0 16px}.content{font-size:15.5px;line-height:1.65;overflow-wrap:break-word}.content img{max-width:100%;height:auto}.content a{color:#0b6b3a}.content pre{overflow-x:auto;background:#f4f4f4;padding:12px;border-radius:6px;font-size:13.5px}.content code{font-family:Consolas,monospace}.content table{border-collapse:collapse;max-width:100%}.content td,.content th{border:1px solid #ccc;padding:6px 10px}
+.more{margin:18px 0 0}.more a{color:#0b6b3a;font-weight:bold;text-decoration:none}.more a:hover{text-decoration:underline}
+footer{padding:6px 0 42px;color:#fff;font-size:14px}
+.pagination{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0} .pagination a,.pagination span{background:#fff;color:#0d5c2e;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700} .pagination span.current{background:#0d5c2e;color:#fff} </style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Etroya.pl</h1><p>web notatnik technologiczny</p></header>
+<main>
+
+<article><h2><a href="https://adamtrojnar.blogspot.com/2020/10/spring-security.html">Spring Security — uwierzytelnianie, autoryzacja i JWT</a></h2><p class="date">31 października 2020</p><div class="content"><p>Zabezpieczenie aplikacji internetowej przed niepożądanym dostępem to duży temat. W tym wpisie porządkuję podstawowe pojęcia, pokazuję, jak dodać Spring Security do projektu i wyjaśniam, czym jest JWT oraz kiedy warto go używać. Aktualnie (grudzień 2026) bieżąca linia to Spring Security 7.2.x dostarczana ze Spring Bootem 4.2.x; starsze linie 6.x (Boot 3.x) nie mają już darmowego wsparcia, więc nowe projekty zaczynaj na Boot 4.x.</p>
+<h3>Słownik</h3>
+<ul><li><b>Identyfikacja</b> — wskazanie tożsamości, np. podanie nazwy użytkownika.</li><li><b>Uwierzytelnianie (authentication)</b> — udowodnienie tożsamości, np. przez porównanie hasła z zapisanym w bazie (a dokładniej: z jego haszem).</li><li><b>Autoryzacja (authorization)</b> — określenie, do czego uwierzytelniony użytkownik ma dostęp; sprawdzanie uprawnień do zasobów.</li></ul>
+<p>Rozróżnienie uwierzytelniania i autoryzacji jest bardzo ważne, więc poświęć chwilę, aby zapamiętać, czym się różnią: najpierw system sprawdza, kim jesteś, dopiero potem — co Ci wolno.</p>
+<h3>Dodanie Spring Security do projektu</h3>
+<p>W projekcie Spring Boot wystarczy jedna zależność w <code>pom.xml</code> (wersją zarządza parent Boot, nie wpisuj jej ręcznie):</p>
+<pre><code>&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-security&lt;/artifactId&gt;
+&lt;/dependency&gt;</code></pre>
+<p>Od razu po dodaniu wszystkie endpointy wymagają zalogowania, a Boot generuje tymczasowe hasło dla użytkownika <code>user</code> (widoczne w logach startowych). To bezpieczna domyślna konfiguracja — aplikacja jest zamknięta, dopóki świadomie jej nie otworzysz.</p>
+<h3>Konfiguracja: kto może wejść</h3>
+<p>Nowoczesna konfiguracja to bean <code>SecurityFilterChain</code> (stary <code>WebSecurityConfigurerAdapter</code> zniknął w Spring Security 6). Przykład: publiczne endpointy informacyjne, reszta tylko dla zalogowanych, panel admina tylko dla roli ADMIN:</p>
+<pre><code>@Configuration
+@EnableWebSecurity
+class SecurityConfig {
+
+    @Bean
+    SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        return http
+            .authorizeHttpRequests(auth -&gt; auth
+                .requestMatchers("/actuator/health", "/public/**").permitAll()
+                .requestMatchers("/admin/**").hasRole("ADMIN")
+                .anyRequest().authenticated())
+            .formLogin(Customizer.withDefaults())
+            .build();
+    }
+
+    @Bean
+    PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+}</code></pre>
+<p>Hasła przechowuj wyłącznie jako hasze BCrypt (albo silniejsze, np. Argon2) — nigdy w postaci jawnej i nigdy własnym algorytmem.</p>
+<h3>JSON Web Token (JWT)</h3>
+<p>JWT to otwarty standard (RFC 7519) określający format tokenu do bezpiecznej transmisji informacji między systemami. Token składa się z trzech części zakodowanych w Base64URL: nagłówka, ładunku (claims, np. kto jest użytkownikiem i kiedy token wygasa) oraz podpisu. Podpis powstaje kluczem współdzielonym (HMAC) albo parą kluczy prywatny/publiczny (RSA, ECDSA) — dzięki niemu odbiorca może zweryfikować, że tokenu nie podmieniono.</p>
+<p>Ważne: ładunek JWT jest tylko zakodowany, nie zaszyfrowany — każdy może go odczytać (np. na <a href="https://jwt.io/">https://jwt.io</a>). Nie wkładaj do tokenu haseł ani danych wrażliwych.</p>
+<p>Kiedy JWT ma sens? Przy API bezstanowym (stateless), aplikacjach mobilnych i komunikacji między usługami: serwer nie trzyma sesji, każdy request niesie token. Przy klasycznej aplikacji webowej z formularzami sesja serwerowa bywa prostsza i łatwiejsza do unieważnienia — wylogowanie i blokada konta działają od razu, a tokenu JWT nie da się łatwo „odwołać” przed wygaśnięciem. Dlatego tokeny dostępu rób krótkie (minuty), a dłuższy dostęp realizuj tokenem odświeżającym (refresh token) trzymanym po stronie serwera.</p>
+<p>W Spring Security obsługę JWT jako OAuth2 Resource Server włączysz zależnością <code>spring-boot-starter-oauth2-resource-server</code> i konfiguracją <code>.oauth2ResourceServer(oauth2 -&gt; oauth2.jwt(Customizer.withDefaults()))</code> wraz z adresem wystawcy tokenów.</p>
+<h3>Na co uważać</h3>
+<ul><li>Nie wyłączaj ochrony CSRF w aplikacjach z sesją i formularzami; wyłączaj ją świadomie tylko dla bezstanowych API z tokenami w nagłówku.</li><li>Zawsze HTTPS — token i hasło w jawnym HTTP to zaproszenie dla podsłuchu.</li><li>Aktualizuj Spring Security na bieżąco; luki w tej bibliotece są krytyczne, a stare linie nie dostają darmowych poprawek.</li><li>Testuj reguły autoryzacji testami (np. <code>@WithMockUser</code>), zwłaszcza reguły <code>permitAll</code> — pomyłka w kolejności matcherów potrafi otworzyć panel admina.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Spring Security zamyka aplikację domyślnie i pozwala precyzyjnie otworzyć to, co ma być publiczne. Pamiętaj o różnicy między uwierzytelnianiem a autoryzacją, haszuj hasła BCryptem, a JWT stosuj tam, gdzie naprawdę potrzebujesz bezstanowego API — z krótkim czasem życia tokenu.</p>
+<p>Źródła: <a href="https://spring.io/projects/spring-security">https://spring.io/projects/spring-security</a>, <a href="https://docs.spring.io/spring-security/reference/">https://docs.spring.io/spring-security/reference/</a>, <a href="https://jwt.io/">https://jwt.io/</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/10/spring-security.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2020/10/testowanie-aplikacji.html">Testowanie aplikacji — jak nazywać testy, żeby czytały się same</a></h2><p class="date">28 października 2020</p><div class="content"><p>Dobry test to dokumentacja, która sama się sprawdza. Gdy test pada na CI o drugiej w nocy, jego nazwa jest pierwszą rzeczą, którą widzisz — i to ona powinna od razu powiedzieć, co przestało działać, bez otwierania kodu. Dlatego konwencje nazewnicze testów to nie kosmetyka, tylko oszczędność czasu przy każdej awarii.</p>
+<p>Aktualnie (grudzień 2026) standardem w Javie jest JUnit 6 (najnowsza stabilna wersja 6.1.3, wymaga Javy 17+; dla starszych projektów na Javie 8–16 zostaje linia JUnit 5.14.x). Przykłady poniżej działają w obu.</p>
+<h3>Zasada: nazwa mówi, co ma się wydarzyć</h3>
+<p>Nazwy pisanych przez Ciebie testów powinno się łatwo czytać. Ułatwi to zrozumienie innemu programiście — albo Tobie za kilka tygodni. W nazwie testu zawrzyj informację o tym, co ma się wydarzyć, kto lub co ma to wykonać i w jakich warunkach. Przykłady nazw dla testów jednostkowych:</p>
+<pre><code>@Test
+void verificationShouldPassForCorrectCountry() { ... }
+
+@Test
+void verificationShouldFailForWrongCountry() { ... }
+
+@Test
+void shouldReturnFalseWhenCountryIsNotInEurope() { ... }</code></pre>
+<p>Zauważ wzorzec: podmiot lub metoda + <code>should</code> + oczekiwany wynik + <code>when</code>/<code>for</code> + warunek. Czytając samą listę nazw w raporcie, widzisz specyfikację zachowania.</p>
+<h3>Testy wyjątków</h3>
+<p>Przykład nazwy dla testu zwracanego wyjątku — i jak taki test wygląda w JUnit 6 (asercja <code>assertThrows</code> zwraca wyjątek, więc możesz sprawdzić też jego komunikat):</p>
+<pre><code>@Test
+void shouldThrowIllegalStateExceptionWhenCountryIsNotIso() {
+    IllegalStateException ex = assertThrows(IllegalStateException.class,
+            () -&gt; verifier.verify("XX"));
+    assertTrue(ex.getMessage().contains("XX"));
+}</code></pre>
+<h3>Styl BDD: given / when / then</h3>
+<p>Inna konwencja nazewnicza wywodzi się ze stylu BDD (Behaviour Driven Development): given/when/then, czyli „dane / gdy / wtedy”. Nazwa opisuje scenariusz jak zdanie:</p>
+<pre><code>@Test
+void givenAnInconsistentCountryWhenCheckingCurrencyThenShouldFailVerification() { ... }</code></pre>
+<p>Ten sam podział warto stosować wewnątrz testu — trzy bloki oddzielone pustą linią lub komentarzami <code>// given</code>, <code>// when</code>, <code>// then</code>. Dzięki temu każdy test czyta się tak samo: przygotowanie, akcja, sprawdzenie.</p>
+<h3>Czytelne nazwy w raporcie: @DisplayName</h3>
+<p>Nazwa metody musi być poprawnym identyfikatorem Javy, ale raport testów może pokazywać zdanie po ludzku. Służy do tego adnotacja <code>@DisplayName</code>:</p>
+<pre><code>@Test
+@DisplayName("Weryfikacja odrzuca kraj spoza listy ISO")
+void shouldFailVerificationForNonIsoCountry() { ... }</code></pre>
+<p>To szczególnie przydatne, gdy raporty z CI czyta też osoba nietechniczna.</p>
+<h3>Testy parametryzowane zamiast kopiowania</h3>
+<p>Gdy ten sam scenariusz sprawdzasz dla wielu danych wejściowych, zamiast pisać pięć prawie identycznych testów użyj <code>@ParameterizedTest</code>. Każdy przypadek jest osobnym wynikiem w raporcie, z własną nazwą:</p>
+<pre><code>@ParameterizedTest(name = "kraj {0} -&gt; poprawny: {1}")
+@CsvSource({ "PL, true", "DE, true", "XX, false", "'', false" })
+void shouldVerifyCountryCode(String code, boolean expected) {
+    assertEquals(expected, verifier.isValid(code));
+}</code></pre>
+<h3>Na co uważać</h3>
+<ul><li>Jedna konwencja w całym projekcie. Mieszanie <code>testX</code>, <code>shouldX</code> i <code>givenX</code> w jednym module sprawia, że lista testów przestaje być czytelna.</li><li>Nazwa opisuje zachowanie, nie implementację. <code>shouldCalculateTaxWithBigDecimal</code> zestarzeje się gorzej niż <code>shouldRoundTaxToTwoDecimalPlaces</code>.</li><li>Nie pisz nazw w stylu <code>test1</code>, <code>testVerify2</code> — przy awarii nie mówią nic.</li><li>Test ma sprawdzać jedną rzecz. Jeśli nazwa potrzebuje słowa „i” (<code>shouldSaveAndSendEmail</code>), to prawdopodobnie dwa testy.</li><li>Unikaj logiki w testach (pętli, warunków) — test z błędem w logice potrafi przechodzić, choć kod jest zepsuty.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Nazwa testu to pierwsza linia dokumentacji i pierwszy komunikat przy awarii. Wzorzec „co powinno się wydarzyć + w jakich warunkach”, styl given/when/then wewnątrz testu, <code>@DisplayName</code> do raportów i testy parametryzowane zamiast kopiowania sprawiają, że zestaw testów czyta się jak specyfikacja — a o to chodzi.</p>
+<p>Źródła: <a href="https://docs.junit.org/current/user-guide/">https://docs.junit.org/current/user-guide/</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/10/testowanie-aplikacji.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2020/09/testowanie-mikro-serwisow.html">Budowanie mikroserwisów — kontrakty, testy i obserwowalność</a></h2><p class="date">30 września 2020</p><div class="content"><p>Mikroserwisy obiecują niezależne wdrożenia i skalowanie, ale płaci się za nie złożonością rozproszoną: zamiast wywołania metody masz wywołanie sieciowe, które może się spóźnić, zgubić albo zwrócić coś innego, niż oczekiwałeś. W tej notce zebrałem rozwiązania, które ułatwiają pisanie, testowanie i obsługę mikroserwisów — tak, żeby niezależność zespołów nie zamieniła się w niezależne awarie.</p>
+<h3>Odporne mikroserwisy (resilient microservices)</h3>
+<p>Odporność zaczyna się od założenia, że sąsiedni serwis czasem nie odpowiada. Na wywołania sieciowe ustawiaj timeouty (bez timeoutu jedno zawieszone połączenie potrafi zablokować pulę wątków), ponawiaj tylko operacje idempotentne i z rosnącym odstępem (retry z backoffem), a po serii błędów odcinaj wywołania circuit breakerem, zamiast dobijać leżący serwis. W ekosystemie Springa te mechanizmy daje Resilience4j.</p>
+<h3>Kontrakty: Consumer-Driven Contracts</h3>
+<p>Gdy serwisy wdrażane są niezależnie, największym ryzykiem jest cicha zmiana API: dostawca zmienia nazwę pola, a konsument dowiaduje się o tym na produkcji. Podejście Consumer-Driven Contracts odwraca kolejność: to konsument zapisuje, czego naprawdę potrzebuje, a dostawca w swoim CI weryfikuje, czy nadal to spełnia.</p>
+<p>Definicje:</p>
+<ul><li><strong>Dostawca (Provider)</strong> — serwis, który wystawia API lub wysyła wiadomości.</li><li><strong>Konsument (Consumer)</strong> — serwis, który korzysta z API dostawcy albo odbiera jego wiadomości.</li><li><strong>Kontrakt</strong> — umowa między dostawcą a konsumentem co do kształtu komunikacji: ścieżek, parametrów, nagłówków i struktury odpowiedzi lub wiadomości.</li></ul>
+<p>Kontrakty opisuje się m.in. w OpenAPI (YAML) dla REST, a do testów kontraktowych służą narzędzia takie jak Pact albo Spring Cloud Contract. Przykładowy test konsumenta w Pact (Java/JUnit 5) zapisuje oczekiwanie, które potem weryfikuje dostawca:</p>
+<pre><code>@ExtendWith(PactConsumerTestExt.class)
+@PactTestFor(providerName = "country-service")
+class CountryClientContractTest {
+
+    @Pact(consumer = "portal")
+    V4Pact countryByCode(PactDslWithProvider builder) {
+        return builder
+            .given("kraj PL istnieje")
+            .uponReceiving("zapytanie o kraj PL")
+                .path("/countries/PL")
+                .method("GET")
+            .willRespondWith()
+                .status(200)
+                .body(newJsonBody(o -&gt; o.stringType("code", "PL")
+                                       .stringType("name")).build())
+            .toPact(V4Pact.class);
+    }
+}</code></pre>
+<p>Wygenerowany kontrakt trafia do brokera (Pact Broker), a pipeline dostawcy odtwarza zapisane zapytania na prawdziwym serwisie. Dzięki temu dostawca może swobodnie zmieniać pola, których nikt nie używa, a zmiana łamiąca konsumenta wykrywa się w buildzie, nie na produkcji. Bramka <code>can-i-deploy</code> odpowiada przed wdrożeniem na pytanie, czy nowa wersja jest zgodna z tym, co działa w środowisku docelowym.</p>
+<h3>REST API w Springu</h3>
+<p>Pojęcia, które należy znać, pisząc API w Spring MVC/WebFlux:</p>
+<ul><li><strong>Path variable</strong> — parametr w ścieżce URL, np. <code>GET /countries/{code}</code>; w kodzie <code>@PathVariable String code</code>.</li><li><strong>Query params</strong> — parametry po znaku zapytania, np. <code>?page=0&amp;size=20</code>; w kodzie <code>@RequestParam</code>.</li><li><strong>ResponseEntity</strong> — odpowiedź wraz ze statusem i nagłówkami, gdy samo ciało nie wystarcza:</li></ul>
+<pre><code>@GetMapping("/countries/{code}")
+ResponseEntity&lt;CountryDto&gt; byCode(@PathVariable String code) {
+    return repository.findByCode(code)
+        .map(ResponseEntity::ok)
+        .orElseGet(() -&gt; ResponseEntity.notFound().build());
+}</code></pre>
+<p>Do tego dochodzą: walidacja wejścia (<code>@Valid</code>), spójny format błędów (RFC 9457 Problem Details, w Springu <code>ProblemDetail</code>) i wersjonowanie API tak, by stare wersje działały równolegle z nowymi, dopóki konsumenci nie przejdą na nowe.</p>
+<h3>Testy</h3>
+<p>Piramida testów pokazuje, ile powinno być testów każdego typu: najwięcej szybkich testów jednostkowych, mniej integracyjnych, a najmniej wolnych testów end-to-end. W mikroserwisach piramida ma dodatkową warstwę — testy kontraktowe między jednostkowymi a E2E, bo to one zastępują większość testów „stawiamy wszystko i klikamy”.</p>
+<ul><li><strong>Testy jednostkowe</strong> — logika serwisu w izolacji, zależności zastąpione stubami.</li><li><strong>Testy kontraktowe</strong> — zgodność z konsumentami/dostawcami, bez stawiania całego systemu.</li><li><strong>Testy integracyjne</strong> — serwis z prawdziwą bazą (np. Testcontainers) i brokerem wiadomości.</li><li><strong>Testy E2E</strong> — tylko krytyczne ścieżki biznesowe, na wdrożonym środowisku.</li></ul>
+<p>Osobno warto mieć testy kompatybilności wstecznej serwisu (stary konsument nadal działa po zmianie) oraz testy migracji struktury bazy danych — migracje pisz tak, by stara i nowa wersja kodu działały na tym samym schemacie w trakcie wdrożenia (expand–contract).</p>
+<h3>Wdrożenie aplikacji</h3>
+<p>Pipeline wdrożeniowy (CI/CD) powinien budować artefakt raz i promować go przez środowiska, a nie przebudowywać na każde z nich. Oryginalna notatka wskazywała Spinnakera jako przykład narzędzia do deploymentu; dziś równie często spotkasz Argo CD (GitOps na Kubernetesie) albo pipeline'y GitHub Actions/GitLab CI z wdrożeniem canary lub blue-green, które pozwalają cofnąć zmianę w minuty, a nie w godziny.</p>
+<h3>Obserwowalność: logi, metryki, tracing</h3>
+<p>W monolicie awarię widać w jednym stack trace'ie. W mikroserwisach jedno żądanie przechodzi przez kilka serwisów, więc potrzebujesz trzech filarów obserwowalności:</p>
+<ul><li><strong>Logging</strong> — logi strukturalne (JSON) z identyfikatorem korelacji, zbierane centralnie; do ich przeszukiwania służy np. Kibana (stack ELK) albo Grafana Loki.</li><li><strong>Metrics and alerting</strong> — metryki (liczba żądań, błędy, opóźnienia — tzw. RED) i alerty na ich podstawie, np. Prometheus + Grafana. Alertuj na objawy widoczne dla użytkownika, nie na każdy skok CPU.</li><li><strong>Distributed Tracing</strong> — ślad żądania przez serwisy: Zipkin pokazuje, w jaki sposób serwisy komunikują się ze sobą i gdzie żądanie spędza czas. Dziś standardem instrumentacji jest OpenTelemetry (neutralny wobec dostawcy), a Zipkin, Jaeger czy Grafana Tempo są backendami, do których te dane trafiają. Kontekst propaguje się nagłówkiem W3C <code>traceparent</code>, a ten sam trace ID warto wpisywać do logów, żeby z logu przejść wprost do trace'a.</li></ul>
+<h3>Na co uważać</h3>
+<ul><li>Nie zaczynaj od mikroserwisów. Dobrze poukładany monolit (modularny) jest tańszy; dziel, gdy zespoły albo skalowanie naprawdę tego wymagają, inaczej dostaniesz „rozproszony monolit” — najgorsze z obu światów.</li><li>Współdzielona baza danych między serwisami zabija niezależność wdrożeń. Każdy serwis powinien mieć własne dane, a komunikować się przez API lub zdarzenia.</li><li>Retry bez limitu i bez backoffu potrafi dobić serwis, który właśnie się podnosi (retry storm). Ograniczaj liczbę prób i dodawaj losowy jitter.</li><li>Kontrakt testuje kształt komunikacji, nie logikę biznesową. Nie zastępuje testów jednostkowych ani E2E krytycznych ścieżek.</li><li>Logi bez trace ID i metryki bez alertów to tylko koszty. Obserwowalność ma odpowiadać na pytanie „co się dzieje z żądaniem użytkownika”, a nie zbierać wszystko.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Odporne mikroserwisy stoją na czterech nogach: kontrakty konsumenta chronią API przed cichymi zmianami, piramida testów z warstwą kontraktową trzyma jakość bez stawiania całego systemu, pipeline wdraża ten sam artefakt z możliwością szybkiego cofnięcia, a logi, metryki i tracing (OpenTelemetry) pozwalają zobaczyć żądanie w poprzek serwisów. Bez tych elementów niezależne wdrożenia są tylko niezależnymi awariami.</p>
+<p>Źródła: <a href="https://martinfowler.com/articles/consumerDrivenContracts.html">https://martinfowler.com/articles/consumerDrivenContracts.html</a>, <a href="https://www.youtube.com/watch?v=5YaRDUVac9c">https://www.youtube.com/watch?v=5YaRDUVac9c</a>, <a href="https://bettersoftwaredesign.pl/episodes/13">https://bettersoftwaredesign.pl/episodes/13</a>, <a href="https://docs.pact.io/">https://docs.pact.io/</a>, <a href="https://opentelemetry.io/docs/">https://opentelemetry.io/docs/</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/09/testowanie-mikro-serwisow.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2020/09/java-jdk-15-co-nowego.html">Instalacja Javy — JDK 25 LTS krok po kroku</a></h2><p class="date">22 września 2020</p><div class="content"><p>Oryginalny wpis z września 2020 opisywał nowości JDK 15. Dziś (grudzień 2026) JDK 15 dawno nie dostaje poprawek bezpieczeństwa, więc zamiast instalować je, warto zainstalować aktualną wersję LTS (Long-Term Support). Nowa wersja Javy wychodzi co pół roku, ale tylko co czwarta — co dwa lata — dostaje wieloletnie wsparcie. Najnowszą wersją LTS jest <strong>Java 25</strong> (premiera 16 września 2025; poprzednie LTS to 21, 17, 11 i 8). To ją instalujemy do nowych projektów; starszą wersję LTS wybieramy tylko, gdy wymaga tego projekt lub biblioteka.</p>
+<h3>Którą dystrybucję wybrać</h3>
+<p>OpenJDK to projekt open source, który publikuje kod źródłowy, a nie instalatory. Instalujemy więc gotowy build: najprostszy wybór to <strong>Eclipse Temurin</strong> (Eclipse Adoptium) — darmowy także komercyjnie, z instalatorami na Windows, macOS i Linuksa oraz wsparciem Javy 25 co najmniej do września 2031. Alternatywy to pakiety dystrybucji Linuksa, Amazon Corretto czy Oracle JDK. Do programowania potrzebujesz <strong>JDK</strong> (z kompilatorem <code>javac</code>), a nie samego JRE.</p>
+<h3>Instalacja</h3>
+<p>Windows (winget, wbudowany w Windows 10 i 11):</p>
+<pre><code>winget install EclipseAdoptium.Temurin.25.JDK</code></pre>
+<p>Alternatywnie pobierz instalator MSI ze strony Adoptium i na ekranie Custom Setup włącz opcję ustawiającą zmienną <code>JAVA_HOME</code>.</p>
+<p>macOS (Homebrew):</p>
+<pre><code>brew install --cask temurin@25</code></pre>
+<p>Linux (Ubuntu/Debian — pakiet dystrybucji albo repozytorium Adoptium):</p>
+<pre><code>sudo apt update
+sudo apt install openjdk-25-jdk
+# albo build Temurin z repozytorium Adoptium:
+sudo apt install temurin-25-jdk</code></pre>
+<p>Jeśli pracujesz z kilkoma wersjami Javy naraz (np. 21 w jednym projekcie i 25 w drugim), wygodniejszy od instalatorów jest menedżer wersji <strong>SDKMAN</strong>:</p>
+<pre><code>sdk install java 25.0.4-tem
+sdk use java 25.0.4-tem</code></pre>
+<h3>Weryfikacja i zmienne środowiskowe</h3>
+<p>Po instalacji sprawdź, co widzi system:</p>
+<pre><code>java -version
+javac -version</code></pre>
+<p>Obie komendy powinny pokazać wersję 25. Narzędzia budowania (Maven, Gradle) i część IDE szukają Javy przez zmienną <code>JAVA_HOME</code>, która ma wskazywać katalog JDK (nie <code>bin</code> w środku), a <code>PATH</code> powinien zawierać <code>$JAVA_HOME/bin</code>. Na Linuksie przy kilku zainstalowanych wersjach przełączysz domyślną poleceniem <code>sudo update-alternatives --config java</code>.</p>
+<h3>Co zmieniło się od JDK 15</h3>
+<p>Funkcje, które w JDK 15 były nowością lub wersją preview, są dziś standardem: bloki tekstu (text blocks), rekordy (records), klasy zapieczętowane (sealed classes) i pattern matching dla <code>instanceof</code> — wszystkie ustabilizowane w kolejnych wersjach. Doszły m.in. wirtualne wątki (Java 21), pattern matching dla <code>switch</code> i sekwencjonowane kolekcje. Nashorn, usunięty w JDK 15, nie wrócił — do JavaScript na JVM używa się dziś GraalJS.</p>
+<h3>Na co uważać</h3>
+<ul><li>Nie instaluj wersji non-LTS (np. 26, 27) do projektu, który ma żyć dłużej niż pół roku — poprawki kończą się wraz z następną wersją.</li><li><code>java -version</code> pokazuje inną wersję niż IDE? IDE ma własną konfigurację SDK projektu — ustaw ją na to samo JDK, inaczej błędy kompilacji będą „niewytłumaczalne”.</li><li>Stary projekt na Javie 8 nie zawsze ruszy na 25: silna enkapsulacja modułów potrafi zablokować refleksję bibliotek. Migruj krokami LTS → LTS (8 → 11 → 17 → 21 → 25), a nie jednym skokiem.</li><li>W Dockerze używaj obrazu z przypiętą wersją, np. <code>eclipse-temurin:25-jdk</code>, a nie <code>latest</code> — inaczej build zmieni się bez Twojej wiedzy.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Do nowego projektu instaluj Javę 25 LTS w dystrybucji Eclipse Temurin: jedną komendą przez winget, Homebrew lub apt, potem <code>java -version</code> i ustawione <code>JAVA_HOME</code>. JDK 15 zostaje historią — jego nowości (text blocks, records, sealed classes) są dziś codziennością, ale poprawek bezpieczeństwa już nie dostaje.</p>
+<p>Źródła: <a href="https://adoptium.net/temurin/releases/">https://adoptium.net/temurin/releases/</a>, <a href="https://openjdk.org/projects/jdk/25/">https://openjdk.org/projects/jdk/25/</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/09/java-jdk-15-co-nowego.html">Czytaj na Blogspocie</a></p></article>
+<article><h2><a href="https://adamtrojnar.blogspot.com/2020/08/programowanie-funkcyjne-z-uzyciem.html">Programowanie funkcyjne w Angularze z GraphQL — kraje przez Apollo i RxJS</a></h2><p class="date">30 sierpnia 2020</p><div class="content"><p>Programowanie funkcyjne w Angularze to w praktyce praca na strumieniach: dane płyną jako <code>Observable</code>, a Ty opisujesz transformacje operatorami (<code>map</code>, <code>filter</code>, <code>switchMap</code>), zamiast ręcznie przepisywać wartości między zmiennymi. Dobry przykład to aplikacja CRUD pobierająca listę krajów i szczegółowe informacje o krajach — dane pochodzą z API, zmieniają się w czasie, a widok ma za nimi nadążać bez imperatywnego „odświeżania”.</p>
+<p>Oryginalny przykład łączył dwa źródła: listę krajów z endpointu GraphQL oraz szczegóły (stolica, subregion, strefy czasowe, waluty, tłumaczenia) z REST-owego API krajów. Te konkretne adresy z 2020 roku już nie działają (restcountries.eu zostało wyłączone, a demo na appspot zniknęło), ale sam wzorzec jest aktualny — zmieniły się tylko narzędzia. Aktualnie (grudzień 2026) bieżący Angular to 22.3.x, a klient GraphQL to Apollo Angular 14.x (zgodny z Angularem 20–22 i Apollo Client 4.x).</p>
+<h3>GraphQL: pytasz dokładnie o to, czego potrzebujesz</h3>
+<p>Różnica względem REST: zamiast wielu endpointów jest jeden, a klient w zapytaniu wylicza pola, które chce dostać. Lista krajów to jedno zapytanie:</p>
+<pre><code>query Countries {
+  countries {
+    code
+    name
+    capital
+  }
+}</code></pre>
+<p>Szczegóły jednego kraju pobierasz tym samym endpointem, tylko z innym zestawem pól i zmienną — bez osobnego endpointu REST i bez pobierania pól, których widok nie pokazuje:</p>
+<pre><code>query Country($code: ID!) {
+  country(code: $code) {
+    name
+    capital
+    subregion
+    timezones
+    currencies
+    translations { pl }
+  }
+}</code></pre>
+<h3>Instalacja Apollo Angular</h3>
+<p>Najprościej schematem CLI, który dopisuje konfigurację do projektu:</p>
+<pre><code>ng add apollo-angular</code></pre>
+<p>Albo ręcznie pakietami:</p>
+<pre><code>npm install apollo-angular @apollo/client graphql</code></pre>
+<p>Endpoint i cache konfigurujesz raz, w <code>app.config.ts</code> (nowoczesne projekty są standalone, bez NgModule):</p>
+<pre><code>import { ApplicationConfig } from '@angular/core';
+import { provideApollo } from 'apollo-angular';
+import { HttpLink } from 'apollo-angular/http';
+import { InMemoryCache } from '@apollo/client/core';
+import { inject } from '@angular/core';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideApollo(() =&gt; {
+      const httpLink = inject(HttpLink);
+      return {
+        link: httpLink.create({ uri: 'https://example.com/graphql' }),
+        cache: new InMemoryCache(),
+      };
+    }),
+  ],
+};</code></pre>
+<h3>Zapytanie jako strumień</h3>
+<p>Serce podejścia funkcyjnego: <code>watchQuery</code> zwraca obiekt, którego <code>valueChanges</code> jest strumieniem RxJS. Wynik transformujesz operatorami i wystawiasz widokowi jako <code>Observable</code>, a subskrypcją zajmuje się <code>async</code> pipe w szablonie — bez ręcznego <code>subscribe</code> i bez zapominania o <code>unsubscribe</code>:</p>
+<pre><code>import { Component, inject } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
+import { Apollo, gql } from 'apollo-angular';
+import { map, Observable } from 'rxjs';
+
+const COUNTRIES = gql`
+  query Countries {
+    countries { code name capital }
+  }
+`;
+
+interface Country { code: string; name: string; capital: string; }
+
+@Component({
+  selector: 'app-countries',
+  standalone: true,
+  imports: [AsyncPipe],
+  template: `
+    @for (country of countries$ | async; track country.code) {
+      &lt;li&gt;{{ country.name }} — {{ country.capital }}&lt;/li&gt;
+    }
+  `,
+})
+export class CountriesComponent {
+  private readonly apollo = inject(Apollo);
+
+  readonly countries$: Observable&lt;Country[]&gt; = this.apollo
+    .watchQuery&lt;{ countries: Country[] }&gt;({ query: COUNTRIES })
+    .valueChanges.pipe(map(result =&gt; result.data?.countries ?? []));
+}</code></pre>
+<p><code>watchQuery</code> różni się od jednorazowego <code>query</code> tym, że zostaje „podpięte” pod cache Apollo: gdy mutacja zmieni dane kraju, strumień wyemituje zaktualizowaną listę sam, bez ponownego zapytania do sieci. Do jednorazowego pobrania (np. eksport) używaj <code>query</code>.</p>
+<h3>Szczegóły kraju i switchMap</h3>
+<p>Gdy użytkownik klika kolejne kraje, każde kliknięcie ma anulować poprzednie zapytanie o szczegóły — inaczej wolniejsza odpowiedź nadpisze szybszą i pokaże zły kraj. Do tego służy <code>switchMap</code>, najważniejszy operator w tego typu ekranach:</p>
+<pre><code>readonly selectedCode$ = new BehaviorSubject&lt;string&gt;('PL');
+
+readonly country$ = this.selectedCode$.pipe(
+  switchMap(code =&gt;
+    this.apollo.watchQuery&lt;{ country: CountryDetails }&gt;({
+      query: COUNTRY,
+      variables: { code },
+    }).valueChanges.pipe(map(r =&gt; r.data?.country)),
+  ),
+);</code></pre>
+<p>W Angularze 22 ten sam strumień możesz zamienić na sygnał przez <code>toSignal(...)</code> i czytać w szablonie jak zwykłą wartość — RxJS zostaje warstwą transportu, a sygnały warstwą widoku.</p>
+<h3>Mutacje, czyli CRUD do końca</h3>
+<p>CRUD to nie tylko odczyt. Mutacja GraphQL zmienia dane, a Apollo po odpowiedzi aktualizuje cache, więc obserwowana lista odświeża się sama — pod warunkiem, że w odpowiedzi mutacji poprosisz o <code>id</code> i zmienione pola:</p>
+<pre><code>this.apollo.mutate({
+  mutation: gql`
+    mutation UpdateCapital($code: ID!, $capital: String!) {
+      updateCountry(code: $code, capital: $capital) {
+        code
+        capital
+      }
+    }
+  `,
+  variables: { code: 'PL', capital: 'Warszawa' },
+}).subscribe();</code></pre>
+<h3>Na co uważać</h3>
+<ul><li>Nie subskrybuj ręcznie w komponencie, jeśli możesz użyć <code>async</code> pipe albo <code>toSignal</code> — ręczna subskrypcja bez odsubskrybowania to wyciek pamięci i podwójne zapytania.</li><li><code>async</code> pipe użyty kilka razy na tym samym strumieniu tworzy kilka subskrypcji. Przypisz wynik raz (<code>@if (countries$ | async; as countries)</code>) albo użyj <code>shareReplay</code>.</li><li>Typuj zapytania. <code>watchQuery&lt;any&gt;</code> działa, ale tracisz podpowiedzi i bezpieczeństwo refaktoryzacji; generuj typy z schematu GraphQL (GraphQL Code Generator) albo przynajmniej pisz interfejsy odpowiedzi, jak wyżej.</li><li>Cache Apollo domyślnie działa w trybie <code>cache-first</code>: świeże dane z serwera zobaczysz dopiero po mutacji albo <code>refetch</code>. Dla danych często zmienianych rozważ <code>cache-and-network</code>.</li><li>GraphQL nie zastępuje walidacji po stronie serwera. Klient może zapytać o dowolne pola ze schematu, więc autoryzację pól i limit głębokości zapytań ustawiasz na serwerze.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Funkcyjny styl w Angularze to strumienie zamiast zmiennych: <code>watchQuery</code> daje <code>Observable</code> wyników GraphQL, operatory RxJS (<code>map</code>, <code>switchMap</code>) opisują transformacje i anulowanie nieaktualnych zapytań, a <code>async</code> pipe lub sygnały łączą strumień z widokiem. GraphQL dokłada do tego zapytania dokładnie o potrzebne pola i cache, który sam odświeża obserwowane listy po mutacjach.</p>
+<p>Źródła: <a href="https://the-guild.dev/graphql/apollo-angular/docs/get-started">https://the-guild.dev/graphql/apollo-angular/docs/get-started</a>, <a href="https://the-guild.dev/graphql/apollo-angular/docs/data/queries">https://the-guild.dev/graphql/apollo-angular/docs/data/queries</a>, <a href="https://www.telerik.com/blogs/graphql-angular-how-to-make-a-graphql-query">https://www.telerik.com/blogs/graphql-angular-how-to-make-a-graphql-query</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/08/programowanie-funkcyjne-z-uzyciem.html">Czytaj na Blogspocie</a></p></article><nav class="pagination"><a href="index.html">Poprzednia</a><a href="index.html">1</a><span class="current">2</span><a href="strona-3.html">3</a><a href="strona-4.html">4</a><a href="strona-5.html">5</a><a href="strona-6.html">6</a><a href="strona-7.html">7</a><a href="strona-8.html">8</a><a href="strona-9.html">9</a><a href="strona-10.html">10</a><a href="strona-11.html">11</a><a href="strona-12.html">12</a><a href="strona-13.html">13</a><a href="strona-14.html">14</a><a href="strona-15.html">15</a><a href="strona-16.html">16</a><a href="strona-3.html">Następna</a></nav>
+</main>
+<footer><div style="text-align:left"><article style="padding:0;overflow:hidden"><div style="height:180px;background:url(assets/tlo.jpg) center/cover no-repeat"></div><div style="padding:0 30px 26px"><img src="assets/avatar.jpg" alt="Avatar" style="width:112px;height:112px;border-radius:50%;border:4px solid #fff;object-fit:cover;margin-top:-56px;display:block"><h2 style="margin-top:12px">O mnie</h2><div class="content"><p>Autor bloga technicznego o programowaniu i narzędziach. Wpisy na tej stronie synchronizują się z Blogspotem.</p><p><a href="https://www.linkedin.com/feed/">LinkedIn</a></p></div></div></article></div><p>© 2026</p></footer>
+</div>
+</body>
+</html>
