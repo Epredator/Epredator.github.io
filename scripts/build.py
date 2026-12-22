@@ -97,6 +97,8 @@ article h2{margin:0 0 6px;font-family:Lato,Arial,Helvetica,sans-serif;font-size:
 footer{padding:6px 0 42px;color:#fff;font-size:14px}
 """
 
+ABOUT = """<article><h2>O mnie</h2><div class="content"><p>Autor bloga technicznego o programowaniu i narzędziach. Wpisy na tej stronie synchronizują się z Blogspotem.</p><p><a href="https://www.linkedin.com/feed/">LinkedIn</a></p></div></article>"""
+
 
 def main():
     try:
@@ -137,6 +139,7 @@ def main():
 <div class="wrap">
 <header><h1>Etroya.pl</h1><p>web notatnik technologiczny</p></header>
 <main>
+{ABOUT}
 {chr(10).join(cards)}
 </main>
 <footer>© 2026</footer>
