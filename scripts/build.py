@@ -124,7 +124,30 @@ def main():
             f'<p class="date">{fmt_date(p["published"])}</p>'
             f'<div class="content">{p["content"]}</div>{more}</article>'
         )
-    page = f"""<!DOCTYPE html>
+    per_page = 5
+    pages = (len(cards) + per_page - 1) // per_page
+    def page_name(n):
+        return "index.html" if n == 1 else f"strona-{n}.html"
+    for old in Path(".").glob("strona-*.html"):
+        try:
+            if int(old.stem.split("-")[1]) > pages:
+                old.unlink()
+        except (IndexError, ValueError):
+            pass
+    for page_no in range(1, pages + 1):
+        links = []
+        if page_no > 1:
+            links.append(f'<a href="{page_name(page_no - 1)}">Poprzednia</a>')
+        for n in range(1, pages + 1):
+            if n == page_no:
+                links.append(f'<span class="current">{n}</span>')
+            else:
+                links.append(f'<a href="{page_name(n)}">{n}</a>')
+        if page_no < pages:
+            links.append(f'<a href="{page_name(page_no + 1)}">Następna</a>')
+        nav = '<nav class="pagination">' + "".join(links) + "</nav>"
+        page_cards = cards[(page_no - 1) * per_page:page_no * per_page]
+        page = f"""<!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
@@ -133,23 +156,23 @@ def main():
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geo&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<style>{CSS}</style>
+<style>{CSS}.pagination{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0} .pagination a,.pagination span{background:#fff;color:#0d5c2e;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700} .pagination span.current{background:#0d5c2e;color:#fff} </style>
 </head>
 <body>
 <div class="wrap">
 <header><h1>Etroya.pl</h1><p>web notatnik technologiczny</p></header>
 <main>
-{ABOUT}
-{chr(10).join(cards)}
+
+{chr(10).join(page_cards)}{nav}
 </main>
-<footer>© 2026</footer>
+<footer><div style="text-align:left">{ABOUT}</div><p>© 2026</p></footer>
 </div>
 </body>
 </html>
 """
-    out = Path(__file__).resolve().parent.parent / "index.html"
-    out.write_text(page, encoding="utf-8")
-    print(f"Zapisano {out} ({len(posts)} wpisów, feed deklaruje: {total}).")
+        out = Path(__file__).resolve().parent.parent / page_name(page_no)
+        out.write_text(page, encoding="utf-8")
+    print(f"Zapisano {pages} stron ({len(posts)} wpisów, feed deklaruje: {total}).")
     return 0
 
 
