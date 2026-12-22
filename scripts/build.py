@@ -156,7 +156,7 @@ def main():
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geo&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<style>{CSS}.pagination{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0} .pagination a,.pagination span{background:#fff;color:#0d5c2e;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700} .pagination span.current{background:#0d5c2e;color:#fff} </style>
+<style>{CSS}.pagination{{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0}} .pagination a,.pagination span{{background:#fff;color:#0d5c2e;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:700}} .pagination span.current{{background:#0d5c2e;color:#fff}} </style>
 </head>
 <body>
 <div class="wrap">
