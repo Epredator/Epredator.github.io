@@ -308,7 +308,35 @@ void shouldVerifyCountryCode(String code, boolean expected) {
 <p>Nazwa testu to pierwsza linia dokumentacji i pierwszy komunikat przy awarii. Wzorzec „co powinno się wydarzyć + w jakich warunkach”, styl given/when/then wewnątrz testu, <code>@DisplayName</code> do raportów i testy parametryzowane zamiast kopiowania sprawiają, że zestaw testów czyta się jak specyfikacja — a o to chodzi.</p>
 <p>Źródła: <a href="https://docs.junit.org/current/user-guide/">https://docs.junit.org/current/user-guide/</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/10/testowanie-aplikacji.html">Czytaj na Blogspocie</a></p></section>
 <section class="card"><p class="meta">30 września 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/09/testowanie-mikro-serwisow.html">Budowanie mikro serwisów -porady</a></h2><div><p>W tej notce opisze kilka ciekawych rozwiązań, które ułatwiają pisanie, testowanie i&nbsp; wsparcie obsługi mikro serwisów.</p><span><a name='more'></a></span><h2 style="text-align: left;">Odporne mikro serwisy (resilient microservces)</h2><h3 style="text-align: left;">Kontrakty</h3><div><p>Podejście typu: Consumer-Driven Contracts</p><p><br /></p><p></p><div class="separator" style="clear: both; text-align: center;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhzKIvSC6hqwrJ-tLQJTXz9x3c6gnHEwRRcyd1mDZngaSKLDWr7soS4FPKeibYH9ezcAiIaP9z50zQMHtV7K_da_YAuZfhxVy0OR3KZn6EVz_AdhYr-1LLjb5Hqili8aMyEDkideaH3zwDN/" style="margin-left: 1em; margin-right: 1em;"><img alt="" data-original-height="562" data-original-width="664" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhzKIvSC6hqwrJ-tLQJTXz9x3c6gnHEwRRcyd1mDZngaSKLDWr7soS4FPKeibYH9ezcAiIaP9z50zQMHtV7K_da_YAuZfhxVy0OR3KZn6EVz_AdhYr-1LLjb5Hqili8aMyEDkideaH3zwDN/s16000/image.png" /></a></div><br />Definicje:<p></p><b>Dostawca&nbsp;</b>(Provider) -serwis, który wystawia API/ wysyła wiadomości<p></p><p><b>Konsument</b>(Consumer) -serwis odbierający wiadomości od Producenta/nasłuchuje czy Producent nie wysyła wiadomości</p><p><b>Kontrakt&nbsp;</b>jest umową pomiędzy producentem i konsumentem na temat tego w jaki sposób API . wiadomości wysyłane mają wyglądać (jaka ma być ich struktura)</p><p>Kontrakty możemy definiować na przykład w: WSDL, YML</p><p><br /></p><h2 style="text-align: left;">Rest API w Springu</h2><p>Pojęcia, które należy znać:</p><p>Path variable</p><p>Response Entity</p><p>Query Params</p><p><br /></p><h3><br /></h3><h2 style="text-align: left;">Testy</h2><div><p>&nbsp;Piramida pokazująca jak powinna wyglądać ilość każdego z typów testów.</p><div class="separator" style="clear: both; text-align: center;"><br /></div><div class="separator" style="clear: both; text-align: center;"><br /></div><div class="separator" style="clear: both; text-align: center;"><br /></div><div class="separator" style="clear: both; text-align: center;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4ioqKwjX9p7DzcMUWSb6awPAc_jDoatS4NSB1jcet_pBtPEjK3kjXt6FdKvWDwsafrB1QQctm_5g2bUnN48bWheM84u5QtNtMzC1fIEaP_nmto0-aOFnC3RnnXOC1OdpUij7sJePMXnIm/" style="margin-left: 1em; margin-right: 1em;"><img alt="" data-original-height="330" data-original-width="377" height="240" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4ioqKwjX9p7DzcMUWSb6awPAc_jDoatS4NSB1jcet_pBtPEjK3kjXt6FdKvWDwsafrB1QQctm_5g2bUnN48bWheM84u5QtNtMzC1fIEaP_nmto0-aOFnC3RnnXOC1OdpUij7sJePMXnIm/" width="274" /></a></div><p><br /></p><p><br /></p><p><br /></p><p>Testy kompatybilności wstecznej serwisu</p><p>Testy zmian w struktutrze bazy danych.</p></div><p><br /></p></div><h3 style="text-align: left;">Wdrożenie aplikacji</h3><div>Deployment pipline example with Spinnaker</div><h3 style="text-align: left;"><br /></h3><h3><br />Distributed Tracing<br /><div style="text-align: left;"><h3 style="text-align: left;">Logging</h3>Kibana -Narzędzie do wyświetlania logów<br /><br /></div></h3><h3 style="text-align: left;"><br />Metrics and alerting</h3><div>Zipkin pokazuje w jaki sposób serwisy komunikują się ze sobą.</div><div><br /></div><div><br /></div><p><br /></p><p><br /></p><p><br /></p><p><br /></p><p>src:&nbsp;</p><p></p><ol style="text-align: left;"><li>https://martinfowler.com/articles/consumerDrivenContracts.html</li><li><a href="https://www.youtube.com/watch?v=5YaRDUVac9c">"Building Resilient Microservices" wideo</a>&nbsp;</li><li><a href="https://bettersoftwaredesign.pl/episodes/13">O architekturze mikroserwisowej z Kubą Nabrdalikiem</a></li></ol><p></p><p><br /></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/09/testowanie-mikro-serwisow.html">Czytaj na Blogspocie</a></p></section>
-<section class="card"><p class="meta">22 września 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/09/java-jdk-15-co-nowego.html">Java JDK 15 co nowego?</a></h2><div><p>&nbsp;Nowe wydanie Javy JDK 15 z 15 września 2020 zawiera wiele nowych ciekawych i poprawionych funkcji.&nbsp;</p><br />JEP 339: Edwards-Curve Digital Signature Algorithm (EdDSA)<div>JEP 360: Sealed Classes (Preview)&nbsp;</div><div>JEP 371: Hidden Classes&nbsp;</div><div>JEP 372: Remove the Nashorn JavaScript Engine&nbsp;</div><div>JEP 374: Disable and Deprecate Biased Locking&nbsp;</div><div>JEP 375: Pattern Matching for instanceof (Second Preview)&nbsp;</div><div>JEP 377: ZGC: A Scalable Low-Latency Garbage Collector&nbsp;</div><div>JEP 378: Text Blocks&nbsp;</div><div>JEP 379: Shenandoah: A Low-Pause-Time Garbage Collector J</div><div>EP 381: Remove the Solaris and SPARC Ports&nbsp;</div><div>JEP 383: Foreign-Memory Access API (Second Incubator)</div><div>JEP 384: Records (Second Preview)&nbsp;</div><div>JEP 385: Deprecate RMI Activation for Removal</div></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/09/java-jdk-15-co-nowego.html">Czytaj na Blogspocie</a></p></section>
+<section class="card"><p class="meta">22 września 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/09/java-jdk-15-co-nowego.html">Instalacja Javy — JDK 25 LTS krok po kroku</a></h2><div><p>Oryginalny wpis z września 2020 opisywał nowości JDK 15. Dziś (grudzień 2026) JDK 15 dawno nie dostaje poprawek bezpieczeństwa, więc zamiast instalować je, warto zainstalować aktualną wersję LTS (Long-Term Support). Nowa wersja Javy wychodzi co pół roku, ale tylko co czwarta — co dwa lata — dostaje wieloletnie wsparcie. Najnowszą wersją LTS jest <strong>Java 25</strong> (premiera 16 września 2025; poprzednie LTS to 21, 17, 11 i 8). To ją instalujemy do nowych projektów; starszą wersję LTS wybieramy tylko, gdy wymaga tego projekt lub biblioteka.</p>
+<h3>Którą dystrybucję wybrać</h3>
+<p>OpenJDK to projekt open source, który publikuje kod źródłowy, a nie instalatory. Instalujemy więc gotowy build: najprostszy wybór to <strong>Eclipse Temurin</strong> (Eclipse Adoptium) — darmowy także komercyjnie, z instalatorami na Windows, macOS i Linuksa oraz wsparciem Javy 25 co najmniej do września 2031. Alternatywy to pakiety dystrybucji Linuksa, Amazon Corretto czy Oracle JDK. Do programowania potrzebujesz <strong>JDK</strong> (z kompilatorem <code>javac</code>), a nie samego JRE.</p>
+<h3>Instalacja</h3>
+<p>Windows (winget, wbudowany w Windows 10 i 11):</p>
+<pre><code>winget install EclipseAdoptium.Temurin.25.JDK</code></pre>
+<p>Alternatywnie pobierz instalator MSI ze strony Adoptium i na ekranie Custom Setup włącz opcję ustawiającą zmienną <code>JAVA_HOME</code>.</p>
+<p>macOS (Homebrew):</p>
+<pre><code>brew install --cask temurin@25</code></pre>
+<p>Linux (Ubuntu/Debian — pakiet dystrybucji albo repozytorium Adoptium):</p>
+<pre><code>sudo apt update
+sudo apt install openjdk-25-jdk
+# albo build Temurin z repozytorium Adoptium:
+sudo apt install temurin-25-jdk</code></pre>
+<p>Jeśli pracujesz z kilkoma wersjami Javy naraz (np. 21 w jednym projekcie i 25 w drugim), wygodniejszy od instalatorów jest menedżer wersji <strong>SDKMAN</strong>:</p>
+<pre><code>sdk install java 25.0.4-tem
+sdk use java 25.0.4-tem</code></pre>
+<h3>Weryfikacja i zmienne środowiskowe</h3>
+<p>Po instalacji sprawdź, co widzi system:</p>
+<pre><code>java -version
+javac -version</code></pre>
+<p>Obie komendy powinny pokazać wersję 25. Narzędzia budowania (Maven, Gradle) i część IDE szukają Javy przez zmienną <code>JAVA_HOME</code>, która ma wskazywać katalog JDK (nie <code>bin</code> w środku), a <code>PATH</code> powinien zawierać <code>$JAVA_HOME/bin</code>. Na Linuksie przy kilku zainstalowanych wersjach przełączysz domyślną poleceniem <code>sudo update-alternatives --config java</code>.</p>
+<h3>Co zmieniło się od JDK 15</h3>
+<p>Funkcje, które w JDK 15 były nowością lub wersją preview, są dziś standardem: bloki tekstu (text blocks), rekordy (records), klasy zapieczętowane (sealed classes) i pattern matching dla <code>instanceof</code> — wszystkie ustabilizowane w kolejnych wersjach. Doszły m.in. wirtualne wątki (Java 21), pattern matching dla <code>switch</code> i sekwencjonowane kolekcje. Nashorn, usunięty w JDK 15, nie wrócił — do JavaScript na JVM używa się dziś GraalJS.</p>
+<h3>Na co uważać</h3>
+<ul><li>Nie instaluj wersji non-LTS (np. 26, 27) do projektu, który ma żyć dłużej niż pół roku — poprawki kończą się wraz z następną wersją.</li><li><code>java -version</code> pokazuje inną wersję niż IDE? IDE ma własną konfigurację SDK projektu — ustaw ją na to samo JDK, inaczej błędy kompilacji będą „niewytłumaczalne”.</li><li>Stary projekt na Javie 8 nie zawsze ruszy na 25: silna enkapsulacja modułów potrafi zablokować refleksję bibliotek. Migruj krokami LTS → LTS (8 → 11 → 17 → 21 → 25), a nie jednym skokiem.</li><li>W Dockerze używaj obrazu z przypiętą wersją, np. <code>eclipse-temurin:25-jdk</code>, a nie <code>latest</code> — inaczej build zmieni się bez Twojej wiedzy.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Do nowego projektu instaluj Javę 25 LTS w dystrybucji Eclipse Temurin: jedną komendą przez winget, Homebrew lub apt, potem <code>java -version</code> i ustawione <code>JAVA_HOME</code>. JDK 15 zostaje historią — jego nowości (text blocks, records, sealed classes) są dziś codziennością, ale poprawek bezpieczeństwa już nie dostaje.</p>
+<p>Źródła: <a href="https://adoptium.net/temurin/releases/">https://adoptium.net/temurin/releases/</a>, <a href="https://openjdk.org/projects/jdk/25/">https://openjdk.org/projects/jdk/25/</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/09/java-jdk-15-co-nowego.html">Czytaj na Blogspocie</a></p></section>
 <section class="card"><p class="meta">30 sierpnia 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/08/programowanie-funkcyjne-z-uzyciem.html">Programowanie funkcyjne z użyciem Angulara i GraphQL</a></h2><div>Programowanie funkcyjne na przykładzie aplikacji CRUD pobierającej listę krajów i szczegółowe informacje o krajach.<span><a name='more'></a></span><div><br /><div><br />Pobieranie listy krajów:<br /><a href="https://countries-274616.ew.r.appspot.com/">https://countries-274616.ew.r.appspot.com</a></div><div><br /></div><div>REST:<br />Pobieranie szczegółowych informacji o krajach<br /><a href="https://restcountries.eu/rest/v2">https://restcountries.eu/rest/v2</a>Capital<br />Subregion<br />Timezones<br />Currencies<br />Translations<p></p></div><div><br /></div><div>Aplikacja i kod źródłowy jest dostępna tutaj:&nbsp;<a href="https://stackblitz.com/edit/jssample?file=src%2Fapp%2Fapi.service.ts">https://stackblitz.com/edit/jssample?file=src%2Fapp%2Fapi.service.ts</a></div><div><br /></div><div><br /></div><div>src:</div><div>1.&nbsp;<a href="https://www.telerik.com/blogs/graphql-angular-how-to-make-a-graphql-query">https://www.telerik.com/blogs/graphql-angular-how-to-make-a-graphql-query</a></div><div>2.&nbsp;<a href="https://www.apollographql.com/docs/angular/">https://www.apollographql.com/docs/angular/</a></div></div></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/08/programowanie-funkcyjne-z-uzyciem.html">Czytaj na Blogspocie</a></p></section>
 <section class="card"><p class="meta">19 sierpnia 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/08/git-przydatne-komendy-do-codziennej.html">Git — przydatne komendy do codziennej pracy</a></h2><div><p>Git to system kontroli wersji, w którym na co dzień większość osób używa tylko kilku komend: <code>add</code>, <code>commit</code>, <code>push</code>, <code>pull</code>. Problem zaczyna się, gdy trzeba odłożyć niedokończoną pracę, połączyć commity, cofnąć błąd albo znaleźć, który commit zepsuł aplikację. Poniżej komendy, które naprawdę przydają się w codziennej pracy — pogrupowane według sytuacji, a nie alfabetycznie.</p>
 <h3>Codzienna podstawa</h3>
@@ -361,36 +389,35 @@ git clean -fd                     # usuń nieśledzone pliki i katalogi (ostroż
 <ul><li>Nigdy nie rób rebase ani <code>push --force</code> na gałęziach współdzielonych (main, develop) — przepisujesz historię innym.</li><li><code>git clean -fd</code> i <code>git reset --hard</code> kasują pracę bezpowrotnie; najpierw <code>git status</code> i ewentualnie stash.</li><li>Commituj małe, logiczne zmiany z opisowymi komunikatami — przyszły Ty (i <code>git bisect</code>) będzie wdzięczny.</li></ul>
 <h3>Podsumowanie</h3>
 <p>Codzienny Git to nie tylko add/commit/push. Stash odkłada niedokończoną pracę, rebase i squash porządkują historię, revert/reset/reflog cofają błędy, a bisect znajduje commit, który coś zepsuł. Te kilka komend pokrywa większość sytuacji w pracy zespołowej.</p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/08/git-przydatne-komendy-do-codziennej.html">Czytaj na Blogspocie</a></p></section>
-<section class="card"><p class="meta">30 lipca 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/02/tworzenie-od-zera-nowego-projektu.html">Tworzenie od zera nowego projektu Angular z użyciem CLI</a></h2><div>Jednym ze sposobów utworzenia projektu Angular, który umożliwia utworzenie szkieletu projektów według zalecanego standardu.<br />
-<br />
-Bardzo wygodne jest korzystaniez <a href="https://www.npmjs.com/package/@angular/cli">Angular CLI</a> aby w szybki sposób mieć możliwość utworzenia struktury aplikacji:<br />
-<span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">npm install -g @angular/cli</span><br />
-<span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;"><br /></span>
-Rozszerzona wersja.<br />
-Do utworzenia struktury nowej aplikacji Angular można wykorzystać polecenie z <a href="https://www.npmjs.com/package/@nrwl/schematics">Nx toolkit</a>. Na poczatek zainstalujmy pakiet Schematics:<br />
-<span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">npm install -g @nrwl/schematics</span><br />
-<br />
-a następnie aby utworzyć projekt:<br />
-<span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">npm init nx-workspace</span><br />
-<span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;"><br /></span>
-<span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;"><br /></span>
-<span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">angular console</span><br />
-<br />
-<h3>
-Uruchamianie projektu Angular</h3>
-<div>
-W celu uruchomienia projektu Angular musimy przejść do katalogu projektu:</div>
-<blockquote class="tr_bq">
-<span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">cd nowy_projekt_angular</span></blockquote>
-i uruchomić aplikację za pomocą polecenia<br />
-<blockquote class="tr_bq">
-<span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">ng serve&nbsp;</span></blockquote>
-<br />
-Jeżeli aplikacja poprawnie się uruchomi możemy przejść na adres:<span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">&nbsp;<a href="http://localhost:4200/">http://localhost:4200/</a></span><br />
-i zobaczymy informację, że aplikacja działa.<br />
-<br />
-<br />
-<br /></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/02/tworzenie-od-zera-nowego-projektu.html">Czytaj na Blogspocie</a></p></section>
+<section class="card"><p class="meta">30 lipca 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/02/tworzenie-od-zera-nowego-projektu.html">Tworzenie projektu Angular z użyciem CLI — od zera do ng serve</a></h2><div><p>Jednym ze sposobów utworzenia projektu Angular jest użycie Angular CLI — narzędzia, które tworzy szkielet projektu według zalecanego standardu i potem towarzyszy mu przez całe życie: generuje komponenty, buduje, testuje i aktualizuje framework. Ręczne składanie konfiguracji TypeScripta, bundlera i testów to praca, którą CLI robi za Ciebie w minutę.</p>
+<p>Aktualnie (grudzień 2026) bieżąca wersja to <strong>Angular 22</strong> (CLI 22.3.x). Wymaga Node.js <code>^22.22.3</code>, <code>^24.15.0</code> albo <code>&gt;=26.0.0</code> — starszy Node to najczęstszy powód, dla którego instalacja CLI się wysypuje. Wersję Node sprawdzisz komendą <code>node --version</code>; przy kilku projektach o różnych wymaganiach trzymaj wersje Node w menedżerze nvm i przypinaj je plikiem <code>.nvmrc</code> w repozytorium.</p>
+<h3>Instalacja CLI i utworzenie projektu</h3>
+<p>Bardzo wygodne jest korzystanie z Angular CLI, aby w szybki sposób utworzyć strukturę aplikacji:</p>
+<pre><code>npm install -g @angular/cli
+ng new nowy-projekt-angular
+cd nowy-projekt-angular</code></pre>
+<p><code>ng new</code> zapyta m.in. o routing i format stylów (CSS/SCSS). Dla skryptów i CI są flagi, np. <code>ng new nowy-projekt-angular --routing --style=scss</code>. Nowe projekty w Angularze 22 są domyślnie „zoneless” (bez zone.js), a testy jednostkowe uruchamia Vitest zamiast Karmy.</p>
+<h3>Uruchamianie projektu</h3>
+<p>W celu uruchomienia projektu Angular przechodzimy do katalogu projektu i uruchamiamy serwer deweloperski:</p>
+<pre><code>ng serve</code></pre>
+<p>Jeżeli aplikacja poprawnie się uruchomi, przechodzimy na adres http://localhost:4200/ i zobaczymy informację, że aplikacja działa. Serwer sam przebudowuje aplikację po każdej zmianie w kodzie. Przydatne warianty: <code>ng serve --port 4300</code> (inny port), <code>ng serve --open</code> (otwiera przeglądarkę), <code>ng serve --host 0.0.0.0</code> (dostęp z innego urządzenia w sieci lokalnej, np. telefonu).</p>
+<h3>Codzienne komendy CLI</h3>
+<pre><code>ng generate component lista-krajow   # nowy komponent (skrót: ng g c)
+ng generate service api              # nowy serwis
+ng build                             # build produkcyjny do dist/
+ng test                              # testy jednostkowe
+ng update @angular/core @angular/cli # aktualizacja frameworka
+ng version                           # wersje Angulara, Node i CLI</code></pre>
+<p>Aktualizuj Angulara o jedną wersję główną naraz (<code>ng update</code> sam wprowadza większość zmian w kodzie przez migracje) — skok o kilka wersji to proszenie się o ręczne poprawki.</p>
+<h3>Wariant rozszerzony: Nx</h3>
+<p>Do utworzenia struktury większej aplikacji lub monorepo można wykorzystać Nx toolkit. Dawne pakiety <code>@nrwl/schematics</code> zastąpił dziś pakiet <code>nx</code>:</p>
+<pre><code>npx create-nx-workspace@latest</code></pre>
+<p>Nx opłaca się przy wielu aplikacjach i współdzielonych bibliotekach w jednym repozytorium; do pojedynczej aplikacji samo Angular CLI w zupełności wystarcza.</p>
+<h3>Na co uważać</h3>
+<ul><li>Wersja CLI globalnie zainstalowanej i wersja w projekcie (<code>package.json</code>) mogą się różnić. W katalogu projektu <code>ng</code> uruchamia wersję projektową — i dobrze, bo to ona pasuje do kodu.</li><li>Nie instaluj TypeScripta ręcznie „na zapas”: każda wersja Angulara akceptuje tylko wąski zakres wersji TypeScripta (Angular 22 wymaga 6.0.x), a CLI dobiera go sam.</li><li><code>ng serve</code> to serwer deweloperski, nie produkcyjny. Na produkcję idzie wynik <code>ng build</code> serwowany przez zwykły serwer WWW lub CDN.</li><li>Commituj <code>package-lock.json</code> — bez niego każdy <code>npm install</code> może przynieść inne wersje zależności.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Angular CLI tworzy projekt zgodny ze standardem (<code>ng new</code>), uruchamia go pod http://localhost:4200/ (<code>ng serve</code>), generuje kod (<code>ng generate</code>), buduje (<code>ng build</code>) i aktualizuje framework (<code>ng update</code>). Warunek wstępny to odpowiednio nowy Node.js; Nx dokładamy dopiero, gdy projekt rośnie w monorepo.</p>
+<p>Źródła: <a href="https://angular.dev/tools/cli">https://angular.dev/tools/cli</a>, <a href="https://angular.dev/installation">https://angular.dev/installation</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/02/tworzenie-od-zera-nowego-projektu.html">Czytaj na Blogspocie</a></p></section>
 <section class="card"><p class="meta">30 lipca 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/06/wyjatki-informacje-warte-zapamietania.html">Wyjątki w Javie — informacje warte zapamiętania</a></h2><div><p>W tym poście zebrałem informacje, które warto zapamiętać na temat wyjątków w Javie. Wyjątek sygnalizuje, że w programie wydarzyło się coś nieoczekiwanego, z czym bieżący fragment kodu nie umie sobie poradzić. Mechanizm wyjątków pozwala zaprogramować, jak aplikacja ma na takie zachowanie reagować — i to w miejscu, które ma dość kontekstu, by podjąć decyzję, a niekoniecznie tam, gdzie problem wystąpił.</p>
 <p>Wyjątek zgłaszamy słowem <code>throw</code>, a deklarujemy w sygnaturze metody słowem <code>throws</code>:</p>
 <pre><code>void verify(String country) throws IOException {
@@ -452,83 +479,93 @@ class CachedRepository implements Repository {
 <h3>Podsumowanie</h3>
 <p>Trzy grupy wyjątków to trzy różne sytuacje: <code>Error</code> to problem JVM, checked to przewidywalny problem środowiska, który wywołujący ma obsłużyć, a unchecked to najczęściej błąd programisty, który ma zatrzymać program głośno i wcześnie. Łap szczegółowo, przekazuj przyczynę, zamykaj zasoby przez try-with-resources — a wyjątki będą pomagać, zamiast przeszkadzać.</p>
 <p>Źródła: <a href="https://docs.oracle.com/javase/tutorial/essential/exceptions/">https://docs.oracle.com/javase/tutorial/essential/exceptions/</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/06/wyjatki-informacje-warte-zapamietania.html">Czytaj na Blogspocie</a></p></section>
-<section class="card"><p class="meta">31 maja 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/05/bipredykat-bifunkcja-bikonsument.html">Interfejsy funkcyjne Java</a></h2><div><div>W poście tym przybliżam interfejsy funkcyjne wprowadzone w bibliotece&nbsp; Java 8. Istnieje sześć głównych typów interfejsów funkcyjnych. Wszystkich interfejsów funkcyjnych jest 43.</div><span><a name='more'></a></span><h3 style="text-align: left;"><b>Lista dostępnych intefejsów funkcyjnych:</b></h3><div><table class="post-table" style="background-color: white; border-collapse: collapse; border-radius: 0.25em; box-shadow: rgb(116, 116, 116) 0px 1px 2px 0px; color: #212529; font-family: Ubuntu, sans-serif; font-size: 16.2687px; margin-bottom: 1rem; padding: 5px 10px; width: 730px;"><thead style="box-sizing: border-box;"><tr style="box-sizing: border-box;"><th style="border-bottom: 2px solid rgb(222, 226, 230); border-top: 1px solid rgb(222, 226, 230); box-sizing: border-box; padding: 0.3rem; vertical-align: bottom;"><h3><span style="font-family: courier; font-weight: normal;">Interface</span></h3></th><th style="border-bottom: 2px solid rgb(222, 226, 230); border-top: 1px solid rgb(222, 226, 230); box-sizing: border-box; padding: 0.3rem; vertical-align: bottom;"><h3><span style="font-family: courier; font-weight: normal;">Function Signature</span></h3></th><th style="border-bottom: 2px solid rgb(222, 226, 230); border-top: 1px solid rgb(222, 226, 230); box-sizing: border-box; padding: 0.3rem; vertical-align: bottom;"><h3><span style="font-family: courier; font-weight: normal;">Example</span></h3></th></tr></thead><tbody style="box-sizing: border-box;"><tr style="background-color: rgba(0, 0, 0, 0.05); box-sizing: border-box;"><td style="border-top: 1px solid rgb(222, 226, 230); box-sizing: border-box; padding: 0.3rem; vertical-align: top;"><h3><code class="highlighter-rouge" style="background: none; border-radius: 0.25em; box-shadow: none !important; box-sizing: border-box; margin: 30px 0px; overflow-wrap: break-word; padding: 0px 5px !important;"><span style="color: black; font-family: courier; font-size: small;">UnaryOperator&lt;T&gt;</span></code></h3></td><td style="border-top: 1px solid rgb(222, 226, 230); box-sizing: border-box; padding: 0.3rem; vertical-align: top;"><h3><code class="highlighter-rouge" style="background: none; border-radius: 0.25em; box-shadow: none !important; box-sizing: border-box; margin: 30px 0px; overflow-wrap: break-word; padding: 0px 5px !important;"><span style="color: black; font-family: courier; font-size: small;">T apply(T t)</span></code></h3></td><td style="border-top: 1px solid rgb(222, 226, 230); box-sizing: border-box; padding: 0.3rem; vertical-align: top;"><h3><code class="highlighter-rouge" style="background: none; border-radius: 0.25em; box-shadow: none !important; box-sizing: border-box; margin: 30px 0px; overflow-wrap: break-word; padding: 0px 5px !important;"><span style="color: black; font-family: courier; font-size: small;">String::toLowerCase</span></code></h3></td></tr><tr style="box-sizing: border-box;"><td style="border-top: 1px solid rgb(222, 226, 230); box-sizing: border-box; padding: 0.3rem; vertical-align: top;"><h3><code class="highlighter-rouge" style="background: none; border-radius: 0.25em; box-shadow: none !important; box-sizing: border-box; margin: 30px 0px; overflow-wrap: break-word; padding: 0px 5px !important;"><span style="color: black; font-family: courier; font-size: small;">BinaryOperator&lt;T&gt;</span></code></h3></td><td style="border-top: 1px solid rgb(222, 226, 230); box-sizing: border-box; padding: 0.3rem; vertical-align: top;"><h3><code class="highlighter-rouge" style="background: none; border-radius: 0.25em; box-shadow: none !important; box-sizing: border-box; margin: 30px 0px; overflow-wrap: break-word; padding: 0px 5px !important;"><span style="color: black; font-family: courier; font-size: small;">T apply(T t1, T t2)</span></code></h3></td><td style="border-top: 1px solid rgb(222, 226, 230); box-sizing: border-box; padding: 0.3rem; vertical-align: top;"><h3><code class="highlighter-rouge" style="background: none; border-radius: 0.25em; box-shadow: none !important; box-sizing: border-box; margin: 30px 0px; overflow-wrap: break-word; padding: 0px 5px !important;"><span style="color: black; font-family: courier; font-size: small;">BigInteger::add</span></code></h3></td></tr><tr style="background-color: rgba(0, 0, 0, 0.05); box-sizing: border-box;"><td style="border-top: 1px solid rgb(222, 226, 230); box-sizing: border-box; padding: 0.3rem; vertical-align: top;"><h3><code class="highlighter-rouge" style="background: none; border-radius: 0.25em; box-shadow: none !important; box-sizing: border-box; margin: 30px 0px; overflow-wrap: break-word; padding: 0px 5px !important;"><span style="color: black; font-family: courier; font-size: small;">Predicate&lt;T&gt;</span></code></h3></td><td style="border-top: 1px solid rgb(222, 226, 230); box-sizing: border-box; padding: 0.3rem; vertical-align: top;"><h3><code class="highlighter-rouge" style="background: none; border-radius: 0.25em; box-shadow: none !important; box-sizing: border-box; margin: 30px 0px; overflow-wrap: break-word; padding: 0px 5px !important;"><span style="color: black; font-family: courier; font-size: small;">boolean test(T t)</span></code></h3></td><td style="border-top: 1px solid rgb(222, 226, 230); box-sizing: border-box; padding: 0.3rem; vertical-align: top;"><h3><code class="highlighter-rouge" style="background: none; border-radius: 0.25em; box-shadow: none !important; box-sizing: border-box; margin: 30px 0px; overflow-wrap: break-word; padding: 0px 5px !important;"><span style="color: black; font-family: courier; font-size: small;">Collection::isEmpty</span></code></h3></td></tr><tr style="box-sizing: border-box;"><td style="border-top: 1px solid rgb(222, 226, 230); box-sizing: border-box; padding: 0.3rem; vertical-align: top;"><h3><code class="highlighter-rouge" style="background: none; border-radius: 0.25em; box-shadow: none !important; box-sizing: border-box; margin: 30px 0px; overflow-wrap: break-word; padding: 0px 5px !important;"><span style="color: black; font-family: courier; font-size: small;">Function&lt;T,R&gt;</span></code></h3></td><td style="border-top: 1px solid rgb(222, 226, 230); box-sizing: border-box; padding: 0.3rem; vertical-align: top;"><h3><code class="highlighter-rouge" style="background: none; border-radius: 0.25em; box-shadow: none !important; box-sizing: border-box; margin: 30px 0px; overflow-wrap: break-word; padding: 0px 5px !important;"><span style="color: black; font-family: courier; font-size: small;">R apply(T t)</span></code></h3></td><td style="border-top: 1px solid rgb(222, 226, 230); box-sizing: border-box; padding: 0.3rem; vertical-align: top;"><h3><code class="highlighter-rouge" style="background: none; border-radius: 0.25em; box-shadow: none !important; box-sizing: border-box; margin: 30px 0px; overflow-wrap: break-word; padding: 0px 5px !important;"><span style="color: black; font-family: courier; font-size: small;">Arrays::asList</span></code></h3></td></tr><tr style="background-color: rgba(0, 0, 0, 0.05); box-sizing: border-box;"><td style="border-top: 1px solid rgb(222, 226, 230); box-sizing: border-box; padding: 0.3rem; vertical-align: top;"><h3><code class="highlighter-rouge" style="background: none; border-radius: 0.25em; box-shadow: none !important; box-sizing: border-box; margin: 30px 0px; overflow-wrap: break-word; padding: 0px 5px !important;"><span style="color: black; font-family: courier; font-size: small;">Supplier&lt;T&gt;</span></code></h3></td><td style="border-top: 1px solid rgb(222, 226, 230); box-sizing: border-box; padding: 0.3rem; vertical-align: top;"><h3><code class="highlighter-rouge" style="background: none; border-radius: 0.25em; box-shadow: none !important; box-sizing: border-box; margin: 30px 0px; overflow-wrap: break-word; padding: 0px 5px !important;"><span style="color: black; font-family: courier; font-size: small;">T get()</span></code></h3></td><td style="border-top: 1px solid rgb(222, 226, 230); box-sizing: border-box; padding: 0.3rem; vertical-align: top;"><h3><code class="highlighter-rouge" style="background: none; border-radius: 0.25em; box-shadow: none !important; box-sizing: border-box; margin: 30px 0px; overflow-wrap: break-word; padding: 0px 5px !important;"><span style="color: black; font-family: courier; font-size: small;">Instant::now</span></code></h3></td></tr><tr style="box-sizing: border-box;"><td style="border-top: 1px solid rgb(222, 226, 230); box-sizing: border-box; padding: 0.3rem; vertical-align: top;"><h3><code class="highlighter-rouge" style="background: none; border-radius: 0.25em; box-shadow: none !important; box-sizing: border-box; margin: 30px 0px; overflow-wrap: break-word; padding: 0px 5px !important;"><span style="color: black; font-family: courier; font-size: small;">Consumer&lt;T&gt;</span></code></h3></td><td style="border-top: 1px solid rgb(222, 226, 230); box-sizing: border-box; padding: 0.3rem; vertical-align: top;"><h3><code class="highlighter-rouge" style="background: none; border-radius: 0.25em; box-shadow: none !important; box-sizing: border-box; margin: 30px 0px; overflow-wrap: break-word; padding: 0px 5px !important;"><span style="color: black; font-family: courier; font-size: small;">void accept(T t)</span></code></h3></td><td style="border-top: 1px solid rgb(222, 226, 230); box-sizing: border-box; padding: 0.3rem; vertical-align: top;"><h3><code class="highlighter-rouge" style="background: none; border-radius: 0.25em; box-shadow: none !important; box-sizing: border-box; margin: 30px 0px; overflow-wrap: break-word; padding: 0px 5px !important;"><span style="color: black; font-family: courier; font-size: small;">System.out::println</span></code></h3></td></tr></tbody></table></div><h3 style="text-align: left;"><b><br /></b></h3><h3 style="text-align: left;"><b>1. Operator</b></h3><div><b>Jest to interfejs reprezentujący funkcję gdzie typ wyniku i argumentu jest taki sam.</b></div><div><b><br /></b></div><div><b><br /></b></div><h3 style="text-align: left;">2. Predykat (Predicate)</h3><div><b>Jest to interfejs reprezentujący funkcję, która przyjmuje argument i zwraca boolean.</b></div><div><br /></div><div>Jest to funkcja, która przyjmuje jakiś argument i odpowiada: „tak" lub „nie", w zależności od podanego jej elementu. Przykład predykatu jedno argumentowego gdzie sprawdzamy czy zmienna jest parzysta lub nie:<br /><font face="courier">
-Predicate&lt;Integer&gt; p = i-&gt; i%2==0;</font></div><div>W przypadku gdy predykat zwróci „tak", to metoda umieści ten element w kolekcji wynikowej. W przeciwnym razie, ten element się tam nie znajdzie.<br /><br />
-BiPredicate daje nam możliwość sprawdzenia warunków dla 2 argumentów. Poniżej przykład użycia:</div><div><br /></div><div><font face="courier">import java.util.function.*</font></div><div><font face="courier">class Test {</font></div><div><font face="courier">public static void main(String [] args){</font></div><div><font face="courier"><span>&nbsp;&nbsp; &nbsp;</span><span>&nbsp;&nbsp; &nbsp;</span>BiPredicate&lt;Integer, Integer&gt; p = (a,b)&nbsp; -&gt;&nbsp; (a+b) % 2&nbsp; == 0;</font></div><div><font face="courier"><span>&nbsp;&nbsp; &nbsp;</span><span>&nbsp;&nbsp; &nbsp;</span>log.debug(p.test(10,20); // true</font></div><div><font face="courier"><span>&nbsp;&nbsp; &nbsp;</span><span>&nbsp;&nbsp; &nbsp;</span>log.debug(p.test(15); // false</font></div><div><font face="courier"><span>&nbsp;&nbsp; &nbsp;</span>}</font></div><div><font face="courier">}</font></div><div><br />
-<br /><h3 style="text-align: left;">3. Funkcja (Function)</h3><div><b>Jest to interfejs reprezentujący funkcję gdzie typ wyniku i argumentu jest różny</b><b>.</b></div><div><b><br /></b></div>
-Przykład użycia funkcji gdzie na wejściu podajemy jeden argument typu Integer. W wyniku wykonania funkcji zwracamy mnożenie arguemntu prez samego siebie. Czyli jest to<br /><font face="courier">
-function &lt;Integer, Integer&gt; f = i -&gt; i*i</font><br />
-<br />
-BiFunkcja w odróżnieniu od funkcji przedstawionej powyżej może na wejściu przyjąć 2 wartości i je przetworzyć.&nbsp;&nbsp;Poniżej przykład użycia:</div><div><br /></div><div><div><font face="courier">import java.util.function.*</font></div><div><font face="courier">class Test {</font></div><div><font face="courier">public static void main(String [] args){</font></div><div><font face="courier"><span>&nbsp;&nbsp; &nbsp;</span><span>&nbsp; &nbsp; BiFunction&lt;Integer, Integer, Integer&gt; f = (a,b) -&gt; a*b</span><br /></font></div><div><font face="courier"><br /></font></div><div><font face="courier">&nbsp; &nbsp; &nbsp; &nbsp;</font><span style="font-family: courier;">&nbsp;</span><span style="font-family: courier;">log.debug(p.apply(10,20); // 200</span></div><div><font face="courier">&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;log.debug(p.</font><span style="font-family: courier;">apply</span><font face="courier">(1, 10); // 10</font></div><div><font face="courier">&nbsp;&nbsp; &nbsp;}</font></div><div><font face="courier">}</font></div><div><font face="courier"><br /></font></div><div><font face="courier"><br /></font></div>
-<br /><h3 style="text-align: left;">4. Konsument (Consumer)</h3><div><b>Jest to interfejs reprezentujący funkcję, która przyjmuje argument i nie zwraca nic.</b></div><div><b><br /></b></div>
-Przykład użycia konsumenta gdzie na wejściu przyjmujemy argument typu String. Następnie przekazujmy go do funkcji sopen.<br /><font face="courier">
-Consumer&lt;String&gt; c = a -&gt; sopen(a)<br /></font>
-<br />
-BiKonsument może przetworzyć na wejściu 2 argumenty.</div><div><br /></div><div>Przykład użycia BiFunction oraz BiConsumer:</div><div><br /></div><div><font face="courier">import java.util.function.*;</font></div><div><font face="courier">import java.util.*</font></div><div><font face="courier"><br /></font></div><div><font face="courier">class Employee {</font></div><div><span><font face="courier">&nbsp; &nbsp; String name;</font></span></div><div><span><font face="courier"><span>&nbsp; &nbsp; double salary;</span><br /></font></span></div><div><span><span><font face="courier"><br /></font></span></span></div><div><span><span><font face="courier">Employee(String name, double salary){</font></span></span></div><div><span><span><font face="courier"><span>&nbsp; &nbsp; this.name = name;</span><br /></font></span></span></div><div><span><span><span><font face="courier"><span>&nbsp; &nbsp; this.salary = salary;</span><br /></font></span></span></span></div><div><br /></div><div><font face="courier">}</font></div><div><font face="courier"><br /></font></div><div><font face="courier"><br /></font></div><div><font face="courier">class Test {</font></div><div><font face="courier"><span>&nbsp; &nbsp; public static void main(String[] args){</span><br /></font></div><div><font face="courier"><span><span>&nbsp;&nbsp; &nbsp;</span><span>&nbsp; &nbsp; ArrayList&lt;Employee&gt; list = new ArrayList&lt;</span></span></font><span style="font-family: courier;">Employee</span><span style="font-family: courier;">&gt;();</span></div><div><span style="font-family: courier;"><span>&nbsp;&nbsp; &nbsp;</span><span>&nbsp; &nbsp; BiFunction&lt;String, double, Employee&gt; f = (name,salary) -&gt; new Employee(name, salary);</span><br /></span></div><div><span style="font-family: courier;"><span><br /></span></span></div><div><span style="font-family: courier;"><span><span>&nbsp; &nbsp;&nbsp;</span></span></span><span style="font-family: courier;">list</span><span style="font-family: courier;">.add(f.accept("Adam", 1000000000));</span></div><div><span style="font-family: courier;"><span>&nbsp; &nbsp;&nbsp;</span></span><span style="font-family: courier;">list</span><span style="font-family: courier;">.add(f.accept("Ada", 1000));</span></div><div><span style="font-family: courier;"><span>&nbsp; &nbsp;&nbsp;</span></span><span style="font-family: courier;">list</span><span style="font-family: courier;">.add(f.accept("Anna", 1000));</span></div><div><span style="font-family: courier;"><br /></span></div><div><span style="font-family: courier;">BiConsumer&lt;Employee, Double&gt; c = (e,d) -&gt; e.salary = e.salary + d;</span></div><div><span style="font-family: courier;"><br /></span></div><div><span style="font-family: courier;">for (Employee e: list){</span></div><div><span style="font-family: courier;"><span>&nbsp; &nbsp; c.accept(e, 600);</span><br /></span></div><div><span style="font-family: courier;"><br /></span></div><div><span style="font-family: courier;">}</span></div><div><span style="font-family: courier;"><br /></span></div><div><span style="font-family: courier;"><span>&nbsp;&nbsp; &nbsp;</span>for (Employee e :l){</span></div><div><span style="font-family: courier;"><span>&nbsp;&nbsp; &nbsp;<span>&nbsp;&nbsp; &nbsp;</span></span>log.debug(e.salary);</span></div><div><span style="font-family: courier;"><span>&nbsp;&nbsp; &nbsp;<span>&nbsp;&nbsp; &nbsp;</span></span>log.debug(e.name);</span></div><div><br /></div><div><span style="font-family: courier;"><span>&nbsp;&nbsp; &nbsp;</span>}</span></div><div><br /></div><div><font face="courier"><span><span>&nbsp;&nbsp; &nbsp;</span>}</span></font></div><div><font face="courier"><br /></font></div><div><font face="courier">}</font></div><div>
-<br /><h3 style="text-align: left;">5. Dostawca (Supplier)</h3><div><b>Jest to interfejs reprezentujący funkcję, która nie przyjmuje argumentu i&nbsp; zwraca wartość.</b></div><div><b><br /></b></div>
-Zwraca (dostarcza) wartość typu Date.<br />
-<br /><font face="courier">
-Supplier&lt;Date&gt; s = () -&gt; new Date();</font></div><div><font face="courier"><br /></font></div><div><font face="courier"><br /></font></div><h3 style="text-align: left;">Porównanie jedno i dwu argumentowego predykatu i funkcji:</h3><div>Jedno argumentowy interfejs funkcjonalny.&nbsp;</div><div><br /></div><div><font face="courier">interface Predicate&lt;T&gt; {</font></div><div><font face="courier"><span>&nbsp; &nbsp; public boolean test(T t);</span><br /></font></div><div><font face="courier"><span><span>&nbsp; &nbsp; default&nbsp;</span></span>Predicate&nbsp;<span><span>and(Predicate p);</span><br /></span></font></div><div><font face="courier"><span><span><span>&nbsp; &nbsp;&nbsp;</span></span></span>default&nbsp;Predicate&nbsp;or(Predicate p);</font></div><div><font face="courier"><span>&nbsp;&nbsp; &nbsp;</span>default&nbsp;Predicate&nbsp;negate();</font></div><div><font face="courier"><span>&nbsp; &nbsp; static Predicate isEqual(Object o);</span><br /></font></div><div><span><font face="courier">}</font></span></div><div><span><font face="courier"><br /></font></span></div><div>Zawiera jedna metodę abstrakcyjna (test) oraz 4 domyśle metody i jedna metodę statyczna.</div><div><span><br /></span></div><div><span><br /></span></div><div><span>Dwu argumentowy interfejs funkcjonalny:</span></div><div><span><br /></span></div><div><div><font face="courier">interface BiPredicate&lt;T, U&gt; {</font></div><div><font face="courier">&nbsp; &nbsp; public boolean test(T t, U u);<br /></font></div><div><font face="courier">&nbsp; &nbsp; default BiPredicate and(BiPredicate p);<br /></font></div><div><font face="courier">&nbsp; &nbsp;&nbsp;default BiPredicate or(BiPredicate p);</font></div><div><font face="courier">&nbsp;&nbsp; &nbsp;default BiPredicate negate();</font></div><div><font face="courier">}</font></div></div><div><font face="courier"><br /></font></div><div><font face="inherit">Nie posiada metody statycznej. Przyjmuje 2 argumenty w metodzie abstrakcyjnej.</font></div><div><font face="courier"><br /></font></div><div><font face="courier"><br /></font></div><div><font face="inherit">Interfejs Funkcji:</font></div><div><font face="courier"><br /></font></div><div><font face="courier">interface Function&lt;T,R&gt; {</font></div><div><font face="courier"><span>&nbsp;&nbsp; &nbsp;</span>public R apply(T t);</font></div><div><font face="courier"><span>&nbsp;&nbsp; &nbsp;</span>default Function andThen(Function f);</font></div><div><font face="courier"><span>&nbsp; &nbsp; default Function compose(Function f);</span><br /></font></div><div><span>&nbsp;&nbsp; &nbsp;</span><span>&nbsp;&nbsp; &nbsp;</span><font face="courier"><span>&nbsp; static Function identity();</span><br /></font></div><div><font face="courier">}</font></div><div><font face="courier"><br /></font></div><div><font face="inherit">Posiada jedne argument na wejściu (T) oraz zwraca jeden argument (R). Jedna metode abstrakcyjna oraz 2 domyślne i jedna statyczna.</font></div><div><font face="courier"><br /></font></div><div><font face="courier"><br /></font></div><div><font face="inherit">Interfejs BiFunkcji:</font></div><div><font face="courier"><br /></font></div><div><font face="courier">interface BiFunction&lt;T, U, R&gt; {</font></div><div><span style="font-family: courier;"><span>&nbsp;&nbsp; &nbsp;</span>public R apply(T t, U u);</span></div><div><span style="font-family: courier;"><span>&nbsp; &nbsp;&nbsp;</span></span><span style="font-family: courier;">default BiFunction andThen(Function f);</span></div><div><font face="courier"><br /></font></div><div><font face="courier">}</font></div><div><font face="courier"><br /></font></div><div><font face="inherit">Posiada 2 argumenty na wejściu (T,U) oraz zwraca jeden argument (R). Warto zauważyć że domyślna metoda andThen przyjmuje na wejściu Funkcję f a nie BiFunckję.</font></div><div><font face="inherit"><br /></font></div><div><font face="inherit">Jednoargumentowy interfejs Konsument:</font></div><div><font face="inherit"><br /></font></div><div><font face="inherit">interface Consumer&lt;T&gt; {</font></div><div><font face="inherit"><span>&nbsp; &nbsp; public void accept(T t);</span><br /></font></div><div><font face="inherit"><span><span>&nbsp; &nbsp; default Consumer andThen(Consumer c);</span></span></font></div><div><font face="inherit">}</font></div><div><font face="inherit"><br /></font></div><div><font face="inherit">Przyjmuje jeden argument i nic nie zwraca.&nbsp;</font></div><div><br /></div><div><font face="inherit"><br /></font></div><div><div><font face="inherit">Dwuargumentowy interfejs Konsument:</font></div><div><font face="inherit"><br /></font></div><div><font face="inherit">interface Consumer&lt;T&gt; {</font></div><div><font face="inherit">&nbsp; &nbsp; public void accept(T t);<br /></font></div><div><font face="inherit">&nbsp; &nbsp; default BiConsumer andThen(Consumer c);</font></div><div><font face="inherit">}</font></div></div><div><font face="inherit"><br /></font></div><div><font face="inherit">Przyjmuje dwa </font>argumenty<font face="inherit">&nbsp;ale nic nie zwraca. Metoda andThen używamy do łaczenia większej ilości Konsumentów.</font></div><div><font face="inherit"><br /></font></div><div><font face="inherit">src:&nbsp;https://devcave.pl/effective-java/interfejsy-funkcyjne-w-javie</font></div><div><font face="inherit"><br /></font></div><div><font face="inherit"><br /></font></div><div><font face="courier"><br /></font></div><div><span><span><span><font face="courier">&nbsp;&nbsp; &nbsp;</font></span><br /></span></span></div><div><br /></div></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/05/bipredykat-bifunkcja-bikonsument.html">Czytaj na Blogspocie</a></p></section>
-<section class="card"><p class="meta">5 maja 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/05/reactive-streams-i-projekt-reactor.html">Reactive streams i projekt Reactor ogólne informacje</a></h2><div>W tym spisie zebrałem krótkie informacje na temat Reactive streams i project Reactor. Są również bardzo ciekawe linki, które w szybki sposób pomogą Ci wskoczyć na poziom umożliwiający programowanie z użyciem wspomnianych bibliotek.<br />
-<br />
-<a name='more'></a><br /><br />
-<br />
-Elementy występujące w Reactive streams możemy podzielić na:<br />
-<br />
-<ol>
-<li>Publisher</li>
-<li>Subscriber</li>
-<li>Subscription</li>
-<li>Processor</li>
-</ol>
-<br />
-<br />
-Kiedy Subscriber zaczyna subskrybować Publisher zostaje utworzona Subskrybcja. Subskrybcja jest następnie przesyłana do metody <b>onSubscribe</b>.<br />
-<br />
-Subscriber wysyła rządanie o elementy za pomocą <b>onSubscribe </b>i Publisher wysyła je. W przypadku gdy Publisher nie ma już więcej elementów do wysłania wywołana zostaje metoda <b>onComplete</b>.<br />
-<br />
-W momencie gdy wystąpi błąd, subsrkypcja zostaje przerwana i zostaje wywołana metoda <b>onError.</b><br />
-src:&nbsp;<a href="https://github.com/reactive-streams/reactive-streams-jvm">https://github.com/reactive-streams/reactive-streams-jvm</a><br />
-<h3>
-<b><br /></b>Projekt reactor</h3>
-<div>
-Aby nie tracić czasu podaje poniżej przydatne dla mnie informacje, które od razu pokazują jak stosować najbardziej używane elementy projektu Reactor:</div>
-<br />
-<ol>
-<li>Flux</li>
-<li>Mono</li>
-</ol>
-<br />
-Są to implementacje, interfejsu Publisher. Powyższe elementy muszą zostać zasubskrybowane. Można na nich operować za pomocą metod np:<br />
-<br />
-<ul>
-<li>map</li>
-<li>flatMap</li>
-</ul>
-<div>
-W źródłach poniżej znajdują się bardzo przydatne informacje na temat praktycznego użycia Reactor. W <a href="https://projectreactor.io/docs/core/release/reference/#which-operator">linku 1</a> kiedy używać jakiego operatora np. kiedy używać Mono.just a w którym przypadku jest lepszy Optional. Są też podane informacje jak transformować uzyskane dane.</div>
-<div>
-<br /></div>
-<div>
-W linku 2 są natomiast podane najlepsze praktyki. Są tam odpowiedzi na pytania np: Jak odebrać i obsłużyć żądanie synchroniczne.</div>
-<div>
-<br /></div>
-<div>
-Praktyczne ćwiczenia znajdują się natomiast w<a href="https://github.com/reactor/lite-rx-api-hands-on"> Linku 3</a>&nbsp;. Jest to projekt na GitHubie utworzony przez twórców projektu Reactor. Musimy w nim ukończyć rozpoczęty kod. Jest to wspaniałe ćwiczenie :)</div>
-<br />
-<br />
-src:<br />
-<br />
-<ol>
-<li><a href="https://projectreactor.io/docs/core/release/reference/#which-operator">https://projectreactor.io/docs/core/release/reference/#which-operator</a></li>
-<li><a href="https://projectreactor.io/docs/core/release/reference/#faq">https://projectreactor.io/docs/core/release/reference/#faq</a></li>
-<li><a href="https://github.com/reactor/lite-rx-api-hands-on">https://github.com/reactor/lite-rx-api-hands-on</a></li>
-</ol>
-<br />
-<br />
-<b><br /></b>
-<b><br /></b>
-</div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/05/reactive-streams-i-projekt-reactor.html">Czytaj na Blogspocie</a></p></section>
+<section class="card"><p class="meta">31 maja 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/05/bipredykat-bifunkcja-bikonsument.html">Interfejsy funkcyjne w Javie — Predicate, Function, Consumer, Supplier i wersje Bi</a></h2><div><p>W poście tym przybliżam interfejsy funkcyjne z pakietu <code>java.util.function</code>, wprowadzone w Javie 8. Interfejs funkcyjny to interfejs z dokładnie jedną metodą abstrakcyjną — dzięki temu można go implementować wyrażeniem lambda albo referencją do metody, a kod przyjmujący zachowanie jako parametr przestaje wymagać osobnych klas. Istnieje sześć głównych typów; wszystkich interfejsów w pakiecie jest 43, głównie warianty dla typów prymitywnych (<code>IntPredicate</code>, <code>LongFunction</code> itd.), które oszczędzają boxingu.</p>
+<table><thead><tr><th>Interfejs</th><th>Sygnatura</th><th>Przykład</th></tr></thead><tbody><tr><td><code>UnaryOperator&lt;T&gt;</code></td><td><code>T apply(T t)</code></td><td><code>String::toLowerCase</code></td></tr><tr><td><code>BinaryOperator&lt;T&gt;</code></td><td><code>T apply(T t1, T t2)</code></td><td><code>BigInteger::add</code></td></tr><tr><td><code>Predicate&lt;T&gt;</code></td><td><code>boolean test(T t)</code></td><td><code>Collection::isEmpty</code></td></tr><tr><td><code>Function&lt;T,R&gt;</code></td><td><code>R apply(T t)</code></td><td><code>Arrays::asList</code></td></tr><tr><td><code>Supplier&lt;T&gt;</code></td><td><code>T get()</code></td><td><code>Instant::now</code></td></tr><tr><td><code>Consumer&lt;T&gt;</code></td><td><code>void accept(T t)</code></td><td><code>System.out::println</code></td></tr></tbody></table>
+<h3>1. Operator</h3>
+<p>Reprezentuje funkcję, w której typ wyniku i argumentu jest taki sam. <code>UnaryOperator</code> bierze jeden argument, <code>BinaryOperator</code> dwa:</p>
+<pre><code>UnaryOperator&lt;String&gt; lower = String::toLowerCase;
+BinaryOperator&lt;Integer&gt; sum = Integer::sum;</code></pre>
+<h3>2. Predykat (Predicate)</h3>
+<p>Reprezentuje funkcję, która przyjmuje argument i zwraca <code>boolean</code> — odpowiada „tak” lub „nie” dla podanego elementu. Przykład: sprawdzamy, czy liczba jest parzysta:</p>
+<pre><code>Predicate&lt;Integer&gt; isEven = i -&gt; i % 2 == 0;</code></pre>
+<p>W strumieniu <code>filter(isEven)</code> element trafia do kolekcji wynikowej tylko, gdy predykat zwróci „tak”. Predykaty łączymy metodami domyślnymi <code>and</code>, <code>or</code> i <code>negate</code>:</p>
+<pre><code>Predicate&lt;Integer&gt; positiveEven = isEven.and(i -&gt; i &gt; 0);</code></pre>
+<p><code>BiPredicate</code> sprawdza warunek dla dwóch argumentów:</p>
+<pre><code>BiPredicate&lt;Integer, Integer&gt; sumIsEven = (a, b) -&gt; (a + b) % 2 == 0;
+sumIsEven.test(10, 20); // true
+sumIsEven.test(15, 20); // false</code></pre>
+<h3>3. Funkcja (Function)</h3>
+<p>Reprezentuje funkcję, w której typ wyniku i argumentu może być różny. Przykład: na wejściu <code>Integer</code>, na wyjściu jego kwadrat:</p>
+<pre><code>Function&lt;Integer, Integer&gt; square = i -&gt; i * i;</code></pre>
+<p>Funkcje składamy metodami <code>andThen</code> (najpierw ta, potem następna) i <code>compose</code> (odwrotnie). <code>BiFunction</code> przyjmuje dwa argumenty:</p>
+<pre><code>BiFunction&lt;Integer, Integer, Integer&gt; multiply = (a, b) -&gt; a * b;
+multiply.apply(10, 20); // 200</code></pre>
+<p>Warto zauważyć, że domyślna metoda <code>andThen</code> w <code>BiFunction</code> przyjmuje na wejściu <code>Function</code>, a nie <code>BiFunction</code> — wynik dwóch argumentów przetwarzamy dalej już jako jedną wartość.</p>
+<h3>4. Konsument (Consumer)</h3>
+<p>Reprezentuje funkcję, która przyjmuje argument i nic nie zwraca — wykonuje efekt uboczny, np. zapis albo wypisanie:</p>
+<pre><code>Consumer&lt;String&gt; print = System.out::println;</code></pre>
+<p><code>BiConsumer</code> przetwarza dwa argumenty. Przykład łączący <code>BiFunction</code> i <code>BiConsumer</code> (poprawiony względem oryginału — funkcja wywoływana jest przez <code>apply</code>, a typy prymitywne nie mogą być parametrami generycznymi):</p>
+<pre><code>record Employee(String name, double salary) {}
+
+BiFunction&lt;String, Double, Employee&gt; create = Employee::new;
+List&lt;Employee&gt; list = new ArrayList&lt;&gt;();
+list.add(create.apply("Anna", 1000.0));
+list.add(create.apply("Ada", 2000.0));
+
+BiConsumer&lt;Employee, Double&gt; raise =
+        (e, d) -&gt; System.out.println(e.name() + ": " + (e.salary() + d));
+list.forEach(e -&gt; raise.accept(e, 600.0));</code></pre>
+<p>Konsumentów łączymy metodą <code>andThen</code>: <code>c1.andThen(c2)</code> wykona najpierw <code>c1</code>, potem <code>c2</code> na tym samym argumencie.</p>
+<h3>5. Dostawca (Supplier)</h3>
+<p>Reprezentuje funkcję, która nie przyjmuje argumentu i zwraca wartość — „dostarcza” ją dopiero, gdy jest potrzebna:</p>
+<pre><code>Supplier&lt;Date&gt; now = Date::new;
+Supplier&lt;List&lt;String&gt;&gt; emptyList = ArrayList::new;</code></pre>
+<p>To różnica względem przekazania gotowej wartości: <code>Supplier</code> odkłada utworzenie obiektu do momentu wywołania <code>get()</code>, co przydaje się przy wartościach domyślnych (<code>Optional.orElseGet</code>) i fabrykach.</p>
+<h3>Porównanie interfejsów jedno- i dwuargumentowych</h3>
+<p><code>Predicate&lt;T&gt;</code> ma jedną metodę abstrakcyjną <code>test</code> oraz metody domyślne <code>and</code>, <code>or</code>, <code>negate</code> i statyczną <code>isEqual</code>. <code>BiPredicate&lt;T,U&gt;</code> ma te same metody domyślne, ale bez statycznej, a jego <code>test</code> przyjmuje dwa argumenty. Podobnie <code>Function&lt;T,R&gt;</code> ma <code>andThen</code>, <code>compose</code> i statyczną <code>identity</code>, a <code>BiFunction&lt;T,U,R&gt;</code> tylko <code>andThen</code>. <code>Consumer&lt;T&gt;</code> i <code>BiConsumer&lt;T,U&gt;</code> mają po jednej metodzie <code>accept</code> i domyślnym <code>andThen</code>.</p>
+<p>Własny interfejs funkcyjny oznaczamy adnotacją <code>@FunctionalInterface</code> — kompilator pilnuje wtedy, by metoda abstrakcyjna była dokładnie jedna:</p>
+<pre><code>@FunctionalInterface
+interface PriceCalculator {
+    BigDecimal calculate(BigDecimal base, BigDecimal taxRate);
+}</code></pre>
+<h3>Na co uważać</h3>
+<ul><li>Zanim zdefiniujesz własny interfejs, sprawdź <code>java.util.function</code> — w 90% przypadków potrzebny kształt już istnieje, a standardowy typ lepiej współpracuje z API strumieni.</li><li>Lambda może rzucać tylko wyjątki unchecked. Gdy operacja rzuca checked exception (np. <code>IOException</code>), opakuj ją w <code>UncheckedIOException</code> albo zdefiniuj własny interfejs z <code>throws</code>.</li><li>Dla typów prymitywnych używaj wariantów <code>IntPredicate</code>, <code>ToIntFunction</code> itd. — <code>Predicate&lt;Integer&gt;</code> w gorącej pętli oznacza boxing każdej wartości.</li><li>Nie przeciążaj metod wariantami <code>Function</code> i <code>Consumer</code> o tej samej liście parametrów — wywołanie lambdą stanie się niejednoznaczne dla kompilatora.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Sześć głównych interfejsów — <code>Predicate</code>, <code>Function</code>, <code>Consumer</code>, <code>Supplier</code> i operatory — plus ich wersje dwuargumentowe <code>Bi*</code> pokrywają większość sytuacji, w których zachowanie przekazujemy jako parametr. Jedna metoda abstrakcyjna, metody domyślne do łączenia (<code>and</code>, <code>andThen</code>, <code>negate</code>) i współpraca z lambdami oraz referencjami do metod to cała idea; reszta pakietu to warianty prymitywne.</p>
+<p>Źródła: <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/package-summary.html">https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/package-summary.html</a>, <a href="https://devcave.pl/effective-java/interfejsy-funkcyjne-w-javie">https://devcave.pl/effective-java/interfejsy-funkcyjne-w-javie</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/05/bipredykat-bifunkcja-bikonsument.html">Czytaj na Blogspocie</a></p></section>
+<section class="card"><p class="meta">5 maja 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/05/reactive-streams-i-projekt-reactor.html">Reactive Streams i Project Reactor — Mono, Flux i backpressure</a></h2><div><p>W tym wpisie zebrałem krótkie informacje na temat Reactive Streams i Project Reactor. Problem, który rozwiązują: gdy producent danych jest szybszy niż konsument (szybka baza, wolny klient HTTP), klasyczne podejście albo blokuje wątek, albo zalewa pamięć kolejką. Reactive Streams to specyfikacja asynchronicznego strumienia z <strong>backpressure</strong> — konsument sam mówi, ile elementów jest gotów przyjąć, a producent nie wysyła więcej.</p>
+<h3>Cztery interfejsy specyfikacji</h3>
+<p>Elementy występujące w Reactive Streams dzielimy na:</p>
+<ul><li><strong>Publisher</strong> — źródło elementów; metoda <code>subscribe(Subscriber)</code>.</li><li><strong>Subscriber</strong> — odbiorca; metody <code>onSubscribe</code>, <code>onNext</code>, <code>onError</code>, <code>onComplete</code>.</li><li><strong>Subscription</strong> — połączenie między nimi; metody <code>request(n)</code> (poproś o n elementów) i <code>cancel()</code>.</li><li><strong>Processor</strong> — jednocześnie Subscriber i Publisher, czyli etap pośredni przetwarzania.</li></ul>
+<p>Przebieg jest zawsze taki sam: gdy Subscriber subskrybuje Publishera, powstaje Subscription i trafia do metody <code>onSubscribe</code>. Subscriber zgłasza zapotrzebowanie przez <code>subscription.request(n)</code>, a Publisher wysyła co najwyżej n elementów przez <code>onNext</code>. Gdy elementów zabraknie, wywoływane jest <code>onComplete</code>; gdy wystąpi błąd, subskrypcja zostaje przerwana i wywoływane jest <code>onError</code>. Po <code>onError</code>/<code>onComplete</code> strumień jest zakończony — nie ma dalszych <code>onNext</code>.</p>
+<h3>Project Reactor: Mono i Flux</h3>
+<p>Reactor to implementacja specyfikacji rozwijana przez zespół Springa; aktualnie (grudzień 2026) bieżąca linia to reactor-core 3.9.x, a wersje artefaktów wyrównuje BOM <code>io.projectreactor:reactor-bom</code>. Dwa typy, których używa się na co dzień, to implementacje interfejsu Publisher:</p>
+<ul><li><strong>Mono&lt;T&gt;</strong> — strumień 0 lub 1 elementu (np. odpowiedź z jednego zapytania).</li><li><strong>Flux&lt;T&gt;</strong> — strumień 0..N elementów (np. lista wyników, zdarzenia).</li></ul>
+<p>Kluczowa zasada: <strong>nic się nie dzieje, dopóki nie zasubskrybujesz</strong>. Zbudowanie <code>Mono</code>/<code>Flux</code> to tylko opis obliczenia; wykonanie zaczyna <code>subscribe()</code> — w aplikacji webowej robi to framework (np. Spring WebFlux), w teście <code>StepVerifier</code>, a ręczne <code>subscribe()</code> zostaje głównie do przykładów i miejsc brzegowych.</p>
+<pre><code>Flux&lt;String&gt; names = Flux.just("Anna", "Ada", "Adam")
+        .map(String::toUpperCase)
+        .filter(name -&gt; name.length() &gt; 3);
+
+names.subscribe(
+        name -&gt; System.out.println("onNext: " + name),
+        error -&gt; System.err.println("onError: " + error),
+        () -&gt; System.out.println("onComplete"));</code></pre>
+<h3>Operatory, od których warto zacząć</h3>
+<p>Na <code>Mono</code>/<code>Flux</code> operujemy metodami-operatorami, z których każdy zwraca nowy strumień:</p>
+<ul><li><code>map</code> — przekształca element synchronicznie (1 → 1).</li><li><code>flatMap</code> — przekształca element w nowy strumień i spłaszcza wyniki (np. wywołanie HTTP dla każdego elementu); kolejność wyników nie jest gwarantowana, od tego jest <code>concatMap</code>.</li><li><code>filter</code>, <code>take</code>, <code>skip</code> — wybór elementów.</li><li><code>zip</code>, <code>merge</code>, <code>concat</code> — łączenie strumieni.</li><li><code>onErrorResume</code>, <code>onErrorReturn</code>, <code>retry</code> — obsługa błędów; błąd w strumieniu to sygnał <code>onError</code>, nie wyjątek rzucany do wywołującego, więc <code>try-catch</code> wokół operatorów go nie złapie.</li><li><code>subscribeOn</code> / <code>publishOn</code> — na jakich wątkach (schedulerach) wykonuje się praca; operacje blokujące (JDBC, pliki) trzeba odsunąć na <code>Schedulers.boundedElastic()</code>, inaczej zatykają wątki obsługi zdarzeń.</li></ul>
+<p>Przykład bliższy praktyce — pobranie użytkowników i ich zamówień bez blokowania:</p>
+<pre><code>Mono&lt;List&lt;Order&gt;&gt; ordersForUser(long userId) {
+    return userRepository.findById(userId)          // Mono&lt;User&gt;
+            .flatMapMany(user -&gt; orderRepository.findByUser(user)) // Flux&lt;Order&gt;
+            .collectList();                          // Mono&lt;List&lt;Order&gt;&gt;
+}</code></pre>
+<h3>Kiedy Mono.just, a kiedy Optional</h3>
+<p>W dokumentacji Reactor (linki poniżej) szczególnie przydatne są: zestawienie „który operator wybrać” — m.in. kiedy użyć <code>Mono.just</code>, a kiedy lepszy jest <code>Optional</code> (gdy wartość już masz w ręku i nie ma asynchroniczności, <code>Optional</code> jest prostszy) — oraz FAQ z najlepszymi praktykami, np. jak odebrać i obsłużyć żądanie synchroniczne w kodzie reaktywnym. Do ćwiczeń twórcy Reactor przygotowali projekt lite-rx-api-hands-on na GitHubie: uzupełniasz rozpoczęty kod i testy same mówią, czy operatory dobrane są dobrze. Bardzo polecam.</p>
+<h3>Na co uważać</h3>
+<ul><li>Zapomniane <code>subscribe()</code> to najczęstszy błąd początkujących: kod „nic nie robi”, bo strumień nigdy nie wystartował.</li><li>Nie blokuj w środku strumienia: <code>Thread.sleep</code>, synchroniczne HTTP i JDBC na wątkach Netty potrafią zatrzymać całą aplikację. Blokowanie odsuwaj na <code>boundedElastic</code>, a najlepiej zamień na API reaktywne (R2DBC, WebClient).</li><li><code>flatMap</code> bez limitu współbieżności przy dużym strumieniu wygeneruje tysiące równoległych wywołań. Parametr <code>flatMap(fn, concurrency)</code> pozwala to ograniczyć.</li><li>Błędy obsługuj operatorami (<code>onErrorResume</code>, <code>retry</code> z backoffem), a nie <code>try-catch</code> — sygnał błędu płynie strumieniem, nie stosem wywołań.</li><li>Testuj <code>StepVerifier</code> z reactor-test, a nie <code>block()</code> w teście — <code>block()</code> ukrywa problemy z backpressure i anulowaniem.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Reactive Streams to kontrakt: Publisher wysyła tylko tyle, ile Subscriber zamówił przez <code>request(n)</code>, a koniec i błąd są osobnymi sygnałami. Reactor ubiera ten kontrakt w <code>Mono</code> (0–1 element) i <code>Flux</code> (0–N) oraz bogaty zestaw operatorów (<code>map</code>, <code>flatMap</code>, <code>onErrorResume</code>). Pamiętaj o trzech rzeczach: bez subskrypcji nic się nie wykonuje, nie blokuj wątków zdarzeń i obsługuj błędy operatorami.</p>
+<p>Źródła: <a href="https://github.com/reactive-streams/reactive-streams-jvm">https://github.com/reactive-streams/reactive-streams-jvm</a>, <a href="https://projectreactor.io/docs/core/release/reference/">https://projectreactor.io/docs/core/release/reference/</a>, <a href="https://github.com/reactor/lite-rx-api-hands-on">https://github.com/reactor/lite-rx-api-hands-on</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/05/reactive-streams-i-projekt-reactor.html">Czytaj na Blogspocie</a></p></section>
 <section class="card"><p class="meta">6 kwietnia 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/04/tworzenie-historyjek-stories-co-oznacza.html">Tworzenie historyjek użytkownika — co oznaczają INVEST oraz 3C</a></h2><div><p>Historyjki użytkownika (user stories) mają swój początek w eXtreme Programming. Zespoły scrumowe implementują, w zależności od doświadczenia i potrzeb, różne techniki: eXtreme Programming, Test-Driven Development, programowanie w parach lub całym zespołem przy jednym komputerze. Historyjka jest w tym wszystkim najmniejszą jednostką wartości: opisuje, kto czego potrzebuje i po co — tak, żeby zespół mógł to dostarczyć i zweryfikować w jednym sprincie.</p>
 <p>Dobrze przemyślana historyjka spełnia dwie checklisty: <b>3C</b> (z czego się składa) oraz <b>INVEST</b> (jakiej jest jakości).</p>
 <h3>3C: Card, Conversation, Confirmation</h3>
@@ -616,101 +653,69 @@ Poniżej przedstawiam listę różnic pomiędzy interfejsem z metodą domyślną
 4. W klasie abstrakcyjnej można deklarować instancje obiektu oraz bloki statyczne<br />
 5. Klasa abstrakcyjna nie może zawierać wyrażeń lambda<br />
 6. Wewnątrz klasy abstrakcyjnej możesz nadpisywać metody klasy obiektowej<div><br /></div><div class="separator" style="clear: both; text-align: center;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiaBqInW9ZUcFPJGi3NC-FdNAvb5rvy0MFJKclh1WAu4vMAakxPn5IBeK3l1ax8dmQ-JMl7tI3ARyDI9-y5YA89ecBSjHwxsEXuEBBZl0mwjXh5ldrNo5Wpt80HDViHi6Qy2HcJWNRyjRgO/s704/java+se+9%252B+interfaces+summary.JPG" imageanchor="1" style="margin-left: 1em; margin-right: 1em;"><img border="0" data-original-height="393" data-original-width="704" height="358" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiaBqInW9ZUcFPJGi3NC-FdNAvb5rvy0MFJKclh1WAu4vMAakxPn5IBeK3l1ax8dmQ-JMl7tI3ARyDI9-y5YA89ecBSjHwxsEXuEBBZl0mwjXh5ldrNo5Wpt80HDViHi6Qy2HcJWNRyjRgO/w640-h358/java+se+9%252B+interfaces+summary.JPG" width="640" /></a></div><br /><div><br /></div><div>src:&nbsp;https://learn.oracle.com/ols/course/prepare-for-java-se-certification/82508/79482/124477</div></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/03/roznice-miedzy-interfejsem-z-metoda.html">Czytaj na Blogspocie</a></p></section>
-<section class="card"><p class="meta">29 lutego 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/02/java-8-features.html">Nowe funkcje dodane w Java 8</a></h2><div>Wersja 8 została wydana 18 marca 2014 roku. <a href="https://www.oracle.com/java/technologies/javase-jdk8-downloads.html">Wersja do pobrania JDK8</a>.<br />
-Zasadnicze zmiany, które weszły wraz z Java 8:<br />
-<br />
-<ol>
-<li>Wyrażenia lambda</li>
-<li>Interfejs funkcjonalny (functional interface)</li>
-<li>Domyślne i statyczne metody w interfejsach</li>
-<li>Interfejsy funkcjonalne dla:</li>
-<ol>
-<li>Predicate</li>
-<li>Function</li>
-<li>Consumer</li>
-<li>Supplier</li>
-</ol>
-<li>Referencje metod i konstruktorów (method reference, constructor reference) tworzone za przy użyciu operatora " :: "</li>
-<li>Stream API</li>
-<li>Date and time API</li>
-</ol>
-<div>
-W artykule szczegółowo opisuje każdy z nich.</div>
-<div>
-<a name='more'></a><br /></div>
-<div>
-in progress</div>
-<div>
-<h3>
-1. <b>Wyrażenia lambda</b></h3>
-W Java jest to popularna nazwa dla funkcji anonimowej (Anonymous function) czyli takiej, która nie posiada nazwy, modyfikatora dostępu. Jest definiowana w klasie, która posiada dokładnie jedną instancję.&nbsp;</div><div>Na początku zacznę od klasy anonimowej i przybliżę jej działanie. Następnie pokażę jak przejść z klasy anonimowej do funkcji anonimowej. Zarówno klasa jak i funkcja anonimowa są dla siebie równoważne i różnią się jedynie użytą składnią. Gdzie klasa anonimowa jest w rzeczywistości interfejsem funkcyjnym z dokładnie jedną abstrakcyjną metodą publiczną. A funkcja anonimowa to obiekt z dokładnie jedną metodą publiczną.</div><div><br /></div><div>Klasy anonimowe zawsze są klasami wewnętrznymi.&nbsp; Nie tworzymy klasy i nie korzystamy z jego konstruktora tak jak we wcześniejszych wersjach Java. Tworzymy za to instancję interfejsu&nbsp;<font face="courier">new Predicate&lt;Integer&gt;().&nbsp;</font>Następnie dodajemy wszystkie metody implementowanego interfejsu. Dla interfejsu <font face="courier">Predicate&nbsp;</font>będzie to jedna metoda<font face="courier">&nbsp;apply</font>&nbsp;np.&nbsp;</div><div><br /></div><div><font face="courier">new Predicate&lt;Integer&gt;() {&nbsp;</font></div><div><font face="courier"><span>&nbsp;&nbsp; &nbsp;</span>public boolean apply(Integer integer) {&nbsp;</font></div><div><font face="courier"><span>&nbsp;&nbsp; &nbsp;</span><span>&nbsp;&nbsp; &nbsp;</span>return (integer % 2) == 0;&nbsp;</font></div><div><font face="courier">} };</font></div><div><font face="courier"><br /></font></div>Kolejnym krokiem jest przypisania nowo utworzonego predykatu do zmiennej np:<div><font face="courier">Predicate&lt;Integer&gt; isEven =&nbsp;</font><span style="font-family: courier;">new Predicate&lt;Integer&gt;() {&nbsp;</span></div><div><font face="courier">&nbsp;&nbsp; &nbsp;public boolean apply(Integer integer) {&nbsp;</font></div><div><font face="courier">&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;return (integer % 2) == 0;&nbsp;</font></div><div><font face="courier">} };</font></div>W momencie dodania predykatu do zmiennej, która jest wewnątrz metody będzie ona tworzona za każdym razem przy wywołaniu metody. Jeżeli chcemy to zoptymalizować i wywoływać predykat jeden raz przy ładowaniu klasy w pamięci. Możemy zadeklarować zmienną jako <font face="courier">static </font>i przenieść ją poza metodę.<div><font face="courier"><br /></font></div>Na koniec możemy użyć zmienną&nbsp;<font face="courier">isEven </font>w ten sposób:<div><font face="courier">Iterables.filter(data, isEven)</font></div><div><font face="courier"><br /></font></div><h4 style="text-align: left;">Jak przejść z klasy anonimowej do funkcji anonimowej?</h4><div>W przypadku użycia IntelliJ program sam sugeruje ulepszenie kodu z stworzonej klasy anonimowej na funkcję anonimową (wyrażenia lambda):&nbsp;&nbsp;</div><div><font face="courier">(o1, o2) -&gt; { o1.compareTo(o2) }</font></div><div><font face="courier"><br /></font></div>Doszliśmy więc do tytułu pierwszego działu. Teraz przedstawię składnię wyrażenia lambda:<div><font face="courier">-&gt;&nbsp;</font>oddziela lewą część wyrażenia od prawej. Po lewej są zdefiniowane nazwy argumentów funkcji. Po prawej stronie jest ciało funkcji. Na prostym przykładzie funkcję w notacji matematycznej:</div><div><font face="courier">(x,y) → x² + y²</font></div><div><font face="courier">w Javie zapiszemy tak:</font></div><div><font face="courier">(x, y) -&gt; x * x + y * y</font></div>Następnie powyższe wyrażenie lambda możemy uprościć pozbywając się niepotrzebnych elementów.<div><font face="courier"><br /></font></div>I tak w przypadku gdy jest po lewej stronie tylko jeden argument możemy nie pisać nawiasów:<div><font face="courier">x -&gt; x * x</font></div><div><br /></div><div>Gdy chcemy wykonać więcej operacji to dodajemy klamry do wyrażenia lambda:</div><div><font face="courier">(x, y) -&gt; {&nbsp;</font></div><div><font face="courier"><span>&nbsp;&nbsp; &nbsp;</span>System.out.println("Squaring " + x + " and " + y);</font></div><div><font face="courier"><span>&nbsp;&nbsp; &nbsp;</span>return x * x + y * y;&nbsp;</font></div><div><font face="courier">}</font></div><div><font face="courier"><br /></font></div>W przypadku używania wyrażenia lambda nie musimy jawnie definiować typów argumentów funkcji. Możliwe jest to dzięki temu, że wyrażenia lambda można używać tylko w miejscach gdzie oczekiwania jest implementacja interfejsu funkcjonalnego. Na tej podstawie Java może wnioskować typy przyjmowane przez interfejs oraz wartości jakie zwróci.<div><br /></div><div><h4 style="text-align: left;">Referencja do metody</h4>&nbsp;Funkcja anonimowa&nbsp;<font face="courier">(integer) -&gt; isEven.test(integer)</font> jest równoznacza ze składnią&nbsp;<font face="courier">isEven::test</font>, gdzie <font face="courier">isEven </font>jest nazwą zmiennej, do której przypisana została metoda, którą chcemy wywołać.</div><div><br /></div><div><font face="courier">List&lt;Integer&gt; data = new LinkedList&lt;&gt;(Arrays.asList(3, 1, 6, 2, 9, 0, 5, 4, 8, 7));&nbsp;</font></div><div><font face="courier">Predicate&lt;Integer&gt; isEven = (integer) -&gt; integer % 2 == 0;&nbsp;</font></div><div><font face="courier">System.out.println(Iterables.filter(data, isEven::test));</font></div><div><font face="courier"><br /></font></div>Na koniec można jeszcze zrezygnować z nazwy metody. Nasza nowo utworzona metoda jest w anonimowa:<pre style="text-align: left;"><font face="courier">List&lt;Integer&gt; data = new LinkedList&lt;&gt;(Arrays.asList(3, 1, 6, 2, 9, 0, 5, 4, 8, 7));&nbsp;<br /></font><font face="courier">System.out.println(Iterables.filter(data, integer -&gt; integer % 2 == 0));</font></pre><div><h3>2. Interfejs funkcjonalny (functional interface)</h3>
-<div>
-Przykładem zastosowania jest metoda forEach()&nbsp;</div>
-<div>
-Aktualnie gdy chcesz korzystać z kolekcji tworzysz Iterator, którego zadaniem jest przejście po wszystkich elementach kolekcji. Pracujesz więc na poziomie logiki biznesowej, jest to kod bardziej zrozumiały.</div>
-<h2>
-</h2>
-forEach() method in Iterable interface
-default and static methods in Interfaces
-Functional Interfaces and Lambda Expressions
-Java Stream API for Bulk Data Operations on Collections
-Java Time API
-Collection API improvements
-Concurrency API improvements
-Java IO improvements
-Miscellaneous Core API improvements<br />
-<br />
-<br />
-<h3>
-<b>3. Domyślne i statyczne metody w interfejsach</b></h3>
-Deklaracja interfejsu "<span style="font-family: &quot;courier new&quot;, courier, monospace;">SampleInterf" </span><span style="font-family: inherit;">z zaimplementowaną&nbsp;metodą domyślną</span>:<br />
-<br />
-<span style="font-family: &quot;courier new&quot;, courier, monospace;">interface SampleInterf {</span><br />
-<span style="font-family: &quot;courier new&quot;, courier, monospace;">&nbsp; default void main() {</span><br />
-<span style="font-family: &quot;courier new&quot;, courier, monospace;">&nbsp; &nbsp; log.debug("default method");</span><br />
-<span style="font-family: &quot;courier new&quot;, courier, monospace;">&nbsp; }</span><br />
-<span style="font-family: &quot;courier new&quot;, courier, monospace;">}</span><br />
-<span style="font-family: &quot;courier new&quot;, courier, monospace;"><br /></span>
-<span style="font-family: &quot;courier new&quot;, courier, monospace;"><br /></span>
-<span style="font-family: inherit;">implementacja interfejsu:</span><br />
-<span style="font-family: &quot;courier new&quot;, courier, monospace;"><br /></span>
-<span style="font-family: &quot;courier new&quot;, courier, monospace;">class Test implements&nbsp;</span><span style="font-family: &quot;courier new&quot;, courier, monospace;">SampleInterf</span><span style="font-family: &quot;courier new&quot;, courier, monospace;">&nbsp; {</span><br />
-<span style="font-family: &quot;courier new&quot;, courier, monospace;">&nbsp; public static void main(String[] args) {</span><br />
-<span style="font-family: &quot;courier new&quot;, courier, monospace;">&nbsp; &nbsp; Test t = new Test();</span><br />
-<span style="font-family: &quot;courier new&quot;, courier, monospace;">&nbsp; &nbsp; t.main();</span><br />
-<span style="font-family: &quot;courier new&quot;, courier, monospace;">&nbsp; }</span><br />
-<span style="font-family: &quot;courier new&quot;, courier, monospace;">}</span><br />
-<span style="font-family: &quot;courier new&quot;, courier, monospace;"><br /></span><span style="font-family: inherit;">Deklaracja interfejsu&nbsp;</span><span style="font-family: &quot;courier new&quot;, courier, monospace;">SampleInterfWithStaticMethod</span><span style="font-family: &quot;courier new&quot;, courier, monospace;">&nbsp;</span><span style="font-family: inherit;">z metodą statyczną. Metodę tego typu możesz używać w praktyce jako klasę narzędziową w pakiecie (utility class). Takiej metody statycznej nie możesz również nadpisywać.</span><span style="font-family: &quot;courier new&quot;, courier, monospace;"><br /></span>
-<span style="font-family: &quot;courier new&quot;, courier, monospace;"></span>
-<br />
-<span style="font-family: &quot;courier new&quot;, courier, monospace;">public interface SampleInterfWithStaticMethod {<br />&nbsp; public static void m() {<br />&nbsp; &nbsp; System.out.println("interface with static method");<br />&nbsp; }<br />}</span><div><font face="courier new, courier, monospace"><br /></font></div><div><span style="font-family: &quot;courier new&quot;, courier, monospace;"><br /></span>
-<br />
-<h3>
-<b><span style="font-family: &quot;courier new&quot;, courier, monospace;">4.&nbsp;</span>Interfejsy funkcjonalne</b></h3>
-<div>
-Zostały opisane w artykule:&nbsp;<a href="https://adamtrojnar.blogspot.com/2020/03/interfejsy-funkcjonalne-wprowadzone-w.html#more">https://adamtrojnar.blogspot.com/2020/03/interfejsy-funkcjonalne-wprowadzone-w.html#more</a></div>
-<div>
-<br /></div>
-<br />
-<h3>
-<b>6. Stream API</b></h3>
-Stream jest interfejsem z pakietu java.util.stream. Może przetwarzać każdy obiekt kolekcji (ArrayList, LinkedList, Vector, Stack, PriorityQueue, ArrayDeque, HashSet, LinkedHashSet, TreeSet). Tworzenie streamu wygląda następująco:<br />
-<span style="font-family: &quot;courier new&quot;, courier, monospace;">Stream s = c.stream();</span><br />
-Jeżeli mamy utworzony Stream możemy nad nim pracować w 2 krokach:<br />
-<br />
-<ol>
-<li>Konfiguracja&nbsp;</li>
-<ol>
-<li>Filtrowanie (.filter) w przypadku gdy chcemy wybrać interesujące nas pod elementy</li>
-<li>Mapowanie (.map) w przypadku gdy przetwarzamy elementy w Streamie (np. dodajemy)</li>
-</ol>
-<li>Przetwarzanie</li>
-</ol>
-<br />
-<br />
-src:<br /><ul style="text-align: left;"><li><a href="https://www.journaldev.com/2389/java-8-features-with-examples#iterable-forEach">https://www.journaldev.com/2389/java-8-features-with-examples#iterable-forEach</a></li><li><a href="https://howtodoinjava.com/java-8-tutorial/">https://howtodoinjava.com/java-8-tutorial/</a></li><li><a href="https://bulldogjob.pl/articles/1033-jak-zaprzyjaznic-sie-z-lambda-w-javie-8">https://bulldogjob.pl/articles/1033-jak-zaprzyjaznic-sie-z-lambda-w-javie-8</a></li></ul>
-</div><div>
-<br /></div></div></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/02/java-8-features.html">Czytaj na Blogspocie</a></p></section>
+<section class="card"><p class="meta">29 lutego 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/02/java-8-features.html">Nowe funkcje w Javie 8 — lambda, Stream API i java.time</a></h2><div><p>Wersja 8 Javy została wydana 18 marca 2014 roku i do dziś jest jedną z najważniejszych premier w historii języka: to ona wprowadziła programowanie funkcyjne do Javy. Zasadnicze zmiany, które weszły wraz z Java 8:</p>
+<ul><li>wyrażenia lambda,</li><li>interfejsy funkcyjne (functional interfaces),</li><li>domyślne i statyczne metody w interfejsach,</li><li>gotowe interfejsy funkcyjne: <code>Predicate</code>, <code>Function</code>, <code>Consumer</code>, <code>Supplier</code> (szczegóły w osobnym wpisie o interfejsach funkcyjnych),</li><li>referencje do metod i konstruktorów operatorem <code>::</code>,</li><li>Stream API,</li><li>nowe API daty i czasu (<code>java.time</code>),</li><li><code>Optional</code> — pojemnik na wartość, która może nie istnieć.</li></ul>
+<h3>1. Wyrażenia lambda</h3>
+<p>Lambda to popularna nazwa funkcji anonimowej: bez nazwy i modyfikatora dostępu, zdefiniowanej w miejscu użycia. Najłatwiej zrozumieć ją, przechodząc od klasy anonimowej. Klasa anonimowa implementująca interfejs funkcyjny <code>Predicate</code> wygląda tak (uwaga: metoda nazywa się <code>test</code>, nie <code>apply</code>):</p>
+<pre><code>Predicate&lt;Integer&gt; isEven = new Predicate&lt;Integer&gt;() {
+    @Override
+    public boolean test(Integer integer) {
+        return integer % 2 == 0;
+    }
+};</code></pre>
+<p>Ta sama logika jako lambda to jedna linijka — kompilator wie z typu zmiennej, że chodzi o <code>Predicate&lt;Integer&gt;</code>, więc typy argumentów wnioskuje sam:</p>
+<pre><code>Predicate&lt;Integer&gt; isEven = integer -&gt; integer % 2 == 0;</code></pre>
+<p>Składnia: <code>-&gt;</code> oddziela argumenty (lewa strona) od ciała (prawa). Funkcję matematyczną <code>(x, y) → x² + y²</code> zapiszemy jako <code>(x, y) -&gt; x * x + y * y</code>. Przy jednym argumencie nawiasy można opuścić (<code>x -&gt; x * x</code>), a przy kilku instrukcjach dodajemy klamry i jawne <code>return</code>:</p>
+<pre><code>(x, y) -&gt; {
+    System.out.println("Squaring " + x + " and " + y);
+    return x * x + y * y;
+}</code></pre>
+<p>Lambda może używać zmiennych z otoczenia, o ile są finalne lub „efektywnie finalne” (niezmieniane po przypisaniu). W IntelliJ IDEA konwersję klasy anonimowej na lambdę podpowiada sama IDE (Alt+Enter).</p>
+<h3>Referencje do metod</h3>
+<p>Gdy lambda tylko wywołuje istniejącą metodę, można ją skrócić referencją <code>::</code>. Wyrażenie <code>integer -&gt; isEven.test(integer)</code> jest równoważne <code>isEven::test</code>, a <code>System.out::println</code> zastępuje <code>s -&gt; System.out.println(s)</code>. Działają też referencje do konstruktorów: <code>ArrayList::new</code> to <code>Supplier&lt;List&gt;</code>.</p>
+<pre><code>List&lt;Integer&gt; data = List.of(3, 1, 6, 2, 9, 0, 5, 4, 8, 7);
+List&lt;Integer&gt; evens = data.stream()
+        .filter(integer -&gt; integer % 2 == 0)
+        .toList();</code></pre>
+<h3>2. Domyślne i statyczne metody w interfejsach</h3>
+<p>Interfejs może mieć metody z implementacją: domyślne (<code>default</code>), które klasa implementująca może nadpisać, oraz statyczne, wywoływane przez nazwę interfejsu. To dzięki metodom domyślnym Java 8 dodała <code>stream()</code> i <code>forEach()</code> do istniejących kolekcji, nie łamiąc zgodności:</p>
+<pre><code>interface SampleInterf {
+    default void hello() {
+        System.out.println("default method");
+    }
+    static void info() {
+        System.out.println("static method");
+    }
+}
+
+class Test implements SampleInterf {
+    public static void main(String[] args) {
+        new Test().hello();   // default method
+        SampleInterf.info();  // static method
+    }
+}</code></pre>
+<p>Metody statycznej interfejsu nie można nadpisywać w klasie implementującej; działa jak metoda narzędziowa przypisana do interfejsu.</p>
+<h3>3. Stream API</h3>
+<p>Stream to interfejs z pakietu <code>java.util.stream</code> do deklaratywnego przetwarzania kolekcji: opisujesz, co ma się stać z elementami, a nie jak iterować. Strumień tworzymy z kolekcji metodą <code>stream()</code>, łączymy operacje pośrednie (<code>filter</code>, <code>map</code>, <code>sorted</code>) i kończymy operacją terminalną (<code>toList</code>, <code>count</code>, <code>reduce</code>):</p>
+<pre><code>List&lt;String&gt; names = employees.stream()
+        .filter(e -&gt; e.salary() &gt; 5000)
+        .map(Employee::name)
+        .sorted()
+        .toList();</code></pre>
+<p>Strumień jest jednorazowy — po operacji terminalnej nie można go użyć ponownie. Wariant <code>parallelStream()</code> dzieli pracę na wątki, ale opłaca się tylko przy dużych danych i operacjach bez efektów ubocznych.</p>
+<h3>4. java.time i Optional</h3>
+<p>Nowe API daty i czasu zastąpiło wadliwe <code>Date</code>/<code>Calendar</code> niemutowalnymi typami: <code>LocalDate</code>, <code>LocalTime</code>, <code>LocalDateTime</code>, <code>Instant</code>, <code>Duration</code>, <code>Period</code> i <code>DateTimeFormatter</code>:</p>
+<pre><code>LocalDate today = LocalDate.now();
+LocalDate inTwoWeeks = today.plusWeeks(2);
+long days = ChronoUnit.DAYS.between(today, inTwoWeeks);</code></pre>
+<p><code>Optional&lt;T&gt;</code> jawnie oznacza „wartość może nie istnieć” i wymusza obsługę tego przypadku zamiast <code>NullPointerException</code>:</p>
+<pre><code>Optional&lt;User&gt; user = repository.findById(id);
+String name = user.map(User::name).orElse("gość");</code></pre>
+<h3>Na co uważać</h3>
+<ul><li>Java 8 to dziś wersja historyczna: nowe projekty startują na aktualnym LTS (Java 25), a funkcje z tego wpisu są w niej oczywistością, z dodatkami jak <code>List.of</code> czy <code>Stream.toList()</code> (Java 16+; w Javie 8 zbierało się przez <code>collect(Collectors.toList())</code>).</li><li>Lambdy nie zastępują metod tam, gdzie logika jest długa — wielolinijkowa lambda w środku strumienia czyta się gorzej niż nazwana metoda i referencja <code>::</code>.</li><li><code>Optional</code> służy jako typ zwracany; nie używaj go jako pola klasy ani parametru metody.</li><li>Stare <code>Date</code>/<code>Calendar</code> w nowym kodzie to dług techniczny — <code>java.time</code> jest bezpieczne wątkowo i czytelniejsze.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Java 8 zmieniła styl pisania w Javie: lambdy i referencje do metod usunęły boilerplate klas anonimowych, interfejsy funkcyjne i metody domyślne umożliwiły Stream API, a <code>java.time</code> i <code>Optional</code> uporządkowały daty i brak wartości. Wszystko to jest dziś fundamentem języka — kolejne wersje tylko ten fundament rozbudowują.</p>
+<p>Źródła: <a href="https://docs.oracle.com/javase/8/docs/technotes/guides/language/enhancements.html">https://docs.oracle.com/javase/8/docs/technotes/guides/language/enhancements.html</a>, <a href="https://dev.java/learn/lambdas/">https://dev.java/learn/lambdas/</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/02/java-8-features.html">Czytaj na Blogspocie</a></p></section>
 <section class="card"><p class="meta">6 lutego 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/02/angular-9-wydany.html">Angular 9 wydany</a></h2><div>Dziś została wydana kolejna wersja Angulara. Jakie zmiany niesie ze sobą nowa wersja:<br />
 <br />
 <h4>
