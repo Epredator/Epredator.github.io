@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generuje index.html z wpisami pobranymi z feedu Blogspota (Atom)."""
+"""Generuje statyczny index.html z wpisów Blogspota (feed Atom, z paginacją)."""
 import html
 import re
 import sys
@@ -8,97 +8,142 @@ import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
 
-FEED = "https://adamtrojnar.blogspot.com/feeds/posts/default?alt=atom&max-results=50"
-NS = {"a": "http://www.w3.org/2005/Atom"}
+FEED_BASE = "https://adamtrojnar.blogspot.com/feeds/posts/default"
+PAGE_SIZE = 50
+NS = {
+    "atom": "http://www.w3.org/2005/Atom",
+    "os": "http://a9.com/-/spec/opensearchrss/1.0/",
+}
 MONTHS = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca",
           "lipca", "sierpnia", "września", "października", "listopada", "grudnia"]
 
-CSS = """
-body{margin:0;font:15px/1.5 Arial,Helvetica,sans-serif;color:#222;background-color:#143d17;background-image:repeating-conic-gradient(#1a4d1e 0 25%,#123d16 0 50%),repeating-conic-gradient(rgba(70,150,70,.18) 0 25%,transparent 0 50%);background-size:72px 72px,36px 36px;background-position:0 0,18px 18px}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-header{padding:54px 0 42px}
-h1{margin:0;font:400 56px/1.1 'Arial Narrow',Arial,Helvetica,sans-serif;letter-spacing:.5px;color:#fff}
-header p{margin:8px 0 16px;font-size:18px;color:#fff}
-header a{color:#fff;font-weight:bold;text-decoration:none}
-main{max-width:700px}
-.card{background:#fff;padding:24px 30px 30px;margin-bottom:30px;overflow-wrap:break-word}
-.meta{margin:0 0 6px;font-size:13px;color:#777}
-.card h2{margin:0 0 14px;font-size:22px;line-height:1.3;color:#111}
-.card h2 a{color:#111;text-decoration:none}
-.card img{max-width:100%;height:auto}
-.card pre{overflow-x:auto;background:#f4f4f4;padding:12px}
-a{color:#177245}
-.more{margin-top:16px;font-weight:bold}
-footer{padding:6px 0 42px;color:#fff;font-size:14px}
-@media(max-width:600px){h1{font-size:42px}.card{padding:20px}}
-"""
-
-
-def polish_date(value):
-    try:
-        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
-    except ValueError:
-        return value[:10]
-    return f"{dt.day} {MONTHS[dt.month - 1]} {dt.year}"
-
 
 def clean(content):
-    content = re.sub(r"<script.*?</script>", "", content, flags=re.I | re.S)
-    content = re.sub(r"<iframe.*?</iframe>", "", content, flags=re.I | re.S)
-    content = re.sub(r"\son\w+\s*=\s*(\"[^\"]*\"|'[^']*')", "", content, flags=re.I)
+    content = re.sub(r"<(script|iframe)\b[^>]*>.*?</\1\s*>", "", content, flags=re.I | re.S)
+    content = re.sub(r"\son\w+\s*=\s*(\"[^\"]*\"|'[^']*'|[^\s>]+)", "", content, flags=re.I)
     return content
 
 
-def main():
-    req = urllib.request.Request(FEED, headers={"User-Agent": "sync-blogspot/1.0"})
+def fetch_page(start_index):
+    url = f"{FEED_BASE}?alt=atom&max-results={PAGE_SIZE}&start-index={start_index}"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return ET.fromstring(resp.read())
+
+
+def parse_entry(entry):
+    title = (entry.findtext("atom:title", "", NS) or "").strip() or "(bez tytułu)"
+    link = ""
+    for el in entry.findall("atom:link", NS):
+        if el.get("rel") == "alternate":
+            link = el.get("href", "")
+            break
+    published = entry.findtext("atom:published", "", NS) or ""
+    content = entry.findtext("atom:content", "", NS) or ""
+    entry_id = (entry.findtext("atom:id", "", NS) or "").strip()
+    return {"id": entry_id, "title": title, "link": link,
+            "published": published, "content": clean(content)}
+
+
+def fetch_all_posts():
+    posts = []
+    seen = set()
+    total = None
+    start_index = 1
+    while True:
+        root = fetch_page(start_index)
+        if total is None:
+            total_text = root.findtext("os:totalResults", "", NS)
+            try:
+                total = int(total_text) if total_text else None
+            except ValueError:
+                total = None
+        entries = root.findall("atom:entry", NS)
+        if not entries:
+            break
+        for entry in entries:
+            post = parse_entry(entry)
+            key = post["id"] or post["link"] or (post["published"], post["title"], post["content"][:200])
+            if key in seen:
+                continue
+            seen.add(key)
+            posts.append(post)
+        if total is not None and len(posts) >= total:
+            break
+        if len(entries) < PAGE_SIZE:
+            break
+        start_index += PAGE_SIZE
+        if start_index > 10000:
+            break
+    return posts, total
+
+
+def fmt_date(iso):
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            data = resp.read()
+        d = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+        return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
+    except ValueError:
+        return iso[:10]
+
+
+CSS = """
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background-color:#062f1d;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(rgba(57,211,83,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(57,211,83,.16) 1px,transparent 1px);background-size:14px 14px,14px 14px,70px 70px,70px 70px;color:#222}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:52px 0 30px;color:#fff}header h1{margin:0;font-family:'Arial Narrow',Arial,sans-serif;font-size:46px;letter-spacing:.5px}header p{margin:8px 0 0;color:#cdeeda;font-size:17px}
+article{background:#fff;border-radius:8px;padding:26px 30px;margin:0 0 26px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+article h2{margin:0 0 6px;font-family:'Arial Narrow',Arial,sans-serif;font-size:28px;line-height:1.2}article h2 a{color:#0b6b3a;text-decoration:none}article h2 a:hover{text-decoration:underline}
+.date{color:#777;font-size:13px;margin:0 0 16px}.content{font-size:15.5px;line-height:1.65;overflow-wrap:break-word}.content img{max-width:100%;height:auto}.content a{color:#0b6b3a}.content pre{overflow-x:auto;background:#f4f4f4;padding:12px;border-radius:6px;font-size:13.5px}.content code{font-family:Consolas,monospace}.content table{border-collapse:collapse;max-width:100%}.content td,.content th{border:1px solid #ccc;padding:6px 10px}
+.more{margin:18px 0 0}.more a{color:#0b6b3a;font-weight:bold;text-decoration:none}.more a:hover{text-decoration:underline}
+footer{padding:6px 0 42px;color:#fff;font-size:14px}
+"""
+
+
+def main():
+    try:
+        posts, total = fetch_all_posts()
     except Exception as exc:
         print(f"Błąd pobierania feedu: {exc}", file=sys.stderr)
         return 1
-    try:
-        root = ET.fromstring(data)
-    except ET.ParseError as exc:
-        print(f"Błąd parsowania feedu: {exc}", file=sys.stderr)
-        return 1
-    posts = []
-    for entry in root.findall("a:entry", NS):
-        title = (entry.findtext("a:title", default="", namespaces=NS) or "").strip()
-        published = (entry.findtext("a:published", default="", namespaces=NS) or "").strip()
-        link = ""
-        for el in entry.findall("a:link", NS):
-            if el.get("rel") == "alternate":
-                link = el.get("href", "")
-                break
-        content = entry.findtext("a:content", default="", namespaces=NS) or ""
-        if title and link:
-            posts.append((published, title, link, clean(content)))
     if not posts:
-        print("Feed jest pusty — nie nadpisuję index.html.", file=sys.stderr)
+        print("Feed nie zawiera wpisów — nie nadpisuję index.html.", file=sys.stderr)
         return 1
-    posts.sort(key=lambda p: p[0], reverse=True)
+    posts.sort(key=lambda p: p["published"], reverse=True)
     cards = []
-    for published, title, link, content in posts:
+    for p in posts:
+        title = html.escape(p["title"])
+        if p["link"]:
+            heading = f'<a href="{html.escape(p["link"], quote=True)}">{title}</a>'
+            more = f'<p class="more"><a href="{html.escape(p["link"], quote=True)}">Czytaj na Blogspocie</a></p>'
+        else:
+            heading = title
+            more = ""
         cards.append(
-            '<section class="card">'
-            f'<p class="meta">{html.escape(polish_date(published))}</p>'
-            f'<h2><a href="{html.escape(link, quote=True)}">{html.escape(title)}</a></h2>'
-            f"<div>{content}</div>"
-            f'<p class="more"><a href="{html.escape(link, quote=True)}">Czytaj na Blogspocie</a></p>'
-            "</section>"
+            f"<article><h2>{heading}</h2>"
+            f'<p class="date">{fmt_date(p["published"])}</p>'
+            f'<div class="content">{p["content"]}</div>{more}</article>'
         )
-    page = (
-        '<!DOCTYPE html>\n<html lang="pl">\n<head>\n<meta charset="utf-8">\n'
-        '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
-        f"<title>Mój blog</title>\n<style>{CSS}</style>\n</head>\n<body>\n"
-        '<div class="wrap">\n'
-        '<header><h1>Mój blog</h1><p>Wpisy z bloga.</p><a href="#wpisy">Wpisy</a></header>\n'
-        '<main id="wpisy">\n' + "\n".join(cards) + "\n</main>\n"
-        "<footer>© 2026</footer>\n</div>\n</body>\n</html>\n"
-    )
-    Path("index.html").write_text(page, encoding="utf-8")
-    print(f"Wygenerowano index.html z {len(posts)} wpisami.")
+    page = f"""<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mój blog</title>
+<style>{CSS}</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Mój blog</h1><p>Wpisy z bloga.</p></header>
+<main>
+{chr(10).join(cards)}
+</main>
+<footer>© 2026</footer>
+</div>
+</body>
+</html>
+"""
+    out = Path(__file__).resolve().parent.parent / "index.html"
+    out.write_text(page, encoding="utf-8")
+    print(f"Zapisano {out} ({len(posts)} wpisów, feed deklaruje: {total}).")
     return 0
 
 
