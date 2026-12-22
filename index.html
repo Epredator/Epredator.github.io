@@ -5,22 +5,28 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mój blog</title>
 <style>
-body{margin:0;font-family:Georgia,serif;color:#333;background:#eef3ec;line-height:1.6}
-header{text-align:center;padding:56px 20px 48px;border-bottom:4px solid #4a9c2d;background-color:#f7faf5;background-image:linear-gradient(45deg,rgba(88,168,50,.16) 25%,transparent 25%,transparent 75%,rgba(88,168,50,.16) 75%),linear-gradient(45deg,rgba(88,168,50,.16) 25%,transparent 25%,transparent 75%,rgba(88,168,50,.16) 75%);background-size:36px 36px;background-position:0 0,18px 18px}
-.box{display:inline-block;background:#fff;border:1px solid #cfe3c6;padding:24px 44px}
-h1{margin:0;font-size:3.2rem;color:#2f6b1c;font-weight:normal}
-.box p{margin:6px 0 14px;color:#5b7355;font-style:italic}
-.box a{color:#2f6b1c;font-family:Arial,sans-serif;font-weight:bold;text-decoration:none}
-main{max-width:760px;margin:36px auto;padding:0 18px}
-.card{background:#fff;border:1px solid #d8e4d2;border-top:4px solid #58a832;padding:28px 32px}
-.card h2{margin:0 0 8px;color:#2f6b1c;font-weight:normal}
-.meta{color:#8a9a84;font:14px Arial,sans-serif;border-bottom:1px dotted #c4d6ba;padding-bottom:10px}
-footer{text-align:center;color:#7d8f76;padding:24px}
+body{margin:0;font:15px/1.5 Arial,Helvetica,sans-serif;color:#222;background-color:#143d17;background-image:repeating-conic-gradient(#1a4d1e 0 25%,#123d16 0 50%),repeating-conic-gradient(rgba(70,150,70,.18) 0 25%,transparent 0 50%);background-size:72px 72px,36px 36px;background-position:0 0,18px 18px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{padding:54px 0 42px}
+h1{margin:0;font:400 56px/1.1 'Arial Narrow',Arial,Helvetica,sans-serif;letter-spacing:.5px;color:#fff}
+header p{margin:8px 0 16px;font-size:18px;color:#fff}
+header a{color:#fff;font-weight:bold;text-decoration:none}
+header a:hover{text-decoration:underline}
+main{max-width:700px}
+.card{background:#fff;padding:24px 30px 30px;margin-bottom:30px}
+.meta{margin:0 0 6px;font-size:13px;color:#777}
+.card h2{margin:0 0 14px;font-size:22px;line-height:1.3;color:#111}
+.card p{margin:0 0 12px}
+a{color:#177245}
+footer{padding:6px 0 42px;color:#fff;font-size:14px}
+@media(max-width:600px){h1{font-size:42px}.card{padding:20px}}
 </style>
 </head>
 <body>
-<header><div class="box"><h1>Mój blog</h1><p>Strona w budowie — wkrótce więcej.</p><a href="#wpisy">Wpisy</a></div></header>
-<main><section class="card" id="wpisy"><h2>Wpisy</h2><p class="meta">Blog</p><p>Brak wpisów.</p></section></main>
+<div class="wrap">
+<header><h1>Mój blog</h1><p>Strona w budowie — wkrótce więcej.</p><a href="#wpisy">Wpisy</a></header>
+<main><section class="card" id="wpisy"><p class="meta">Blog</p><h2>Wpisy</h2><p>Brak wpisów.</p></section></main>
 <footer>© 2026</footer>
+</div>
 </body>
 </html>
