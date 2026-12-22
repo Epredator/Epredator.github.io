@@ -5,22 +5,107 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mój blog</title>
 <style>
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#172033;background:#f4f7fb;line-height:1.65;text-align:center}
-main{max-width:720px;margin:0 auto;padding:96px 20px 40px}
-h1{font-size:clamp(2.2rem,6vw,3.5rem);margin:0 0 12px}
-section{background:#fff;border:1px solid #e5eaf2;border-radius:18px;padding:32px;margin-top:36px}
-footer{color:#5b6b82;padding:20px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#333;background:#eef3ec;line-height:1.65}
+header{position:relative;overflow:hidden;background:#f7faf5;border-bottom:4px solid #4a9c2d;text-align:center;padding:72px 20px 60px}
+#squares{position:absolute;inset:-40px;display:grid;gap:10px;pointer-events:none}
+.square{background:#58a832;border-radius:3px;will-change:transform,opacity}
+.header-inner{position:relative;z-index:1;background:rgba(255,255,255,.82);display:inline-block;padding:24px 44px;border:1px solid #cfe3c6;box-shadow:0 4px 18px rgba(60,110,40,.15)}
+h1{margin:0;font-size:clamp(2.4rem,6vw,3.6rem);color:#2f6b1c;font-weight:normal;letter-spacing:.02em}
+.tagline{margin:6px 0 0;color:#5b7355;font-style:italic}
+nav{margin-top:18px;font-family:Arial,sans-serif;font-size:.95rem}nav a{color:#2f6b1c;text-decoration:none;margin:0 12px;font-weight:bold}nav a:hover{text-decoration:underline}
+main{max-width:760px;margin:36px auto;padding:0 18px 20px}
+.card{background:#fff;border:1px solid #d8e4d2;border-top:4px solid #58a832;padding:30px 34px;margin-bottom:26px;box-shadow:0 2px 8px rgba(60,90,50,.08)}
+.card h2{margin:0 0 8px;color:#2f6b1c;font-weight:normal;font-size:1.7rem}
+.meta{color:#8a9a84;font-size:.9rem;font-family:Arial,sans-serif;border-bottom:1px dotted #c4d6ba;padding-bottom:12px;margin-bottom:14px}
+footer{text-align:center;color:#7d8f76;padding:10px 20px 44px;font-size:.95rem}
+@media(max-width:600px){.card{padding:24px 20px}.header-inner{padding:20px 24px}}
 </style>
 </head>
 <body>
-<main>
+<header id="hero">
+<div id="squares" aria-hidden="true"></div>
+<div class="header-inner">
 <h1>Mój blog</h1>
-<p>Strona jest w budowie. Wkrótce więcej.</p>
-<section>
+<p class="tagline">Strona w budowie — wkrótce więcej.</p>
+<nav><a href="#wpisy">Wpisy</a></nav>
+</div>
+</header>
+<main>
+<section class="card" id="wpisy">
 <h2>Wpisy</h2>
+<p class="meta">Blog</p>
 <p>Brak wpisów.</p>
 </section>
 </main>
 <footer>© 2026</footer>
+<script>
+(function(){
+var hero=document.getElementById('hero');
+var wrap=document.getElementById('squares');
+var squares=[];
+var mouse={x:0.5,y:0.5,active:false};
+var smooth={x:0.5,y:0.5};
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function build(){
+  wrap.innerHTML='';squares=[];
+  var size=54;
+  var cols=Math.ceil(hero.clientWidth/size)+2;
+  var rows=Math.ceil(hero.clientHeight/size)+2;
+  wrap.style.gridTemplateColumns='repeat('+cols+','+size+'px)';
+  wrap.style.gridTemplateRows='repeat('+rows+','+size+'px)';
+  var greens=['#3d8b24','#58a832','#79c24f','#9bd67c','#c4e8ae','#2f6b1c'];
+  for(var r=0;r<rows;r++){
+    for(var c=0;c<cols;c++){
+      var d=document.createElement('div');
+      d.className='square';
+      var seed=(r*31+c*17)%greens.length;
+      d.style.background=greens[seed];
+      d.style.opacity=0.22+((r+c)%4)*0.13;
+      wrap.appendChild(d);
+      squares.push({el:d,col:c,row:r,cols:cols,rows:rows,phase:(r*0.7+c*0.45)});
+    }
+  }
+}
+function onMove(e){
+  var rect=hero.getBoundingClientRect();
+  var cx=(e.touches?e.touches[0].clientX:e.clientX);
+  var cy=(e.touches?e.touches[0].clientY:e.clientY);
+  mouse.x=(cx-rect.left)/rect.width;
+  mouse.y=(cy-rect.top)/rect.height;
+  mouse.active=true;
+}
+hero.addEventListener('mousemove',onMove);
+hero.addEventListener('touchmove',onMove,{passive:true});
+hero.addEventListener('mouseleave',function(){mouse.active=false;});
+window.addEventListener('resize',build);
+build();
+function frame(t){
+  if(!mouse.active){
+    mouse.x=0.5+Math.sin(t*0.00045)*0.32;
+    mouse.y=0.5+Math.cos(t*0.0006)*0.28;
+  }
+  smooth.x+=(mouse.x-smooth.x)*0.06;
+  smooth.y+=(mouse.y-smooth.y)*0.06;
+  for(var i=0;i<squares.length;i++){
+    var s=squares[i];
+    var nx=s.cols>1?s.col/(s.cols-1):0.5;
+    var ny=s.rows>1?s.row/(s.rows-1):0.5;
+    var dx=nx-smooth.x;
+    var dy=ny-smooth.y;
+    var dist=Math.sqrt(dx*dx+dy*dy);
+    var force=Math.max(0,1-dist*1.9);
+    var wave=reduced?0:Math.sin(t*0.0016+s.phase)*3;
+    var tx=(dx*46*force)+((smooth.x-0.5)*-14)+wave;
+    var ty=(dy*46*force)+((smooth.y-0.5)*-14)+Math.cos(t*0.0013+s.phase)*2;
+    var rot=(dx*55*force)+((smooth.x-0.5)*18);
+    var scale=1+(force*0.55)+Math.sin(t*0.001+s.phase)*0.04;
+    s.el.style.transform='translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) rotate('+rot.toFixed(1)+'deg) scale('+scale.toFixed(3)+')';
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
