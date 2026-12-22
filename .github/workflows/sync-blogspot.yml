@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Pobierz repozytorium
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Wygeneruj stronę z feedu Blogspota
         run: python3 scripts/build.py
       - name: Zapisz zmiany, jeśli są
