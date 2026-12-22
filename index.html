@@ -2,125 +2,75 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mój blog</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#333;background:#eef3ec;line-height:1.65}
-header{position:relative;overflow:hidden;background:#0d1117;border-bottom:4px solid #26a641;text-align:center;padding:78px 20px 68px;min-height:360px}
-#squares{position:absolute;inset:0;pointer-events:none;z-index:0}
-.square{position:absolute;width:11px;height:11px;border-radius:2px;background:#161b22}
-.header-inner{position:relative;z-index:2;background:rgba(13,17,23,.88);display:inline-block;padding:26px 48px;border:1px solid #30363d;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.45)}
-h1{margin:0;font-size:clamp(2.4rem,6vw,3.6rem);color:#f0f6fc;font-weight:normal;letter-spacing:.02em}
-.tagline{margin:6px 0 0;color:#9fb8a4;font-style:italic}
-nav{margin-top:18px;font-family:Arial,sans-serif;font-size:.95rem}nav a{color:#39d353;text-decoration:none;margin:0 12px;font-weight:bold}nav a:hover{text-decoration:underline}
-main{max-width:760px;margin:36px auto;padding:0 18px 20px}
-.card{background:#fff;border:1px solid #d8e4d2;border-top:4px solid #26a641;padding:30px 34px;margin-bottom:26px;box-shadow:0 2px 8px rgba(60,90,50,.08)}
-.card h2{margin:0 0 8px;color:#1c6b34;font-weight:normal;font-size:1.7rem}
-.meta{color:#8a9a84;font-size:.9rem;font-family:Arial,sans-serif;border-bottom:1px dotted #c4d6ba;padding-bottom:12px;margin-bottom:14px}
-footer{text-align:center;color:#7d8f76;padding:10px 20px 44px;font-size:.95rem}
-@media(max-width:600px){.card{padding:24px 20px}.header-inner{padding:22px 26px}header{padding:60px 14px 54px}}
+body{margin:0;font-family:Georgia,serif;color:#333;background:#eef3ec;line-height:1.6}
+header{position:relative;overflow:hidden;background:#0d1117;border-bottom:4px solid #26a641;text-align:center;padding:78px 20px 68px}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.box{position:relative;background:rgba(13,17,23,.88);display:inline-block;padding:24px 44px;border:1px solid #30363d;border-radius:10px}
+h1{margin:0;font-size:3.2rem;color:#f0f6fc;font-weight:normal}
+.box p{margin:6px 0 14px;color:#9fb8a4;font-style:italic}
+.box a{color:#39d353;font-family:Arial,sans-serif;font-weight:bold;text-decoration:none}
+main{max-width:760px;margin:36px auto;padding:0 18px}
+.card{background:#fff;border:1px solid #d8e4d2;border-top:4px solid #26a641;padding:28px 32px}
+.card h2{margin:0 0 8px;color:#1c6b34;font-weight:normal}
+.meta{color:#8a9a84;font:14px Arial,sans-serif;border-bottom:1px dotted #c4d6ba;padding-bottom:10px}
+footer{text-align:center;color:#7d8f76;padding:24px}
 </style>
 </head>
 <body>
-<header id="hero">
-<div id="squares" aria-hidden="true"></div>
-<div class="header-inner">
-<h1>Mój blog</h1>
-<p class="tagline">Strona w budowie — wkrótce więcej.</p>
-<nav><a href="#wpisy">Wpisy</a></nav>
-</div>
+<header id="h"><canvas id="c" aria-hidden="true"></canvas>
+<div class="box"><h1>Mój blog</h1><p>Strona w budowie — wkrótce więcej.</p><a href="#wpisy">Wpisy</a></div>
 </header>
-<main>
-<section class="card" id="wpisy">
-<h2>Wpisy</h2>
-<p class="meta">Blog</p>
-<p>Brak wpisów.</p>
-</section>
-</main>
+<main><section class="card" id="wpisy"><h2>Wpisy</h2><p class="meta">Blog</p><p>Brak wpisów.</p></section></main>
 <footer>© 2026</footer>
 <script>
 (function(){
-var hero=document.getElementById('hero');
-var wrap=document.getElementById('squares');
-var squares=[];
-var mouse={x:-9999,y:-9999,active:false};
-var smooth={x:-9999,y:-9999};
-var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function hash(n){var x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+var h=document.getElementById('h'),cv=document.getElementById('c'),x=cv.getContext('2d');
+var W=0,H=0,cells=[],tx=-999,ty=-999,mx=-999,my=-999,energy=0,raf=0,last=0;
+var cols=['#161b22','#0e4429','#006d32','#26a641','#39d353'];
+var hi=['#2d333b','#1a6b3c','#1f9d4d','#39d353','#7ee787'];
+function hash(n){var v=Math.sin(n*127.1)*43758.5;return v-Math.floor(v)}
 function build(){
-  wrap.innerHTML='';squares=[];
-  var step=15,size=11,bandGap=22;
-  var cols=Math.ceil(hero.clientWidth/step)+1;
-  var bandHeight=7*step+bandGap;
-  var bands=Math.ceil(hero.clientHeight/bandHeight)+1;
-  var greens=['#0e4429','#006d32','#26a641','#39d353'];
-  for(var b=0;b<bands;b++){
-    for(var c=0;c<cols;c++){
-      for(var r=0;r<7;r++){
-        var d=document.createElement('div');
-        d.className='square';
-        var x=8+c*step;
-        var y=8+b*bandHeight+r*step;
-        var v=hash(b*10000+c*37+r*101);
-        var level=0;
-        if(v>0.72)level=1;
-        if(v>0.82)level=2;
-        if(v>0.90)level=3;
-        if(v>0.96)level=4;
-        d.style.left=x+'px';
-        d.style.top=y+'px';
-        d.style.background=level===0?(v>0.35?'#161b22':'#21262d'):greens[level-1];
-        wrap.appendChild(d);
-        squares.push({el:d,x:x+size/2,y:y+size/2,level:level,phase:hash(c*3+r*7+b)*6.28});
-      }
-    }
-  }
+ W=h.clientWidth;H=h.clientHeight;
+ var d=Math.min(window.devicePixelRatio||1,1.5);
+ cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+ cells=[];var step=15,nc=Math.ceil(W/step)+1,bh=7*step+22,nb=Math.ceil(H/bh)+1;
+ for(var b=0;b<nb;b++)for(var c=0;c<nc;c++)for(var r=0;r<7;r++){
+  var v=hash(b*9999+c*37+r*101),lv=v>.96?4:v>.9?3:v>.82?2:v>.72?1:0;
+  cells.push([8+c*step,8+b*bh+r*step,lv]);
+ }
+ draw();
 }
-function onMove(e){
-  var rect=hero.getBoundingClientRect();
-  var cx=(e.touches?e.touches[0].clientX:e.clientX);
-  var cy=(e.touches?e.touches[0].clientY:e.clientY);
-  mouse.x=cx-rect.left;
-  mouse.y=cy-rect.top;
-  if(smooth.x<-1000){smooth.x=mouse.x;smooth.y=mouse.y;}
-  mouse.active=true;
+function draw(){
+ x.fillStyle='#0d1117';x.fillRect(0,0,W,H);
+ for(var i=0;i<cells.length;i++){
+  var s=cells[i],dx=s[0]+5-mx,dy=s[1]+5-my,d2=dx*dx+dy*dy,f=0;
+  if(energy>0&&d2<13225){f=1-Math.sqrt(d2)/115;f=f*f*energy}
+  var sz=11+f*7,o=(sz-11)/2;
+  x.fillStyle=f>.45?hi[s[2]]:cols[s[2]];
+  x.beginPath();
+  if(x.roundRect)x.roundRect(s[0]-o,s[1]-o,sz,sz,2);else x.rect(s[0]-o,s[1]-o,sz,sz);
+  x.fill();
+ }
 }
-hero.addEventListener('mousemove',onMove);
-hero.addEventListener('touchmove',onMove,{passive:true});
-hero.addEventListener('mouseleave',function(){mouse.active=false;});
-var resizeTimer=null;
-window.addEventListener('resize',function(){clearTimeout(resizeTimer);resizeTimer=setTimeout(build,150);});
+function loop(){
+ raf=0;mx+=(tx-mx)*.18;my+=(ty-my)*.18;energy*=.94;draw();
+ if(energy>.02||Math.abs(tx-mx)>.5||Math.abs(ty-my)>.5)raf=requestAnimationFrame(loop);
+ else{energy=0;draw()}
+}
+function move(e){
+ var now=performance.now();if(now-last<16)return;last=now;
+ var r=h.getBoundingClientRect(),p=e.touches?e.touches[0]:e;
+ tx=p.clientX-r.left;ty=p.clientY-r.top;
+ if(mx<-100){mx=tx;my=ty}
+ energy=1;if(!raf)raf=requestAnimationFrame(loop);
+}
+h.addEventListener('mousemove',move);
+h.addEventListener('touchmove',move,{passive:true});
+var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(build,150)});
 build();
-function frame(t){
-  if(!mouse.active){
-    mouse.x=hero.clientWidth*(0.5+Math.sin(t*0.00045)*0.38);
-    mouse.y=hero.clientHeight*(0.5+Math.cos(t*0.00065)*0.36);
-    if(smooth.x<-1000){smooth.x=mouse.x;smooth.y=mouse.y;}
-  }
-  smooth.x+=(mouse.x-smooth.x)*0.12;
-  smooth.y+=(mouse.y-smooth.y)*0.12;
-  var radius=115;
-  for(var i=0;i<squares.length;i++){
-    var s=squares[i];
-    var dx=s.x-smooth.x;
-    var dy=s.y-smooth.y;
-    var dist=Math.sqrt(dx*dx+dy*dy);
-    var force=Math.max(0,1-dist/radius);
-    force=force*force*(3-2*force);
-    var idle=reduced?0:Math.sin(t*0.0012+s.phase)*0.02;
-    var scale=1+force*0.7+idle;
-    var push=force*6;
-    var tx=dist>0.01?(dx/dist)*push:0;
-    var ty=dist>0.01?(dy/dist)*push:0;
-    var bright=1+force*(s.level>0?0.95:0.6);
-    s.el.style.transform='translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) scale('+scale.toFixed(3)+')';
-    s.el.style.filter='brightness('+bright.toFixed(2)+')';
-    s.el.style.boxShadow=force>0.3?'0 0 '+(force*7).toFixed(1)+'px rgba(57,211,83,'+(force*0.45).toFixed(2)+')':'none';
-  }
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
 })();
 </script>
 </body>
