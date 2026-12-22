@@ -307,7 +307,57 @@ void shouldVerifyCountryCode(String code, boolean expected) {
 <h3>Podsumowanie</h3>
 <p>Nazwa testu to pierwsza linia dokumentacji i pierwszy komunikat przy awarii. Wzorzec „co powinno się wydarzyć + w jakich warunkach”, styl given/when/then wewnątrz testu, <code>@DisplayName</code> do raportów i testy parametryzowane zamiast kopiowania sprawiają, że zestaw testów czyta się jak specyfikacja — a o to chodzi.</p>
 <p>Źródła: <a href="https://docs.junit.org/current/user-guide/">https://docs.junit.org/current/user-guide/</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/10/testowanie-aplikacji.html">Czytaj na Blogspocie</a></p></section>
-<section class="card"><p class="meta">30 września 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/09/testowanie-mikro-serwisow.html">Budowanie mikro serwisów -porady</a></h2><div><p>W tej notce opisze kilka ciekawych rozwiązań, które ułatwiają pisanie, testowanie i&nbsp; wsparcie obsługi mikro serwisów.</p><span><a name='more'></a></span><h2 style="text-align: left;">Odporne mikro serwisy (resilient microservces)</h2><h3 style="text-align: left;">Kontrakty</h3><div><p>Podejście typu: Consumer-Driven Contracts</p><p><br /></p><p></p><div class="separator" style="clear: both; text-align: center;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhzKIvSC6hqwrJ-tLQJTXz9x3c6gnHEwRRcyd1mDZngaSKLDWr7soS4FPKeibYH9ezcAiIaP9z50zQMHtV7K_da_YAuZfhxVy0OR3KZn6EVz_AdhYr-1LLjb5Hqili8aMyEDkideaH3zwDN/" style="margin-left: 1em; margin-right: 1em;"><img alt="" data-original-height="562" data-original-width="664" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhzKIvSC6hqwrJ-tLQJTXz9x3c6gnHEwRRcyd1mDZngaSKLDWr7soS4FPKeibYH9ezcAiIaP9z50zQMHtV7K_da_YAuZfhxVy0OR3KZn6EVz_AdhYr-1LLjb5Hqili8aMyEDkideaH3zwDN/s16000/image.png" /></a></div><br />Definicje:<p></p><b>Dostawca&nbsp;</b>(Provider) -serwis, który wystawia API/ wysyła wiadomości<p></p><p><b>Konsument</b>(Consumer) -serwis odbierający wiadomości od Producenta/nasłuchuje czy Producent nie wysyła wiadomości</p><p><b>Kontrakt&nbsp;</b>jest umową pomiędzy producentem i konsumentem na temat tego w jaki sposób API . wiadomości wysyłane mają wyglądać (jaka ma być ich struktura)</p><p>Kontrakty możemy definiować na przykład w: WSDL, YML</p><p><br /></p><h2 style="text-align: left;">Rest API w Springu</h2><p>Pojęcia, które należy znać:</p><p>Path variable</p><p>Response Entity</p><p>Query Params</p><p><br /></p><h3><br /></h3><h2 style="text-align: left;">Testy</h2><div><p>&nbsp;Piramida pokazująca jak powinna wyglądać ilość każdego z typów testów.</p><div class="separator" style="clear: both; text-align: center;"><br /></div><div class="separator" style="clear: both; text-align: center;"><br /></div><div class="separator" style="clear: both; text-align: center;"><br /></div><div class="separator" style="clear: both; text-align: center;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4ioqKwjX9p7DzcMUWSb6awPAc_jDoatS4NSB1jcet_pBtPEjK3kjXt6FdKvWDwsafrB1QQctm_5g2bUnN48bWheM84u5QtNtMzC1fIEaP_nmto0-aOFnC3RnnXOC1OdpUij7sJePMXnIm/" style="margin-left: 1em; margin-right: 1em;"><img alt="" data-original-height="330" data-original-width="377" height="240" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4ioqKwjX9p7DzcMUWSb6awPAc_jDoatS4NSB1jcet_pBtPEjK3kjXt6FdKvWDwsafrB1QQctm_5g2bUnN48bWheM84u5QtNtMzC1fIEaP_nmto0-aOFnC3RnnXOC1OdpUij7sJePMXnIm/" width="274" /></a></div><p><br /></p><p><br /></p><p><br /></p><p>Testy kompatybilności wstecznej serwisu</p><p>Testy zmian w struktutrze bazy danych.</p></div><p><br /></p></div><h3 style="text-align: left;">Wdrożenie aplikacji</h3><div>Deployment pipline example with Spinnaker</div><h3 style="text-align: left;"><br /></h3><h3><br />Distributed Tracing<br /><div style="text-align: left;"><h3 style="text-align: left;">Logging</h3>Kibana -Narzędzie do wyświetlania logów<br /><br /></div></h3><h3 style="text-align: left;"><br />Metrics and alerting</h3><div>Zipkin pokazuje w jaki sposób serwisy komunikują się ze sobą.</div><div><br /></div><div><br /></div><p><br /></p><p><br /></p><p><br /></p><p><br /></p><p>src:&nbsp;</p><p></p><ol style="text-align: left;"><li>https://martinfowler.com/articles/consumerDrivenContracts.html</li><li><a href="https://www.youtube.com/watch?v=5YaRDUVac9c">"Building Resilient Microservices" wideo</a>&nbsp;</li><li><a href="https://bettersoftwaredesign.pl/episodes/13">O architekturze mikroserwisowej z Kubą Nabrdalikiem</a></li></ol><p></p><p><br /></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/09/testowanie-mikro-serwisow.html">Czytaj na Blogspocie</a></p></section>
+<section class="card"><p class="meta">30 września 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/09/testowanie-mikro-serwisow.html">Budowanie mikroserwisów — kontrakty, testy i obserwowalność</a></h2><div><p>Mikroserwisy obiecują niezależne wdrożenia i skalowanie, ale płaci się za nie złożonością rozproszoną: zamiast wywołania metody masz wywołanie sieciowe, które może się spóźnić, zgubić albo zwrócić coś innego, niż oczekiwałeś. W tej notce zebrałem rozwiązania, które ułatwiają pisanie, testowanie i obsługę mikroserwisów — tak, żeby niezależność zespołów nie zamieniła się w niezależne awarie.</p>
+<h3>Odporne mikroserwisy (resilient microservices)</h3>
+<p>Odporność zaczyna się od założenia, że sąsiedni serwis czasem nie odpowiada. Na wywołania sieciowe ustawiaj timeouty (bez timeoutu jedno zawieszone połączenie potrafi zablokować pulę wątków), ponawiaj tylko operacje idempotentne i z rosnącym odstępem (retry z backoffem), a po serii błędów odcinaj wywołania circuit breakerem, zamiast dobijać leżący serwis. W ekosystemie Springa te mechanizmy daje Resilience4j.</p>
+<h3>Kontrakty: Consumer-Driven Contracts</h3>
+<p>Gdy serwisy wdrażane są niezależnie, największym ryzykiem jest cicha zmiana API: dostawca zmienia nazwę pola, a konsument dowiaduje się o tym na produkcji. Podejście Consumer-Driven Contracts odwraca kolejność: to konsument zapisuje, czego naprawdę potrzebuje, a dostawca w swoim CI weryfikuje, czy nadal to spełnia.</p>
+<p>Definicje:</p>
+<ul><li><strong>Dostawca (Provider)</strong> — serwis, który wystawia API lub wysyła wiadomości.</li><li><strong>Konsument (Consumer)</strong> — serwis, który korzysta z API dostawcy albo odbiera jego wiadomości.</li><li><strong>Kontrakt</strong> — umowa między dostawcą a konsumentem co do kształtu komunikacji: ścieżek, parametrów, nagłówków i struktury odpowiedzi lub wiadomości.</li></ul>
+<p>Kontrakty opisuje się m.in. w OpenAPI (YAML) dla REST, a do testów kontraktowych służą narzędzia takie jak Pact albo Spring Cloud Contract. Przykładowy test konsumenta w Pact (Java/JUnit 5) zapisuje oczekiwanie, które potem weryfikuje dostawca:</p>
+<pre><code>@ExtendWith(PactConsumerTestExt.class)
+@PactTestFor(providerName = "country-service")
+class CountryClientContractTest {
+
+    @Pact(consumer = "portal")
+    V4Pact countryByCode(PactDslWithProvider builder) {
+        return builder
+            .given("kraj PL istnieje")
+            .uponReceiving("zapytanie o kraj PL")
+                .path("/countries/PL")
+                .method("GET")
+            .willRespondWith()
+                .status(200)
+                .body(newJsonBody(o -&gt; o.stringType("code", "PL")
+                                       .stringType("name")).build())
+            .toPact(V4Pact.class);
+    }
+}</code></pre>
+<p>Wygenerowany kontrakt trafia do brokera (Pact Broker), a pipeline dostawcy odtwarza zapisane zapytania na prawdziwym serwisie. Dzięki temu dostawca może swobodnie zmieniać pola, których nikt nie używa, a zmiana łamiąca konsumenta wykrywa się w buildzie, nie na produkcji. Bramka <code>can-i-deploy</code> odpowiada przed wdrożeniem na pytanie, czy nowa wersja jest zgodna z tym, co działa w środowisku docelowym.</p>
+<h3>REST API w Springu</h3>
+<p>Pojęcia, które należy znać, pisząc API w Spring MVC/WebFlux:</p>
+<ul><li><strong>Path variable</strong> — parametr w ścieżce URL, np. <code>GET /countries/{code}</code>; w kodzie <code>@PathVariable String code</code>.</li><li><strong>Query params</strong> — parametry po znaku zapytania, np. <code>?page=0&amp;size=20</code>; w kodzie <code>@RequestParam</code>.</li><li><strong>ResponseEntity</strong> — odpowiedź wraz ze statusem i nagłówkami, gdy samo ciało nie wystarcza:</li></ul>
+<pre><code>@GetMapping("/countries/{code}")
+ResponseEntity&lt;CountryDto&gt; byCode(@PathVariable String code) {
+    return repository.findByCode(code)
+        .map(ResponseEntity::ok)
+        .orElseGet(() -&gt; ResponseEntity.notFound().build());
+}</code></pre>
+<p>Do tego dochodzą: walidacja wejścia (<code>@Valid</code>), spójny format błędów (RFC 9457 Problem Details, w Springu <code>ProblemDetail</code>) i wersjonowanie API tak, by stare wersje działały równolegle z nowymi, dopóki konsumenci nie przejdą na nowe.</p>
+<h3>Testy</h3>
+<p>Piramida testów pokazuje, ile powinno być testów każdego typu: najwięcej szybkich testów jednostkowych, mniej integracyjnych, a najmniej wolnych testów end-to-end. W mikroserwisach piramida ma dodatkową warstwę — testy kontraktowe między jednostkowymi a E2E, bo to one zastępują większość testów „stawiamy wszystko i klikamy”.</p>
+<ul><li><strong>Testy jednostkowe</strong> — logika serwisu w izolacji, zależności zastąpione stubami.</li><li><strong>Testy kontraktowe</strong> — zgodność z konsumentami/dostawcami, bez stawiania całego systemu.</li><li><strong>Testy integracyjne</strong> — serwis z prawdziwą bazą (np. Testcontainers) i brokerem wiadomości.</li><li><strong>Testy E2E</strong> — tylko krytyczne ścieżki biznesowe, na wdrożonym środowisku.</li></ul>
+<p>Osobno warto mieć testy kompatybilności wstecznej serwisu (stary konsument nadal działa po zmianie) oraz testy migracji struktury bazy danych — migracje pisz tak, by stara i nowa wersja kodu działały na tym samym schemacie w trakcie wdrożenia (expand–contract).</p>
+<h3>Wdrożenie aplikacji</h3>
+<p>Pipeline wdrożeniowy (CI/CD) powinien budować artefakt raz i promować go przez środowiska, a nie przebudowywać na każde z nich. Oryginalna notatka wskazywała Spinnakera jako przykład narzędzia do deploymentu; dziś równie często spotkasz Argo CD (GitOps na Kubernetesie) albo pipeline'y GitHub Actions/GitLab CI z wdrożeniem canary lub blue-green, które pozwalają cofnąć zmianę w minuty, a nie w godziny.</p>
+<h3>Obserwowalność: logi, metryki, tracing</h3>
+<p>W monolicie awarię widać w jednym stack trace'ie. W mikroserwisach jedno żądanie przechodzi przez kilka serwisów, więc potrzebujesz trzech filarów obserwowalności:</p>
+<ul><li><strong>Logging</strong> — logi strukturalne (JSON) z identyfikatorem korelacji, zbierane centralnie; do ich przeszukiwania służy np. Kibana (stack ELK) albo Grafana Loki.</li><li><strong>Metrics and alerting</strong> — metryki (liczba żądań, błędy, opóźnienia — tzw. RED) i alerty na ich podstawie, np. Prometheus + Grafana. Alertuj na objawy widoczne dla użytkownika, nie na każdy skok CPU.</li><li><strong>Distributed Tracing</strong> — ślad żądania przez serwisy: Zipkin pokazuje, w jaki sposób serwisy komunikują się ze sobą i gdzie żądanie spędza czas. Dziś standardem instrumentacji jest OpenTelemetry (neutralny wobec dostawcy), a Zipkin, Jaeger czy Grafana Tempo są backendami, do których te dane trafiają. Kontekst propaguje się nagłówkiem W3C <code>traceparent</code>, a ten sam trace ID warto wpisywać do logów, żeby z logu przejść wprost do trace'a.</li></ul>
+<h3>Na co uważać</h3>
+<ul><li>Nie zaczynaj od mikroserwisów. Dobrze poukładany monolit (modularny) jest tańszy; dziel, gdy zespoły albo skalowanie naprawdę tego wymagają, inaczej dostaniesz „rozproszony monolit” — najgorsze z obu światów.</li><li>Współdzielona baza danych między serwisami zabija niezależność wdrożeń. Każdy serwis powinien mieć własne dane, a komunikować się przez API lub zdarzenia.</li><li>Retry bez limitu i bez backoffu potrafi dobić serwis, który właśnie się podnosi (retry storm). Ograniczaj liczbę prób i dodawaj losowy jitter.</li><li>Kontrakt testuje kształt komunikacji, nie logikę biznesową. Nie zastępuje testów jednostkowych ani E2E krytycznych ścieżek.</li><li>Logi bez trace ID i metryki bez alertów to tylko koszty. Obserwowalność ma odpowiadać na pytanie „co się dzieje z żądaniem użytkownika”, a nie zbierać wszystko.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Odporne mikroserwisy stoją na czterech nogach: kontrakty konsumenta chronią API przed cichymi zmianami, piramida testów z warstwą kontraktową trzyma jakość bez stawiania całego systemu, pipeline wdraża ten sam artefakt z możliwością szybkiego cofnięcia, a logi, metryki i tracing (OpenTelemetry) pozwalają zobaczyć żądanie w poprzek serwisów. Bez tych elementów niezależne wdrożenia są tylko niezależnymi awariami.</p>
+<p>Źródła: <a href="https://martinfowler.com/articles/consumerDrivenContracts.html">https://martinfowler.com/articles/consumerDrivenContracts.html</a>, <a href="https://www.youtube.com/watch?v=5YaRDUVac9c">https://www.youtube.com/watch?v=5YaRDUVac9c</a>, <a href="https://bettersoftwaredesign.pl/episodes/13">https://bettersoftwaredesign.pl/episodes/13</a>, <a href="https://docs.pact.io/">https://docs.pact.io/</a>, <a href="https://opentelemetry.io/docs/">https://opentelemetry.io/docs/</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/09/testowanie-mikro-serwisow.html">Czytaj na Blogspocie</a></p></section>
 <section class="card"><p class="meta">22 września 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/09/java-jdk-15-co-nowego.html">Instalacja Javy — JDK 25 LTS krok po kroku</a></h2><div><p>Oryginalny wpis z września 2020 opisywał nowości JDK 15. Dziś (grudzień 2026) JDK 15 dawno nie dostaje poprawek bezpieczeństwa, więc zamiast instalować je, warto zainstalować aktualną wersję LTS (Long-Term Support). Nowa wersja Javy wychodzi co pół roku, ale tylko co czwarta — co dwa lata — dostaje wieloletnie wsparcie. Najnowszą wersją LTS jest <strong>Java 25</strong> (premiera 16 września 2025; poprzednie LTS to 21, 17, 11 i 8). To ją instalujemy do nowych projektów; starszą wersję LTS wybieramy tylko, gdy wymaga tego projekt lub biblioteka.</p>
 <h3>Którą dystrybucję wybrać</h3>
 <p>OpenJDK to projekt open source, który publikuje kod źródłowy, a nie instalatory. Instalujemy więc gotowy build: najprostszy wybór to <strong>Eclipse Temurin</strong> (Eclipse Adoptium) — darmowy także komercyjnie, z instalatorami na Windows, macOS i Linuksa oraz wsparciem Javy 25 co najmniej do września 2031. Alternatywy to pakiety dystrybucji Linuksa, Amazon Corretto czy Oracle JDK. Do programowania potrzebujesz <strong>JDK</strong> (z kompilatorem <code>javac</code>), a nie samego JRE.</p>
@@ -337,7 +387,115 @@ javac -version</code></pre>
 <h3>Podsumowanie</h3>
 <p>Do nowego projektu instaluj Javę 25 LTS w dystrybucji Eclipse Temurin: jedną komendą przez winget, Homebrew lub apt, potem <code>java -version</code> i ustawione <code>JAVA_HOME</code>. JDK 15 zostaje historią — jego nowości (text blocks, records, sealed classes) są dziś codziennością, ale poprawek bezpieczeństwa już nie dostaje.</p>
 <p>Źródła: <a href="https://adoptium.net/temurin/releases/">https://adoptium.net/temurin/releases/</a>, <a href="https://openjdk.org/projects/jdk/25/">https://openjdk.org/projects/jdk/25/</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/09/java-jdk-15-co-nowego.html">Czytaj na Blogspocie</a></p></section>
-<section class="card"><p class="meta">30 sierpnia 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/08/programowanie-funkcyjne-z-uzyciem.html">Programowanie funkcyjne z użyciem Angulara i GraphQL</a></h2><div>Programowanie funkcyjne na przykładzie aplikacji CRUD pobierającej listę krajów i szczegółowe informacje o krajach.<span><a name='more'></a></span><div><br /><div><br />Pobieranie listy krajów:<br /><a href="https://countries-274616.ew.r.appspot.com/">https://countries-274616.ew.r.appspot.com</a></div><div><br /></div><div>REST:<br />Pobieranie szczegółowych informacji o krajach<br /><a href="https://restcountries.eu/rest/v2">https://restcountries.eu/rest/v2</a>Capital<br />Subregion<br />Timezones<br />Currencies<br />Translations<p></p></div><div><br /></div><div>Aplikacja i kod źródłowy jest dostępna tutaj:&nbsp;<a href="https://stackblitz.com/edit/jssample?file=src%2Fapp%2Fapi.service.ts">https://stackblitz.com/edit/jssample?file=src%2Fapp%2Fapi.service.ts</a></div><div><br /></div><div><br /></div><div>src:</div><div>1.&nbsp;<a href="https://www.telerik.com/blogs/graphql-angular-how-to-make-a-graphql-query">https://www.telerik.com/blogs/graphql-angular-how-to-make-a-graphql-query</a></div><div>2.&nbsp;<a href="https://www.apollographql.com/docs/angular/">https://www.apollographql.com/docs/angular/</a></div></div></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/08/programowanie-funkcyjne-z-uzyciem.html">Czytaj na Blogspocie</a></p></section>
+<section class="card"><p class="meta">30 sierpnia 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/08/programowanie-funkcyjne-z-uzyciem.html">Programowanie funkcyjne w Angularze z GraphQL — kraje przez Apollo i RxJS</a></h2><div><p>Programowanie funkcyjne w Angularze to w praktyce praca na strumieniach: dane płyną jako <code>Observable</code>, a Ty opisujesz transformacje operatorami (<code>map</code>, <code>filter</code>, <code>switchMap</code>), zamiast ręcznie przepisywać wartości między zmiennymi. Dobry przykład to aplikacja CRUD pobierająca listę krajów i szczegółowe informacje o krajach — dane pochodzą z API, zmieniają się w czasie, a widok ma za nimi nadążać bez imperatywnego „odświeżania”.</p>
+<p>Oryginalny przykład łączył dwa źródła: listę krajów z endpointu GraphQL oraz szczegóły (stolica, subregion, strefy czasowe, waluty, tłumaczenia) z REST-owego API krajów. Te konkretne adresy z 2020 roku już nie działają (restcountries.eu zostało wyłączone, a demo na appspot zniknęło), ale sam wzorzec jest aktualny — zmieniły się tylko narzędzia. Aktualnie (grudzień 2026) bieżący Angular to 22.3.x, a klient GraphQL to Apollo Angular 14.x (zgodny z Angularem 20–22 i Apollo Client 4.x).</p>
+<h3>GraphQL: pytasz dokładnie o to, czego potrzebujesz</h3>
+<p>Różnica względem REST: zamiast wielu endpointów jest jeden, a klient w zapytaniu wylicza pola, które chce dostać. Lista krajów to jedno zapytanie:</p>
+<pre><code>query Countries {
+  countries {
+    code
+    name
+    capital
+  }
+}</code></pre>
+<p>Szczegóły jednego kraju pobierasz tym samym endpointem, tylko z innym zestawem pól i zmienną — bez osobnego endpointu REST i bez pobierania pól, których widok nie pokazuje:</p>
+<pre><code>query Country($code: ID!) {
+  country(code: $code) {
+    name
+    capital
+    subregion
+    timezones
+    currencies
+    translations { pl }
+  }
+}</code></pre>
+<h3>Instalacja Apollo Angular</h3>
+<p>Najprościej schematem CLI, który dopisuje konfigurację do projektu:</p>
+<pre><code>ng add apollo-angular</code></pre>
+<p>Albo ręcznie pakietami:</p>
+<pre><code>npm install apollo-angular @apollo/client graphql</code></pre>
+<p>Endpoint i cache konfigurujesz raz, w <code>app.config.ts</code> (nowoczesne projekty są standalone, bez NgModule):</p>
+<pre><code>import { ApplicationConfig } from '@angular/core';
+import { provideApollo } from 'apollo-angular';
+import { HttpLink } from 'apollo-angular/http';
+import { InMemoryCache } from '@apollo/client/core';
+import { inject } from '@angular/core';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideApollo(() =&gt; {
+      const httpLink = inject(HttpLink);
+      return {
+        link: httpLink.create({ uri: 'https://example.com/graphql' }),
+        cache: new InMemoryCache(),
+      };
+    }),
+  ],
+};</code></pre>
+<h3>Zapytanie jako strumień</h3>
+<p>Serce podejścia funkcyjnego: <code>watchQuery</code> zwraca obiekt, którego <code>valueChanges</code> jest strumieniem RxJS. Wynik transformujesz operatorami i wystawiasz widokowi jako <code>Observable</code>, a subskrypcją zajmuje się <code>async</code> pipe w szablonie — bez ręcznego <code>subscribe</code> i bez zapominania o <code>unsubscribe</code>:</p>
+<pre><code>import { Component, inject } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
+import { Apollo, gql } from 'apollo-angular';
+import { map, Observable } from 'rxjs';
+
+const COUNTRIES = gql`
+  query Countries {
+    countries { code name capital }
+  }
+`;
+
+interface Country { code: string; name: string; capital: string; }
+
+@Component({
+  selector: 'app-countries',
+  standalone: true,
+  imports: [AsyncPipe],
+  template: `
+    @for (country of countries$ | async; track country.code) {
+      &lt;li&gt;{{ country.name }} — {{ country.capital }}&lt;/li&gt;
+    }
+  `,
+})
+export class CountriesComponent {
+  private readonly apollo = inject(Apollo);
+
+  readonly countries$: Observable&lt;Country[]&gt; = this.apollo
+    .watchQuery&lt;{ countries: Country[] }&gt;({ query: COUNTRIES })
+    .valueChanges.pipe(map(result =&gt; result.data?.countries ?? []));
+}</code></pre>
+<p><code>watchQuery</code> różni się od jednorazowego <code>query</code> tym, że zostaje „podpięte” pod cache Apollo: gdy mutacja zmieni dane kraju, strumień wyemituje zaktualizowaną listę sam, bez ponownego zapytania do sieci. Do jednorazowego pobrania (np. eksport) używaj <code>query</code>.</p>
+<h3>Szczegóły kraju i switchMap</h3>
+<p>Gdy użytkownik klika kolejne kraje, każde kliknięcie ma anulować poprzednie zapytanie o szczegóły — inaczej wolniejsza odpowiedź nadpisze szybszą i pokaże zły kraj. Do tego służy <code>switchMap</code>, najważniejszy operator w tego typu ekranach:</p>
+<pre><code>readonly selectedCode$ = new BehaviorSubject&lt;string&gt;('PL');
+
+readonly country$ = this.selectedCode$.pipe(
+  switchMap(code =&gt;
+    this.apollo.watchQuery&lt;{ country: CountryDetails }&gt;({
+      query: COUNTRY,
+      variables: { code },
+    }).valueChanges.pipe(map(r =&gt; r.data?.country)),
+  ),
+);</code></pre>
+<p>W Angularze 22 ten sam strumień możesz zamienić na sygnał przez <code>toSignal(...)</code> i czytać w szablonie jak zwykłą wartość — RxJS zostaje warstwą transportu, a sygnały warstwą widoku.</p>
+<h3>Mutacje, czyli CRUD do końca</h3>
+<p>CRUD to nie tylko odczyt. Mutacja GraphQL zmienia dane, a Apollo po odpowiedzi aktualizuje cache, więc obserwowana lista odświeża się sama — pod warunkiem, że w odpowiedzi mutacji poprosisz o <code>id</code> i zmienione pola:</p>
+<pre><code>this.apollo.mutate({
+  mutation: gql`
+    mutation UpdateCapital($code: ID!, $capital: String!) {
+      updateCountry(code: $code, capital: $capital) {
+        code
+        capital
+      }
+    }
+  `,
+  variables: { code: 'PL', capital: 'Warszawa' },
+}).subscribe();</code></pre>
+<h3>Na co uważać</h3>
+<ul><li>Nie subskrybuj ręcznie w komponencie, jeśli możesz użyć <code>async</code> pipe albo <code>toSignal</code> — ręczna subskrypcja bez odsubskrybowania to wyciek pamięci i podwójne zapytania.</li><li><code>async</code> pipe użyty kilka razy na tym samym strumieniu tworzy kilka subskrypcji. Przypisz wynik raz (<code>@if (countries$ | async; as countries)</code>) albo użyj <code>shareReplay</code>.</li><li>Typuj zapytania. <code>watchQuery&lt;any&gt;</code> działa, ale tracisz podpowiedzi i bezpieczeństwo refaktoryzacji; generuj typy z schematu GraphQL (GraphQL Code Generator) albo przynajmniej pisz interfejsy odpowiedzi, jak wyżej.</li><li>Cache Apollo domyślnie działa w trybie <code>cache-first</code>: świeże dane z serwera zobaczysz dopiero po mutacji albo <code>refetch</code>. Dla danych często zmienianych rozważ <code>cache-and-network</code>.</li><li>GraphQL nie zastępuje walidacji po stronie serwera. Klient może zapytać o dowolne pola ze schematu, więc autoryzację pól i limit głębokości zapytań ustawiasz na serwerze.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Funkcyjny styl w Angularze to strumienie zamiast zmiennych: <code>watchQuery</code> daje <code>Observable</code> wyników GraphQL, operatory RxJS (<code>map</code>, <code>switchMap</code>) opisują transformacje i anulowanie nieaktualnych zapytań, a <code>async</code> pipe lub sygnały łączą strumień z widokiem. GraphQL dokłada do tego zapytania dokładnie o potrzebne pola i cache, który sam odświeża obserwowane listy po mutacjach.</p>
+<p>Źródła: <a href="https://the-guild.dev/graphql/apollo-angular/docs/get-started">https://the-guild.dev/graphql/apollo-angular/docs/get-started</a>, <a href="https://the-guild.dev/graphql/apollo-angular/docs/data/queries">https://the-guild.dev/graphql/apollo-angular/docs/data/queries</a>, <a href="https://www.telerik.com/blogs/graphql-angular-how-to-make-a-graphql-query">https://www.telerik.com/blogs/graphql-angular-how-to-make-a-graphql-query</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/08/programowanie-funkcyjne-z-uzyciem.html">Czytaj na Blogspocie</a></p></section>
 <section class="card"><p class="meta">19 sierpnia 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/08/git-przydatne-komendy-do-codziennej.html">Git — przydatne komendy do codziennej pracy</a></h2><div><p>Git to system kontroli wersji, w którym na co dzień większość osób używa tylko kilku komend: <code>add</code>, <code>commit</code>, <code>push</code>, <code>pull</code>. Problem zaczyna się, gdy trzeba odłożyć niedokończoną pracę, połączyć commity, cofnąć błąd albo znaleźć, który commit zepsuł aplikację. Poniżej komendy, które naprawdę przydają się w codziennej pracy — pogrupowane według sytuacji, a nie alfabetycznie.</p>
 <h3>Codzienna podstawa</h3>
 <pre><code>git status                 # co się zmieniło, co jest w stagingu
@@ -600,59 +758,117 @@ names.subscribe(
 4. W konsoli Windows wpisujemy polecenie:&nbsp;<span style="background-color: #eeeeee; color: #111111; font-family: Courier New, Courier, monospace;">taskkill /PID 1234 -F</span></h4>
 Jeżeli proces został poprawnie zabity pownien w konsoli pojawić się komunikat:<br />
 SUCCESS: The process with PID &lt;numer Process Id&gt; has been terminated.<div><br /></div><div><br /></div><h3 style="text-align: left;">Opcja z linii poleceń.&nbsp;</h3><div>Wpisujemy komendę odpowiadającą za wyszukanie numeru PID używającego portu:</div><div><span style="background-color: #cccccc; font-family: courier;">netstat -ano | find "8080" </span>lub inny port, który jest zablokowany. Znajdujemy odpowiedni PID i zabijamy proces komendą :<h4><span style="background-color: #eeeeee; color: #111111; font-family: Courier New, Courier, monospace;">taskkill /PID 1234 -F</span></h4><div><span style="background-color: #eeeeee; color: #111111; font-family: Courier New, Courier, monospace;"><br /></span></div><div><span style="background-color: #eeeeee; color: #111111; font-family: Courier New, Courier, monospace;">reference:<br />https://mkyong.com/linux/linux-which-application-is-using-port-8080/</span></div><div><br /></div></div></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/04/jak-zamknac-proces-nasluchujacym-na.html">Czytaj na Blogspocie</a></p></section>
-<section class="card"><p class="meta">28 marca 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/03/interfejsy-funkcjonalne-wprowadzone-w.html">Interfejsy funkcjonalne wprowadzone w Java 8</a></h2><div><div style="background-color: white; font-family: Verdana, Geneva, sans-serif; font-size: 13.2px;">
-Interfejs funkcjonalny jest interfejsem posiadającym przynajmniej jedną metodę abstrakcyjną (single abstract method). W omawianym interfejsie możesz zdefiniować wiele metod abstrakcyjnych i statycznych. Przykład Interfejsu funkcjonalnego:</div>
-<div style="background-color: white; font-family: Verdana, Geneva, sans-serif; font-size: 13.2px;">
-<a href="https://docs.oracle.com/javase/8/docs/api/java/lang/Comparable.html" style="color: dimgrey; text-decoration-line: none;">Comparable</a>&nbsp;-przykład użycia:&nbsp;<a href="https://howtodoinjava.com/java/collections/java-comparable-interface/" style="color: dimgrey; text-decoration-line: none;">https://howtodoinjava.com/java/collections/java-comparable-interface/</a></div>
-<div style="background-color: white; font-family: Verdana, Geneva, sans-serif; font-size: 13.2px;">
-<a href="https://docs.oracle.com/javase/8/docs/api/java/lang/Runnable.html" style="color: dimgrey; text-decoration-line: none;">Runnable</a>,</div>
-<div style="background-color: white; font-family: Verdana, Geneva, sans-serif; font-size: 13.2px;">
-<a href="https://docs.oracle.com/javase/8/docs/api/index.html?java/util/concurrent/Callable.html" style="color: dimgrey; text-decoration-line: none;">Callable</a>,</div>
-<div style="background-color: white; font-family: Verdana, Geneva, sans-serif; font-size: 13.2px;">
-<a href="https://docs.oracle.com/javase/8/docs/api/java/awt/event/ActionListener.html" style="color: dimgrey; text-decoration-line: none;">ActionListener</a></div>
-<div style="background-color: white; font-family: Verdana, Geneva, sans-serif; font-size: 13.2px;">
-<br /></div>
-<div style="background-color: white; font-family: Verdana, Geneva, sans-serif; font-size: 13.2px;">
-java.util.function jest pakietem, który zawiera predefiniowane interfejsy.</div>
-<div style="background-color: white; font-family: Verdana, Geneva, sans-serif; font-size: 13.2px;">
-<h4 style="margin: 0px; position: relative;">
-<b>4.1 Predicate&nbsp;</b></h4>
-</div>
-<div style="background-color: white; font-family: Verdana, Geneva, sans-serif; font-size: 13.2px;">
-Funkcja matematyczna, która zwraca wartość prawda fałsz. w zależności czy warunek zostanie spełniony lub nie. Czyli jest to metoda zwracająca wartość boolean.<br />- Predicate jest interfejsem funkcjonalnym wprowadzonym od Java 1.8<br />- interfejs zawiera tylko jedną metodę test(), która przyjmuje jedną wartość, wykonuje sprawdzenie na podstawie przesłanego warunku i&nbsp; zwraca wartość boolean.<br /><a name='more'></a><br /><br />package functional.staticMethods;<br />import java.util.function.Predicate;<br /><br />przykład implementacji interfejsu funkcjonalnego Predicate&nbsp; przyjmującego parametr generyczny typu Integer<br /><br />public class PredicateSampleInt {<br />&nbsp; public static void main(String[] args) {<br />&nbsp; &nbsp; Predicate&lt;Integer&gt; p = i -&gt; i&gt;10;<br />&nbsp; &nbsp; System.out.println(p.test(100));<br />&nbsp; &nbsp; System.out.println(p.test(9));&nbsp;</div>
-<div style="background-color: white; font-family: Verdana, Geneva, sans-serif; font-size: 13.2px;">
-&nbsp; }<br /><br />inny przykład implementacji Predicate przyjmującego parametr generyczny typu String<br /><br /><div>
-public class PredicateSampleString {<br />&nbsp; public static void main(String[] args) {<br />&nbsp; &nbsp; Predicate&lt;String&gt; p = s -&gt; s&gt;5;<br />&nbsp; &nbsp; System.out.println(p.test("Ala ma kota));<br />&nbsp; &nbsp; System.out.println(p.test("Kot));&nbsp;</div>
-<div>
-&nbsp; }<br /><br /><div>
-inny przykład implementacji Predicate przyjmującego parametr generyczny typu Collection<br /><br /><div>
-public class PredicateSampleString {<br />&nbsp; public static void main(String[] args) {<br />ArrayList a = new ArrayList&lt;&gt;{};<br />a.add("a");<br />&nbsp; &nbsp; Predicate&lt;Collection&gt; p = c-&gt; c.isEmpty();<br />&nbsp; &nbsp; System.out.println(p.test(p(1));<br />&nbsp; &nbsp; System.out.println(p.test(3));&nbsp;</div>
-<div>
-&nbsp; }&nbsp;</div>
-</div>
-<div>
-<br />istnieje również możliwość łączenia predykatów:<br />-negaca&nbsp;<span style="font-family: &quot;Courier New&quot;, Courier, monospace;">p1.negate()</span><br />-koniunkcja&nbsp;<span style="font-family: &quot;Courier New&quot;, Courier, monospace;">p1.and(p2)</span><br />-alternatywa&nbsp;<span style="font-family: &quot;Courier New&quot;, Courier, monospace;">p1.or(p2)</span></div><div><span style="font-family: &quot;Courier New&quot;, Courier, monospace;"><br /></span></div><div><div class="separator" style="clear: both; text-align: center;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjZ8ScRsqbacpTzzMHeM-cGuaSa-pqCOzrUmSvUIJOcSBCfF-ZRfJ6s1XHWEBkRRpg9m1SlyGF3rgKNDxfl7Ci-gw07IflxlH5d7MFMxDIgoXyoD0IyLXYtf-uQqbqe7IzsmG51fmtHbhzk/s772/java+se+9+built+in+functional+interfaces.JPG" imageanchor="1" style="margin-left: 1em; margin-right: 1em;"><img border="0" data-original-height="399" data-original-width="772" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjZ8ScRsqbacpTzzMHeM-cGuaSa-pqCOzrUmSvUIJOcSBCfF-ZRfJ6s1XHWEBkRRpg9m1SlyGF3rgKNDxfl7Ci-gw07IflxlH5d7MFMxDIgoXyoD0IyLXYtf-uQqbqe7IzsmG51fmtHbhzk/s16000/java+se+9+built+in+functional+interfaces.JPG" /></a></div><br /><span style="font-family: &quot;Courier New&quot;, Courier, monospace;"><br /></span></div><div><span style="font-family: &quot;Courier New&quot;, Courier, monospace;"><br /></span></div><div><span style="font-family: &quot;Courier New&quot;, Courier, monospace;">src:&nbsp;https://learn.oracle.com/ols/course/prepare-for-java-se-certification/82508/79482/124478</span></div><div><span style="font-family: &quot;Courier New&quot;, Courier, monospace;"><br /></span></div>
-</div>
-</div>
-</div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/03/interfejsy-funkcjonalne-wprowadzone-w.html">Czytaj na Blogspocie</a></p></section>
-<section class="card"><p class="meta">25 marca 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/03/roznice-miedzy-interfejsem-z-metoda.html">Różnice między interfejsem z metodą domyślną a klasą abstrakcyjną</a></h2><div><br />
-Poniżej przedstawiam listę różnic pomiędzy interfejsem z metodą domyślną a klasą abstrakcyjną w Java 1.8<br />
-<br />
-<b>Interfejs z metodą domyślną:</b><br />
-1. Wewnątrz interfejsu każda zmienna jest zawsze <span style="font-family: Courier New, Courier, monospace;">public static final </span>nie można zadeklarować instancji zmiennej.<br />
-2. Interfejs nie przechowuje stanu obiektu<br />
-3. Wewnątrz interfejsu nie można deklarować konstruktora<br />
-4. Wewnątrz interfejsu nie można deklarować instancji oraz bloków statycznych (static blocks)<br />
-5. Interfejs funkcjonalny z metodą domyślną może zawierać wyrażenia lambda<br />
-6. Wewnątrz interfejsu nie można nadpisywać metod klasy obiektowej (object class methods)<br />
-<br />
-<b>Klasa abstrakcyjna:</b><br />
-1. Wewnątrz klasy abstrakcyjnej można deklarować instancje zmiennych, które są wymagane w klasach dziedziczących.<br />
-2. Klasa abstrakcyjna może przechowywać stan obiektu<br />
-3. W klasie abstrakcyjnej można deklarować konstruktory<br />
-4. W klasie abstrakcyjnej można deklarować instancje obiektu oraz bloki statyczne<br />
-5. Klasa abstrakcyjna nie może zawierać wyrażeń lambda<br />
-6. Wewnątrz klasy abstrakcyjnej możesz nadpisywać metody klasy obiektowej<div><br /></div><div class="separator" style="clear: both; text-align: center;"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiaBqInW9ZUcFPJGi3NC-FdNAvb5rvy0MFJKclh1WAu4vMAakxPn5IBeK3l1ax8dmQ-JMl7tI3ARyDI9-y5YA89ecBSjHwxsEXuEBBZl0mwjXh5ldrNo5Wpt80HDViHi6Qy2HcJWNRyjRgO/s704/java+se+9%252B+interfaces+summary.JPG" imageanchor="1" style="margin-left: 1em; margin-right: 1em;"><img border="0" data-original-height="393" data-original-width="704" height="358" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiaBqInW9ZUcFPJGi3NC-FdNAvb5rvy0MFJKclh1WAu4vMAakxPn5IBeK3l1ax8dmQ-JMl7tI3ARyDI9-y5YA89ecBSjHwxsEXuEBBZl0mwjXh5ldrNo5Wpt80HDViHi6Qy2HcJWNRyjRgO/w640-h358/java+se+9%252B+interfaces+summary.JPG" width="640" /></a></div><br /><div><br /></div><div>src:&nbsp;https://learn.oracle.com/ols/course/prepare-for-java-se-certification/82508/79482/124477</div></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/03/roznice-miedzy-interfejsem-z-metoda.html">Czytaj na Blogspocie</a></p></section>
+<section class="card"><p class="meta">28 marca 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/03/interfejsy-funkcjonalne-wprowadzone-w.html">Interfejsy funkcjonalne w Javie 8 — jedna metoda abstrakcyjna i Predicate w praktyce</a></h2><div><p>Interfejs funkcjonalny to interfejs posiadający <strong>dokładnie jedną</strong> metodę abstrakcyjną (Single Abstract Method, SAM). To ograniczenie jest celowe: dzięki niemu kompilator wie, którą metodę implementuje wyrażenie lambda, i może przyjąć lambdę wszędzie tam, gdzie oczekiwany jest taki interfejs. Poza tą jedną metodą abstrakcyjną interfejs może mieć dowolnie wiele metod domyślnych i statycznych — one nie psują „funkcyjności”.</p>
+<p>Uwaga na częsty błąd w notatkach: nie „przynajmniej jedna metoda abstrakcyjna” i nie „wiele metod abstrakcyjnych”. Druga metoda abstrakcyjna sprawia, że interfejs przestaje być funkcjonalny i lambda już się do niego nie przypisze. Pilnuje tego adnotacja <code>@FunctionalInterface</code> — warto ją stawiać na własnych interfejsach, bo błąd wychodzi przy kompilacji interfejsu, a nie dopiero u użytkowników:</p>
+<pre><code>@FunctionalInterface
+interface PriceCalculator {
+    BigDecimal calculate(BigDecimal base, BigDecimal taxRate);
+
+    default BigDecimal withVat(BigDecimal base) {
+        return calculate(base, new BigDecimal("0.23"));
+    }
+}</code></pre>
+<h3>Funkcyjne interfejsy, które już znasz</h3>
+<p>Java 8 nie wymyśliła interfejsów funkcjonalnych od zera — wiele istniejących interfejsów spełnia warunek SAM i od razu zaczęło działać z lambdami:</p>
+<ul><li><code>Comparable&lt;T&gt;</code> — jedna metoda <code>compareTo</code>; sortowanie przez <code>Comparator.comparing(...)</code> to ten sam pomysł.</li><li><code>Runnable</code> — jedna metoda <code>run</code>; zamiast klasy anonimowej piszesz <code>new Thread(() -&gt; doWork())</code>.</li><li><code>Callable&lt;V&gt;</code> — jedna metoda <code>call</code>, która w odróżnieniu od <code>Runnable</code> zwraca wynik i może rzucić wyjątek.</li><li><code>ActionListener</code> — jedna metoda <code>actionPerformed</code> (Swing).</li></ul>
+<p>Pakiet <code>java.util.function</code> zawiera natomiast predefiniowane interfejsy funkcyjne do codziennej pracy: <code>Predicate</code>, <code>Function</code>, <code>Consumer</code>, <code>Supplier</code> i operatory wraz z wersjami dwuargumentowymi. Szczegółowy przegląd tego pakietu jest w osobnym wpisie; tutaj skupimy się na <code>Predicate</code>, bo to na nim najlepiej widać ideę.</p>
+<h3>Predicate: funkcja zwracająca prawda/fałsz</h3>
+<p><code>Predicate&lt;T&gt;</code> to funkcja matematyczna, która dla podanej wartości zwraca <code>boolean</code> — odpowiada, czy warunek jest spełniony. Wprowadzony w Javie 8, ma jedną metodę abstrakcyjną <code>test()</code>, która przyjmuje jedną wartość, wykonuje sprawdzenie i zwraca wynik.</p>
+<p>Przykład dla parametru generycznego <code>Integer</code>:</p>
+<pre><code>import java.util.function.Predicate;
+
+public class PredicateSampleInt {
+    public static void main(String[] args) {
+        Predicate&lt;Integer&gt; p = i -&gt; i &gt; 10;
+        System.out.println(p.test(100)); // true
+        System.out.println(p.test(9));   // false
+    }
+}</code></pre>
+<p>Przykład dla <code>String</code> — uwaga, napisów nie porównujemy operatorem <code>&gt;</code>, tylko sprawdzamy np. długość:</p>
+<pre><code>Predicate&lt;String&gt; longerThan5 = s -&gt; s.length() &gt; 5;
+System.out.println(longerThan5.test("Ala ma kota")); // true
+System.out.println(longerThan5.test("Kot"));         // false</code></pre>
+<p>Przykład dla kolekcji — predykat przyjmuje kolekcję i sprawdza, czy jest pusta. Zwróć uwagę na typy generyczne zamiast surowego <code>Collection</code> i na to, że do <code>test</code> przekazujemy kolekcję, a nie liczbę:</p>
+<pre><code>List&lt;String&gt; names = new ArrayList&lt;&gt;();
+names.add("a");
+
+Predicate&lt;List&lt;String&gt;&gt; isEmpty = c -&gt; c.isEmpty();
+System.out.println(isEmpty.test(names));          // false
+System.out.println(isEmpty.test(List.of()));      // true</code></pre>
+<p>Ten sam predykat możesz zapisać referencją do metody: <code>Predicate&lt;List&lt;String&gt;&gt; isEmpty = List::isEmpty;</code> — to ta sama funkcja, tylko krócej.</p>
+<h3>Łączenie predykatów</h3>
+<p>Istnieje również możliwość łączenia predykatów metodami domyślnymi:</p>
+<ul><li>negacja: <code>p1.negate()</code></li><li>koniunkcja (i): <code>p1.and(p2)</code></li><li>alternatywa (lub): <code>p1.or(p2)</code></li></ul>
+<pre><code>Predicate&lt;Integer&gt; positive = i -&gt; i &gt; 0;
+Predicate&lt;Integer&gt; even = i -&gt; i % 2 == 0;
+
+Predicate&lt;Integer&gt; positiveEven = positive.and(even);
+Predicate&lt;Integer&gt; notPositive = positive.negate();
+
+List&lt;Integer&gt; numbers = List.of(-4, -3, 0, 1, 2, 3, 4);
+List&lt;Integer&gt; result = numbers.stream()
+        .filter(positiveEven)
+        .toList(); // [2, 4]</code></pre>
+<p>Łączenie działa leniwie i z krótkim spięciem: w <code>p1.and(p2)</code> drugi predykat nie wykona się, gdy pierwszy zwróci <code>false</code> — tak jak przy operatorze <code>&amp;&amp;</code>. Dzięki temu złożony warunek budujesz z małych, nazwanych kawałków, które da się testować osobno, zamiast jednego długiego <code>if</code> z pięcioma warunkami.</p>
+<h3>Gdzie predykaty spotkasz na co dzień</h3>
+<ul><li><code>Stream.filter(predicate)</code> — wybór elementów strumienia.</li><li><code>Collection.removeIf(predicate)</code> — usuwanie elementów spełniających warunek.</li><li><code>Files.find(...)</code> i wyszukiwanie w kolekcjach — warunek jako parametr zamiast osobnej pętli.</li><li>Walidacja: lista reguł jako <code>List&lt;Predicate&lt;Order&gt;&gt;</code>, sprawdzana w pętli albo strumieniem.</li></ul>
+<h3>Na co uważać</h3>
+<ul><li>Dokładnie jedna metoda abstrakcyjna. Metody domyślne i statyczne są dozwolone, druga abstrakcyjna — nie. Stawiaj <code>@FunctionalInterface</code>, żeby kompilator pilnował tego za Ciebie.</li><li>Metody <code>Object</code> (<code>equals</code>, <code>hashCode</code>, <code>toString</code>) zadeklarowane w interfejsie nie liczą się do limitu SAM — implementacja i tak dziedziczy je po <code>Object</code>.</li><li>Dla typów prymitywnych używaj <code>IntPredicate</code>, <code>LongPredicate</code>, <code>DoublePredicate</code> — <code>Predicate&lt;Integer&gt;</code> w gorącej pętli oznacza boxing każdej wartości.</li><li>Predykat powinien być czysty: bez efektów ubocznych i bez zmiany stanu. <code>filter</code> może wywołać go w nieoczekiwanej kolejności (zwłaszcza w strumieniu równoległym), a efekt uboczny w warunku to przepis na trudny błąd.</li><li>Nazywaj predykaty jak pytania: <code>isEmpty</code>, <code>positive</code>, <code>longerThan5</code>. Warunek czytany w <code>filter(...)</code> ma brzmieć jak zdanie.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Interfejs funkcjonalny to dokładnie jedna metoda abstrakcyjna plus dowolnie wiele metod domyślnych i statycznych — to ta jedna metoda pozwala przypisać lambdę. Stare interfejsy (<code>Runnable</code>, <code>Callable</code>, <code>Comparable</code>) zyskały dzięki temu drugie życie, a pakiet <code>java.util.function</code> dostarczył gotowe kształty. <code>Predicate</code> pokazuje ideę najlepiej: mały, nazwany warunek, który łączysz przez <code>and</code>/<code>or</code>/<code>negate</code> i przekazujesz do <code>filter</code> zamiast przepisywać pętle.</p>
+<p>Źródła: <a href="https://docs.oracle.com/javase/8/docs/api/java/util/function/Predicate.html">https://docs.oracle.com/javase/8/docs/api/java/util/function/Predicate.html</a>, <a href="https://dev.java/learn/lambdas/">https://dev.java/learn/lambdas/</a>, <a href="https://learn.oracle.com/ols/course/prepare-for-java-se-certification/82508/79482/124478">https://learn.oracle.com/ols/course/prepare-for-java-se-certification/82508/79482/124478</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/03/interfejsy-funkcjonalne-wprowadzone-w.html">Czytaj na Blogspocie</a></p></section>
+<section class="card"><p class="meta">25 marca 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/03/roznice-miedzy-interfejsem-z-metoda.html">Interfejs z metodą domyślną a klasa abstrakcyjna — różnice i kiedy co wybrać</a></h2><div><p>Od Javy 8 interfejs może mieć metody z implementacją (domyślne, <code>default</code>), więc pytanie „interfejs czy klasa abstrakcyjna?” przestało być oczywiste. Poniżej lista różnic między interfejsem z metodą domyślną a klasą abstrakcyjną — zasady z Javy 8 obowiązują do dziś, doszły tylko metody prywatne w interfejsach (Java 9) i klasy zapieczętowane (sealed, Java 17).</p>
+<h3>Interfejs z metodą domyślną</h3>
+<ol><li>Każda zmienna w interfejsie jest zawsze <code>public static final</code> — to stała, nie można zadeklarować pola instancji.</li><li>Interfejs nie przechowuje stanu obiektu.</li><li>W interfejsie nie można deklarować konstruktora.</li><li>W interfejsie nie ma bloków inicjalizacyjnych instancji ani statycznych (jest tylko inicjalizacja stałych).</li><li>Interfejs funkcjonalny (jedna metoda abstrakcyjna) może być implementowany wyrażeniem lambda — niezależnie od tego, ile ma metod domyślnych.</li><li>W interfejsie nie można nadpisywać metod klasy <code>Object</code> (<code>equals</code>, <code>hashCode</code>, <code>toString</code>) metodą domyślną.</li></ol>
+<pre><code>interface Named {
+    String name(); // metoda abstrakcyjna
+
+    default String greeting() {
+        return "Cześć, " + name();
+    }
+}</code></pre>
+<h3>Klasa abstrakcyjna</h3>
+<ol><li>W klasie abstrakcyjnej można deklarować pola instancji, także chronione (<code>protected</code>), używane przez klasy dziedziczące.</li><li>Klasa abstrakcyjna może przechowywać stan obiektu.</li><li>W klasie abstrakcyjnej można deklarować konstruktory — wywoływane przez <code>super(...)</code> z klas pochodnych.</li><li>W klasie abstrakcyjnej można deklarować bloki inicjalizacyjne instancji i statyczne.</li><li>Klasy abstrakcyjnej nie zaimplementujesz lambdą — lambda działa tylko dla interfejsu funkcjonalnego.</li><li>W klasie abstrakcyjnej możesz nadpisywać metody klasy <code>Object</code>.</li></ol>
+<pre><code>abstract class Animal {
+    protected final String name;
+
+    protected Animal(String name) {
+        this.name = name;
+    }
+
+    abstract String sound();
+
+    String introduce() {
+        return name + " mówi: " + sound();
+    }
+
+    @Override
+    public String toString() {
+        return "Animal[" + name + "]";
+    }
+}</code></pre>
+<h3>Zestawienie</h3>
+<table><thead><tr><th>Cecha</th><th>Interfejs</th><th>Klasa abstrakcyjna</th></tr></thead><tbody><tr><td>Stan (pola instancji)</td><td>nie, tylko stałe <code>public static final</code></td><td>tak</td></tr><tr><td>Konstruktor</td><td>nie</td><td>tak</td></tr><tr><td>Bloki inicjalizacyjne</td><td>nie</td><td>tak</td></tr><tr><td>Metody z implementacją</td><td>domyślne, statyczne, prywatne (Java 9+)</td><td>dowolne</td></tr><tr><td>Lambda</td><td>tak, gdy jedna metoda abstrakcyjna</td><td>nie</td></tr><tr><td>Nadpisywanie metod <code>Object</code></td><td>nie</td><td>tak</td></tr><tr><td>Ile można „odziedziczyć”</td><td>wiele interfejsów</td><td>jedną klasę</td></tr><tr><td>Widoczność członków</td><td><code>public</code> (pola i metody abstrakcyjne)</td><td>dowolna, w tym <code>protected</code> i <code>private</code></td></tr></tbody></table>
+<p>Ostatni wiersz tabeli jest w praktyce najważniejszy: klasa może implementować wiele interfejsów, ale dziedziczy tylko po jednej klasie. Dlatego interfejs opisuje <strong>zdolność</strong> („umie się porównać”, „umie się zamknąć”), a klasa abstrakcyjna <strong>wspólną bazę</strong> z stanem i zachowaniem dla rodziny klas.</p>
+<h3>Konflikt metod domyślnych</h3>
+<p>Gdy klasa implementuje dwa interfejsy z tą samą metodą domyślną, kompilator nie zgaduje — musisz nadpisać metodę i jawnie wybrać implementację:</p>
+<pre><code>interface A { default String hello() { return "A"; } }
+interface B { default String hello() { return "B"; } }
+
+class C implements A, B {
+    @Override
+    public String hello() {
+        return A.super.hello(); // jawny wybór
+    }
+}</code></pre>
+<p>Jeśli jedna implementacja jest bardziej szczegółowa (interfejs dziedziczy po drugim), wygrywa ona automatycznie. Metoda z klasy — także odziedziczona po klasie abstrakcyjnej — zawsze wygrywa z metodą domyślną interfejsu.</p>
+<h3>Kiedy co wybrać</h3>
+<ul><li><strong>Interfejs</strong>, gdy definiujesz kontrakt dla niepowiązanych klas, chcesz wielu implementacji, mockowania w testach albo lambd. Metody domyślne dokładaj, gdy możesz je wyrazić przez inne metody interfejsu (jak <code>greeting()</code> przez <code>name()</code>), a od Javy 9 wydzielaj wspólną logikę do metod prywatnych interfejsu.</li><li><strong>Klasę abstrakcyjną</strong>, gdy klasy pochodne dzielą stan, konstruktor i znaczną część implementacji, a hierarchia jest zamknięta i Twoja. Wzorzec template method (szkielet algorytmu w klasie bazowej, kroki w pochodnych) to klasyczny przykład.</li><li><strong>Sealed</strong> (Java 17+), gdy chcesz zamknąć hierarchię do znanej listy podklas — działa i z klasami, i z interfejsami, a kompilator pilnuje wyczerpującego <code>switch</code>.</li></ul>
+<h3>Na co uważać</h3>
+<ul><li>Metoda domyślna to nie miejsce na logikę wymagającą stanu — interfejs stanu nie ma, więc taka metoda szybko zamienia się w zgadywanie przez gettery. Jeśli potrzebujesz pól, to znak, że chcesz klasy abstrakcyjnej albo kompozycji.</li><li>Dodanie metody abstrakcyjnej do opublikowanego interfejsu łamie wszystkich implementatorów. Metoda domyślna jest bezpiecznym sposobem ewolucji API — po to ją wprowadzono.</li><li>Nie twórz hierarchii klas „na zapas”. Kompozycja (pole z obiektem pomocniczym) zwykle wygrywa z głębokim dziedziczeniem, a interfejs + kompozycja pokrywa większość przypadków, w których dawniej sięgało się po klasę abstrakcyjną.</li><li><code>protected</code> w klasie abstrakcyjnej to część API dla klas pochodnych — zmieniaj je tak ostrożnie jak publiczne.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Interfejs z metodą domyślną daje kontrakt i zachowanie bez stanu: stałe zamiast pól, brak konstruktora, wiele implementowanych interfejsów i lambdy, gdy metoda abstrakcyjna jest jedna. Klasa abstrakcyjna daje wspólną bazę: stan, konstruktor, bloki inicjalizacyjne i nadpisywanie metod <code>Object</code>, ale tylko jedną w hierarchii. Wybieraj interfejs dla zdolności i kontraktów, klasę abstrakcyjną dla rodziny klas ze wspólnym stanem — a konflikt metod domyślnych rozwiązuj jawnie przez <code>A.super.metoda()</code>.</p>
+<p>Źródła: <a href="https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html">https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html</a>, <a href="https://dev.java/learn/interfaces/">https://dev.java/learn/interfaces/</a>, <a href="https://learn.oracle.com/ols/course/prepare-for-java-se-certification/82508/79482/124477">https://learn.oracle.com/ols/course/prepare-for-java-se-certification/82508/79482/124477</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/03/roznice-miedzy-interfejsem-z-metoda.html">Czytaj na Blogspocie</a></p></section>
 <section class="card"><p class="meta">29 lutego 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/02/java-8-features.html">Nowe funkcje w Javie 8 — lambda, Stream API i java.time</a></h2><div><p>Wersja 8 Javy została wydana 18 marca 2014 roku i do dziś jest jedną z najważniejszych premier w historii języka: to ona wprowadziła programowanie funkcyjne do Javy. Zasadnicze zmiany, które weszły wraz z Java 8:</p>
 <ul><li>wyrażenia lambda,</li><li>interfejsy funkcyjne (functional interfaces),</li><li>domyślne i statyczne metody w interfejsach,</li><li>gotowe interfejsy funkcyjne: <code>Predicate</code>, <code>Function</code>, <code>Consumer</code>, <code>Supplier</code> (szczegóły w osobnym wpisie o interfejsach funkcyjnych),</li><li>referencje do metod i konstruktorów operatorem <code>::</code>,</li><li>Stream API,</li><li>nowe API daty i czasu (<code>java.time</code>),</li><li><code>Optional</code> — pojemnik na wartość, która może nie istnieć.</li></ul>
 <h3>1. Wyrażenia lambda</h3>
@@ -716,28 +932,51 @@ String name = user.map(User::name).orElse("gość");</code></pre>
 <h3>Podsumowanie</h3>
 <p>Java 8 zmieniła styl pisania w Javie: lambdy i referencje do metod usunęły boilerplate klas anonimowych, interfejsy funkcyjne i metody domyślne umożliwiły Stream API, a <code>java.time</code> i <code>Optional</code> uporządkowały daty i brak wartości. Wszystko to jest dziś fundamentem języka — kolejne wersje tylko ten fundament rozbudowują.</p>
 <p>Źródła: <a href="https://docs.oracle.com/javase/8/docs/technotes/guides/language/enhancements.html">https://docs.oracle.com/javase/8/docs/technotes/guides/language/enhancements.html</a>, <a href="https://dev.java/learn/lambdas/">https://dev.java/learn/lambdas/</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/02/java-8-features.html">Czytaj na Blogspocie</a></p></section>
-<section class="card"><p class="meta">6 lutego 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/02/angular-9-wydany.html">Angular 9 wydany</a></h2><div>Dziś została wydana kolejna wersja Angulara. Jakie zmiany niesie ze sobą nowa wersja:<br />
-<br />
-<h4>
-1. Ivy</h4>
-Najważniejsza zmiana: Angular jest teraz domyślnie kompilowany z użyciem Ivy. Ivy czyli nowy silnik renderujący strony internetowe. Dzięki niemu paczki nowo stworzonych aplikacji mogą zajmować mniej miejsca na dysku. Dzięki czemu aplikacja będzie szybciej otwierała się w przeglądarce użytkownika.<br />
-<h4>
-2. Ahead-of-time</h4>
-Przy uruchomieniu aplikacji za pomocą polecenia <span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;"><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace; font-style: italic;">ng serve </span><span style="font-family: inherit;"><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">zostanie wykonana kompilacja </span><a href="https://angular.io/guide/aot-compiler" style="font-family: &quot;courier new&quot;, courier, monospace;">ahead of time</a><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;"> zamiast </span><a href="https://levelup.gitconnected.com/just-in-time-jit-and-ahead-of-time-aot-compilation-in-angular-8529f1d6fa9d" style="font-family: &quot;courier new&quot;, courier, monospace;">just in time</a><span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;">. </span><span style="font-family: inherit;">Może to za sobą nieść inne odświeżanie aplikacji w trakcie jej tworzenia.</span></span></span><br />
-<h4>
-<span style="font-family: inherit;">3. Basic mode, full mode, strict mode</span></h4>
-<span style="font-family: inherit;">Możemy skonfigurować aplikację pod kątem sprawdzania nazw templatek. W jaki sposób ma się to odbywać. Funkcja ta była do tej pory <a href="https://angular.io/guide/template-syntax">dostępna</a>&nbsp;jednak teraz jest jeszcze bardziej <a href="https://next.angular.io/guide/template-typecheck">rozbudowana</a>. Mamy do dyspozycji: basic mode, full mode, strict mode za ich pomocą można definiować w jaki sposób Angular ma parsować templatki komponentów.</span><br />
-<h4>
-<span style="font-family: inherit;">4.&nbsp;</span>@ViewChild(...{ static:false})&nbsp; domyślnie</h4>
-<span style="font-family: inherit;">Użycie @</span>ViewChild w celu wybrania elementu z templatki&nbsp; powinno zawierać opcję static:true lub static:false&nbsp;&nbsp;<span style="font-family: inherit;">&nbsp;np w większości przypadków będzie to. @ViewChild(...{ static:false})&nbsp; i taka wartość będzie przekazywana domyślnie jeżeli jej nie ustawimy i to jest zasadnicza różnica w Angularze 9. Nie trzeba&nbsp; wartości static ustawiać w przypadku static:false. Jednak gdy chcemy użyć tego typu elementu np. w ngOnInit(). Czyli przed wykryciem zmian w kodzie. Powinna wartość @ViewChild być ustawiona na false</span><br />
-<br />
-Instrukcja jak zaktualizować aplikację do najnowszej wersji Angulara:&nbsp;<a href="https://next.angular.io/guide/updating-to-version-9">https://next.angular.io/guide/updating-to-version-9</a>&nbsp;. Są tam również przedstawione większe i mniejsze zmiany, które należy wziąć pod uwagę przy aktualizacji np. aktualnie wspierana wersja TypeScript to 3.6.<br />
-<br />
-Aktualizacja za pomocą CLI:<br />
-<span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;"><i>npm install --no-save @angular/cli@^8.3.15</i></span><br />
-<span style="font-family: &quot;courier new&quot; , &quot;courier&quot; , monospace;"><i>ng update @angular/cli @angular/core</i></span><br />
-<br />
-src:&nbsp;<a href="https://blog.angular.io/version-9-of-angular-now-available-project-ivy-has-arrived-23c97b63cfa3">https://blog.angular.io/version-9-of-angular-now-available-project-ivy-has-arrived-23c97b63cfa3</a></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/02/angular-9-wydany.html">Czytaj na Blogspocie</a></p></section>
+<section class="card"><p class="meta">6 lutego 2020</p><h2><a href="https://adamtrojnar.blogspot.com/2020/02/angular-9-wydany.html">Od Angulara 9 do 22 — co zmieniło się od Ivy do sygnałów</a></h2><div><p>W lutym 2020 roku została wydana kolejna wersja Angulara — dziewiąta. Dziś (grudzień 2026) bieżąca wersja to <strong>Angular 22.3.x</strong>, a wersje do 20 włącznie nie mają już wsparcia. Warto więc wrócić do tamtej listy zmian i zobaczyć, które z nich były początkiem czegoś większego, a co zmieniło się od tego czasu naprawdę.</p>
+<h3>1. Ivy — silnik, który zmienił wszystko po cichu</h3>
+<p>Najważniejsza zmiana w Angularze 9: domyślna kompilacja z użyciem Ivy, nowego silnika renderującego. Dzięki niemu paczki nowo stworzonych aplikacji zajmowały mniej miejsca, a aplikacja szybciej otwierała się w przeglądarce użytkownika. Z perspektywy lat Ivy okazało się fundamentem: to na nim stanęły późniejsze zmiany, których w 2020 roku nikt nie zapowiadał — komponenty standalone (bez NgModule), nowy control flow w szablonach (<code>@if</code>, <code>@for</code>) i sygnały.</p>
+<h3>2. Ahead-of-time także w development</h3>
+<p>Od Angulara 9 <code>ng serve</code> kompiluje aplikację ahead-of-time (AOT) zamiast just-in-time (JIT): szablony są kompilowane przy budowaniu, a nie w przeglądarce, więc błędy szablonów wychodzą wcześniej, a start aplikacji jest szybszy. Dziś to oczywistość — JIT zniknął z codziennej pracy, a builder oparty o esbuild buduje projekt w sekundy.</p>
+<h3>3. Sprawdzanie typów w szablonach: basic, full, strict</h3>
+<p>Angular 9 rozbudował sprawdzanie szablonów o tryby basic, full i strict, definiujące, jak dokładnie Angular parsuje i typuje templatki komponentów. Kierunek się utrzymał: w nowych projektach <code>strictTemplates</code> jest włączone domyślnie, a literówka w nazwie pola w szablonie to błąd kompilacji, nie pusty ekran na produkcji. Włącz strict mode w starszym projekcie przy najbliższej okazji — koszt to poprawienie błędów, które i tak tam są.</p>
+<h3>4. <code>@ViewChild</code> i <code>static: false</code> domyślnie</h3>
+<p>W Angularze 9 <code>@ViewChild(...)</code> bez opcji <code>static</code> zachowuje się jak <code>static: false</code>, czyli element jest dostępny po wykryciu zmian (w <code>ngAfterViewInit</code>), a <code>static: true</code> ustawiasz tylko, gdy elementu potrzebujesz już w <code>ngOnInit</code>. Dziś do tego samego służą też zapytania sygnałowe <code>viewChild()</code>:</p>
+<pre><code>// Angular 9
+@ViewChild('input') input?: ElementRef&lt;HTMLInputElement&gt;;
+
+// Angular 22 — zapytanie jako sygnał
+readonly input = viewChild&lt;ElementRef&lt;HTMLInputElement&gt;&gt;('input');</code></pre>
+<h3>Co zmieniło się od Angulara 9 do 22</h3>
+<ul><li><strong>Standalone zamiast NgModule</strong> (od 14, domyślnie od 17/19): komponent deklaruje własne importy, moduły są opcjonalne.</li><li><strong>Sygnały</strong> (od 16, stabilne w kolejnych wersjach): reaktywność bez RxJS tam, gdzie wystarczy wartość; <code>signal</code>, <code>computed</code>, <code>effect</code>, wejścia <code>input()</code> i zapytania <code>viewChild()</code>. W Angularze 22 stabilne są też Signal Forms i Resource API (<code>resource()</code>, <code>httpResource()</code>).</li><li><strong>Zoneless</strong> (domyślnie w nowych projektach od 21): wykrywanie zmian bez zone.js, oparte o sygnały i zdarzenia; mniejsze paczki i przewidywalniejsze odświeżanie.</li><li><strong>OnPush domyślnie</strong> (22): komponenty odświeżają się, gdy zmienią się ich wejścia lub sygnały, a nie przy każdej okazji.</li><li><strong>Vitest zamiast Karmy</strong> w nowych projektach (od 21); Karma nadal działa, ale kierunek jest jasny.</li><li><strong>Cykl wydań</strong>: od Angulara 22 jedna wersja główna rocznie (czerwiec), wsparcie 12 miesięcy aktywne + 12 miesięcy LTS. Angular 22 wymaga Node <code>^22.22.3</code>, <code>^24.15.0</code> albo <code>&gt;=26</code> i TypeScripta 6.0.x.</li></ul>
+<p>Przykładowy komponent w dzisiejszym stylu — standalone, sygnały, nowy control flow:</p>
+<pre><code>import { Component, computed, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-counter',
+  template: `
+    &lt;button (click)="increment()"&gt;Kliknięć: {{ count() }}&lt;/button&gt;
+    @if (double() &gt; 10) {
+      &lt;p&gt;Podwojona wartość przekroczyła 10.&lt;/p&gt;
+    }
+  `,
+})
+export class CounterComponent {
+  readonly count = signal(0);
+  readonly double = computed(() =&gt; this.count() * 2);
+
+  increment(): void {
+    this.count.update(value =&gt; value + 1);
+  }
+}</code></pre>
+<h3>Aktualizacja: jedna wersja naraz</h3>
+<p>Instrukcja aktualizacji z 2020 roku (<code>npm install --no-save @angular/cli@^8.3.15</code>, potem <code>ng update @angular/cli @angular/core</code>) miała dobrą zasadę, która obowiązuje do dziś: aktualizuj o jedną wersję główną naraz i pozwól migracjom CLI wykonać większość pracy:</p>
+<pre><code>ng update @angular/cli @angular/core</code></pre>
+<p>Skok z Angulara 9 prosto do 22 nie jest wspierany — to trzynaście kroków, po drodze zmieniają się Node i TypeScript, a każdy krok warto domknąć zielonymi testami. Aktualny przewodnik krok po kroku znajdziesz na angular.dev (Update Guide), a schematy migracyjne (<code>ng generate @angular/core:standalone</code> i podobne) automatyzują przejście na standalone, nowy control flow i sygnały.</p>
+<h3>Na co uważać</h3>
+<ul><li>Wersje Angulara do 20 włącznie nie dostają już poprawek bezpieczeństwa. Projekt na Angularze 9 to nie „stabilny”, tylko niewspierany — zaplanuj aktualizację albo izolację.</li><li>Nie mieszaj stylów bez planu: komponenty standalone, NgModule, RxJS i sygnały mogą współistnieć, ale zespół powinien wiedzieć, który styl jest docelowy, inaczej każdy plik będzie wyglądał inaczej.</li><li>Zoneless wymaga dyscypliny: zmiana pola klasy poza sygnałem i zdarzeniem nie odświeży widoku. To celowe, ale stary kod liczący na zone.js trzeba przepisać, nie tylko wyłączyć polyfill.</li><li>Przypinaj wersje Node i TypeScripta do wymagań Angulara (<code>.nvmrc</code>, <code>engines</code>) — niezgodny Node to najczęstszy powód, dla którego <code>ng update</code> się wysypuje.</li></ul>
+<h3>Podsumowanie</h3>
+<p>Angular 9 przyniósł Ivy, AOT w development, strict sprawdzanie szablonów i rozsądny domyślny <code>@ViewChild</code> — wszystko to zostało i stało się fundamentem. Od tego czasu framework zmienił się bardziej, niż zapowiadała tamta lista: standalone, sygnały, zoneless, OnPush domyślnie i Vitest. Jeśli Twój projekt pamięta jeszcze Angulara 9, droga do 22 prowadzi krokami <code>ng update</code> po jednej wersji — długa, ale w większości automatyczna.</p>
+<p>Źródła: <a href="https://blog.angular.io/version-9-of-angular-now-available-project-ivy-has-arrived-23c97b63cfa3">https://blog.angular.io/version-9-of-angular-now-available-project-ivy-has-arrived-23c97b63cfa3</a>, <a href="https://angular.dev/update-guide">https://angular.dev/update-guide</a>, <a href="https://angular.dev/reference/releases">https://angular.dev/reference/releases</a></p></div><p class="more"><a href="https://adamtrojnar.blogspot.com/2020/02/angular-9-wydany.html">Czytaj na Blogspocie</a></p></section>
 <section class="card"><p class="meta">30 kwietnia 2014</p><h2><a href="https://adamtrojnar.blogspot.com/2014/04/nie-mozesz-odpalic-projektu-z-tomcat-bo.html">Nie możesz odpalić projektu z Tomcat bo: 8084 is already in use. Lub port jest zajęty. (jak odblokować port na Linux&#x27;sie oczywiście)</a></h2><div><div class="separator" style="clear: both; text-align: center;">
 <a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEimR2i6VNAPa-84h37lvX9bV09x_Hkv1ZBmpnIi-PkQhoe8xSHFllUm7Bvly449C7Uw9QMLZmwI2RhaVrk99nCdK6h9QD8gCCuDBuDavw1G8pIWCPq6dxlQ6XzMmMBhUu4oVU28D5QlSe75/s1600/1366336235_MB__net.png" imageanchor="1" style="clear: left; float: left; margin-bottom: 1em; margin-right: 1em;">Twoja aplikacja nie może zostać uruchomiona, ponieważ port na którym chce się odpalić jest zajęty przez jakiś inny program.</a></div>
 <br />
